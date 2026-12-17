@@ -1,116 +1,116 @@
-# Pilot B1　正常直流充電的 Rust 離線驗證
+# Pilot B1 offline Rust verification of normal DC charging
 
-**2026-12-15　工程審查中，暫緩打樣。** Rust 車樁配對在兩套協定下都能從待機走到充電、停充及解除連線。可在本機重跑，尚無實體板、充電槍、車輛或電能傳輸的驗收紀錄。
+**2026-12-15 Under engineering review, prototype fabrication on hold.** Under both protocols, the Rust EV/charger pairing goes from standby through charging, stopping charging and disconnecting. It can be rerun locally; there are no acceptance test records yet for a physical board, charging connector, vehicle or energy transfer.
 
-[開啟車樁通訊紀錄](reports/normal/Pilot-Normal.html)　·　[三頁摘要](output/pdf/Pilot-Normal.pdf)　·　[逐項打樣審查表](reports/normal/verification/review.csv)
+[Open the EV/charger communication log](reports/normal/Pilot-Normal.html) · [Per-item prototype review table](reports/normal/verification/review.csv)
 
-## 如何看一輪完整充電
+## How to follow one complete charging session
 
-1. 開啟互動紀錄，預設顯示 40% 到 80% 的長測試。切換 DIN 70121 或 ISO 15118-2，從「通訊順序」選取任一階段，查看兩端的訊息數與當時狀態。
-2. 在「電量與 SOC」輸入輪次或拖動滑桿。每一輪的原始電表結果都保留在檔內。改看「電流」可比較需求、回報及樁端上限。曲線抽點繪製，變化點前後兩筆均保留。
-3. 切換「樁端降流」，第 3 輪的上限下降，車端在收到回覆後調整下一輪的要求。改選「示範電池」可以看到加速 SOC 與電表累積電量的差別。
-4. 「pyPLC 比對」說明上游車端的判斷順序。「打樣檢查」列出板廠、模組供應商及工程端仍需確認的項目。
+1. Open the interaction log; by default it shows the long 40% to 80% test. Switch between DIN 70121 and ISO 15118-2, and pick any stage under "Communication sequence" to see each end's message count and state at that point.
+2. Under "Energy and SOC", enter a round number or drag the slider. The raw meter result of every round is kept in the file. Switch to "Current" to compare demand, report and the charger limit. Curves are drawn from sampled points, and the two points on either side of each change are always kept.
+3. Switch to "Charger derating": the limit drops in round 3, and the EV side adjusts its next request after receiving the response. Choose "Demo battery" to see the difference between the accelerated SOC and the energy accumulated by the meter.
+4. "pyPLC comparison" explains the upstream EV-side decision order. "Prototype check" lists the items the board fab, module vendor and engineering still need to confirm.
 
-### 能實際重跑的範圍
+### What can actually be rerun
 
-Windows x64 解壓縮到可寫入的位置，直接執行 `normal-check.exe`。預設在工作目錄新建 `pilot-normal-<時間戳>`，開啟其中的 `Pilot-Normal.html` 即可。程式沒有安裝步驟，不需要 Python、瀏覽器伺服器、網路或硬體。這是本機未簽章的工程工具。若使用 PowerShell，可自行指定一個尚不存在的輸出目錄。
+Extract the Windows x64 package to a writable location and run `normal-check.exe` directly. By default it creates `pilot-normal-<timestamp>` in the working directory; open the `Pilot-Normal.html` inside it. There is no installation step, and it needs no Python, web server, network or hardware. This is an unsigned local engineering tool. In PowerShell you can specify an output directory that does not exist yet.
 
 ```powershell
 .\normal-check.exe .\run-001
 ```
 
-只接受一個新目錄名稱，父目錄需已存在。結束碼 0 代表這一輪模型斷言和檔案寫入成功。完成時會最後寫入 `SHA256SUMS`。重跑請換新目錄，避免混用前後結果。
+It accepts only one new directory name, and the parent directory must already exist. Exit code 0 means this run's model assertions and file writes succeeded. `SHA256SUMS` is written last on completion. Use a new directory for each rerun to avoid mixing results.
 
-## 三層證據
+## Three layers of evidence
 
-| 檢查 | 這次實際比對 | 能支持的結論 |
+| Check | What was actually compared this time | Conclusion it can support |
 | --- | --- | --- |
-| 上游 Python 判斷與 Rust 移植 | 11 個情境、930 次已處理的往返，外加 171 筆數值時間點、連線層級及逾時界線 | 取出的條件分支、輪詢、時間與數值相符。沒有啟動整套 Python 程式 |
-| Rust 雙端配對 | 每套協定 27 個情境，5 種處理時間共 270 測次 | 在固定、封閉的虛擬環境中符合每個情境的預期結局，含正常拒絕或保護性結束 |
-| 獨立格式及算術檢查 | 額外以 EVerest libcbv2g 重編碼 588,474 份送達的 EXI 文件。標準時間的 61,036 筆電表資料另做十進位積分 | 每份文件完整讀完並逐位元組一致，每筆表值一致。這項檢查無法證明實體通道或第三方互通性 |
+| Upstream Python decisions vs. Rust port | 11 scenarios, 930 processed round trips, plus 171 numeric time points, connection levels and timeout limits | The extracted conditional branches, polling, timing and values match. The full Python program was not started |
+| Rust pairing of both ends | 27 scenarios per protocol, 5 processing times, 270 runs in total | In a fixed, closed virtual environment, every scenario reaches its expected outcome, including normal rejection or protective termination |
+| Independent format and arithmetic checks | Additionally re-encoded 588,474 delivered EXI documents with EVerest libcbv2g. The 61,036 meter records at standard timing were also integrated in decimal | Every document is read completely and is byte-for-byte identical, and every meter value matches. This cannot prove the physical channel or third-party interoperability |
 
-對照基準為 [uhi22/pyPLC @ b94eac9](https://github.com/uhi22/pyPLC/tree/b94eac949cf80cbb359a5b02eb33b30b16479c9e)。未取得使用者自行修改的 Python 版本。應用模擬器全程使用 Rust，包含兩端狀態機、虛擬環境、測試判定與匯出。HTML 以本機 JavaScript 繪圖。Python、C 參考實作、ngspice、KiCad、瀏覽器檢查各自只用於額外驗證。
+The reference is [uhi22/pyPLC @ b94eac9](https://github.com/uhi22/pyPLC/tree/b94eac949cf80cbb359a5b02eb33b30b16479c9e). No user-modified Python version was obtained. The application simulator is Rust throughout, including the state machines of both ends, the virtual environment, test judgments and export. The HTML is drawn with local JavaScript. Python, the C reference implementation, ngspice, KiCad and browser checks are each used only for additional verification.
 
-### 功能落點與差異
+### Where features live and how they differ
 
-| 一般充電功能 | Rust 實作 | 覆蓋與限制 |
+| Normal charging feature | Rust implementation | Coverage and limits |
 | --- | --- | --- |
-| 待機、導引狀態、連線壽命 | [連線管理](model/src/bench/connection.rs)、[低壓條件](model/src/bench/fixtures.rs) | 各層計時與重複進出。PP 僅作在位條件。CP 使用既有 SPICE 檢查點 |
-| 配對、探索、建立通道 | [封閉配對](model/src/bench/link.rs)、[記憶體網路](model/src/bench/network.rs) | 合成單對 SLAC 狀態交換、SDP、IPv6、UDP、TCP。無網卡或真實調變解調器 |
-| 協定協商 | [固定清單選擇](model/src/bench/negotiation.rs)、[雙端會話](model/src/bench/session.rs) | 完整會話一次提供一種協定。另有 12 個協定選擇檢查，包括雙清單的順序與 2 個無共同協定案例 |
-| 建立會話、服務探索、選擇外部付款及授權 | [編解碼](model/src/bench/messages.rs)、[數值核對](model/src/bench/ledger.rs) | 檢查所選服務、模擬外部授權 EIM、等待、拒絕與逾時。無帳單或實際支付 |
-| 參數、鎖定、電纜檢查、預充與供電開始 | [虛擬電路與電池](model/src/bench/hardware.rs)、[等待判斷](model/src/bench/policy.rs) | 未達就緒條件即停留或結束，模擬回讀不證明實際觸點或絕緣狀態 |
-| 電流要求、回報、限流、逐步降流與電量目標 | [逐輪核對](model/src/bench/ledger.rs)、[時序](model/src/bench/cadence.rs) | 核對單位、SOC、限制值與累計能量。固定電池模型沒有化學或熱模型 |
-| 停止、熔接檢查、結束會話及釋放 | [車端會話及收尾](model/src/bench/session.rs)、[樁端工作執行緒](model/src/bench/worker.rs)、[完成條件](model/src/bench/audit.rs) | 車端停止、目標達成及保護收尾分開。樁端提出停止的處理有已知差異 |
-| pyPLC 工作週期和判斷 | [Rust 上游行為模型](model/src/bench/upstream.rs)、[數值基準](model/tests/vectors/) | 30 ms 一個時間步。只傳抽象動作與數值，能保留上游的等待、回讀及收尾習慣 |
+| Standby, pilot state, connection lifetime | [Connection management](model/src/bench/connection.rs), [low-voltage conditions](model/src/bench/fixtures.rs) | Timing of each layer and repeated entry and exit. PP is only a presence condition. CP uses existing SPICE checkpoints |
+| Pairing, discovery, channel setup | [Closed pairing](model/src/bench/link.rs), [in-memory network](model/src/bench/network.rs) | Synthetic single-pair SLAC state exchange, SDP, IPv6, UDP, TCP. No network interface or real modem |
+| Protocol negotiation | [Fixed-list selection](model/src/bench/negotiation.rs), [two-end session](model/src/bench/session.rs) | A complete session offers one protocol at a time. Another 12 protocol selection checks cover the order of both lists and 2 cases with no common protocol |
+| Session setup, service discovery, external payment selection and authorization | [Codec](model/src/bench/messages.rs), [value check](model/src/bench/ledger.rs) | Checks the selected service, simulated external authorization (EIM), waiting, rejection and timeout. No billing or real payment |
+| Parameters, locking, cable check, precharge and start of power delivery | [Virtual circuit and battery](model/src/bench/hardware.rs), [wait decisions](model/src/bench/policy.rs) | Stays or ends if readiness is not reached; simulated readback does not prove the actual contact or insulation state |
+| Current demand, reporting, current limiting, step-down derating and charge target | [Per-round check](model/src/bench/ledger.rs), [timing](model/src/bench/cadence.rs) | Checks units, SOC, limits and accumulated energy. The fixed battery model has no chemistry or thermal model |
+| Stop, welding check, session end and release | [EV session and shutdown](model/src/bench/session.rs), [charger worker thread](model/src/bench/worker.rs), [completion conditions](model/src/bench/audit.rs) | EV stop, target reached and protective shutdown are separate. Handling of a charger-initiated stop has a known difference |
+| pyPLC work cycle and decisions | [Rust upstream behavior model](model/src/bench/upstream.rs), [numeric baselines](model/tests/vectors/) | One time step is 30 ms. Only abstract actions and values are passed, which preserves upstream waiting, readback and shutdown habits |
 
-編解碼配對採用 Rust [Donar 固定版本](https://github.com/SiebrenW/Donar/tree/701f464e65bb2b5419ed9ab81e779fc140a309b8)、smoltcp 0.14.0 及 iso15118 0.10.0。EVCC 主執行緒和 SECC 私有工作執行緒各自維護應用狀態，透過記憶體網路傳送 V2GTP 和 EXI。兩端共用虛擬時鐘及物理量模型。這次以 DIN 70121 為 pyPLC 車端基準，ISO 15118-2 的一般直流流程是擴充項目。未驗證 AC、ISO 15118-20、TLS、憑證式 Plug & Charge、雙向供電、營運後台或任何對外設備操作。
+The codec pairing uses a [pinned version of Rust Donar](https://github.com/SiebrenW/Donar/tree/701f464e65bb2b5419ed9ab81e779fc140a309b8), smoltcp 0.14.0 and iso15118 0.10.0. The EVCC main thread and a private SECC worker thread each maintain their own application state and send V2GTP and EXI over the in-memory network. Both ends share a virtual clock and physical quantity model. This round uses DIN 70121 as the pyPLC EV-side baseline; the general ISO 15118-2 DC flow is an extension. AC, ISO 15118-20, TLS, certificate-based Plug & Charge, bidirectional power, back-office operations and any operation of external equipment are not verified.
 
 
-### 上游對照的判讀
+### Reading the upstream comparison
 
-- [車端狀態機](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L361-L615)的授權、參數、電纜檢查分別在最後允許的第 120、60、61 次輪詢仍能完成，持續等待則進入另一路收尾。[工作週期](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/pyPlcWorker.py#L79-L92)中硬體模擬會先於應用層執行。對照模型已保留第一筆電流回覆仍讀到前一週期 0 A，以及轉入保護收尾後再過一個週期才改變虛擬導引狀態的行為。
-- [樁端停止](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmEvse.py#L392-L401)是已確認的差異。[車端判斷](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L118-L124)及[停止決策](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L682-L705)讓上游行為模型在這個情境進入保護收尾，沒有收到 SessionStop 回覆。Rust 編解碼配對會繼續完成停止供電、熔接檢查及 SessionStop。兩條路徑都留作回歸案例。未把前者算成正常結束。
-- [逐階段比較](reports/normal/stage-comparison.csv)取 10 種可對應的情境，DIN 和 ISO 各比一次。先合併連續同類請求，再核對先後。18 組順序相同，2 組是上述差異。第 11 個上游情境只檢查最後允許的重試機會。這項比較不代表每個欄位、輪詢次數或時序都等同上游。
-- [上游示範電池](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/hardwareInterface.py#L622-L631)從 20% 起算，模擬命令有效期間每 30 ms 增加 0.5 個百分點。觀察到至少 98% 即要求停止。對照模型在 98.5% 做出決定，標準處理時間的編解碼配對在 99% 做出決定。後者 46 次回覆、8.014 秒，電表只累積 3.049 Wh。兩者都沒有把加速百分比當成真實電能。
-- 時序採固定假設。上游行為模型來回各一個虛擬週期，量測亂數取零。[上游樁端程式](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmEvse.py#L235-L242)讀取停充回覆前的等候時間，[設定範本](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/doc/pyPlc.ini.template)沒有指定該值。這裡假設 1 秒並向上取整至 34 個週期，沒有把它當成所有裝置的預設值。
-- 上游先進入 CP C 再等待鎖定，編解碼模型先等虛擬鎖定確認。上游示範設定的需求電壓為 270 V，配對示範模型限制在 230 V。兩套的預充就緒條件不同。此次測試在每輪兩端合計 14 ms 的設定發現配對模型可能過早視為就緒，已改為兩端共同檢查最後一筆穩定狀態，並加上回歸測試。這是虛擬模型修正，無法直接指定實體設備門檻。
+- In the [EV-side state machine](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L361-L615), authorization, parameters and cable check still complete on the last allowed poll (120, 60 and 61 respectively); waiting longer takes another shutdown path. In the [work cycle](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/pyPlcWorker.py#L79-L92), the hardware simulation runs before the application layer. The comparison model keeps two behaviors: the first current response still reads the previous cycle's 0 A, and the virtual pilot state changes only one cycle after entering protective shutdown.
+- The [charger-side stop](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmEvse.py#L392-L401) is a confirmed difference. The [EV-side decision](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L118-L124) and [stop decision](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L682-L705) make the upstream behavior model enter protective shutdown in this scenario without receiving a SessionStop response. The Rust codec pairing continues to complete power delivery stop, welding check and SessionStop. Both paths are kept as regression cases. The former is not counted as a normal end.
+- The [per-stage comparison](reports/normal/stage-comparison.csv) takes 10 scenarios that can be mapped, compared once each for DIN and ISO. Consecutive requests of the same kind are merged first, then the order is checked. 18 pairs have the same order and 2 are the difference above. The 11th upstream scenario only checks the last allowed retry. This comparison does not mean every field, poll count or timing is identical to upstream.
+- The [upstream demo battery](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/hardwareInterface.py#L622-L631) starts at 20% and adds 0.5 percentage points every 30 ms while the simulated command is active. It requests a stop once it sees at least 98%. The comparison model decides at 98.5%, and the codec pairing at standard processing time decides at 99%. The latter takes 46 responses and 8.014 s, and the meter accumulates only 3.049 Wh. Neither treats the accelerated percentage as real energy.
+- Timing uses fixed assumptions. The upstream behavior model takes one virtual cycle each way, with measurement noise set to zero. The [upstream charger code](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmEvse.py#L235-L242) reads the wait time before the stop-charging response, but the [settings template](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/doc/pyPlc.ini.template) does not specify that value. Here 1 second is assumed and rounded up to 34 cycles; it is not treated as the default for every device.
+- Upstream enters CP C first and then waits for locking; the codec model first waits for virtual lock confirmation. The upstream demo setting requests 270 V, while the paired demo model limits it to 230 V. The two have different precharge readiness conditions. With a combined 14 ms per round at both ends, this test found that the paired model could treat precharge as ready too early; it now has both ends check the last stable state together, with a regression test added. This is a virtual model fix and cannot directly set a threshold for physical equipment.
 
-### 逐輪對照資料的來源
+### Source of the per-round comparison data
 
-[上游判斷資料](model/tests/vectors/decisions-b94eac9.json)保留計算後的 11 組輸出。驗證時只取固定版本車端第 230 至 811 行中正常路徑的狀態轉換、計數、等待及停止判斷。訊息收發和裝置動作以固定的就緒、時鐘、數值及狀態標記替代，並依情境提供受控的樁端回報。先跑電池、電壓及電纜時鐘，再處理應用決策。僅統計已由車端處理的請求與回覆。沒有收錄實體訊息、識別值、原始封包或設備輸入。
+The [upstream decision data](model/tests/vectors/decisions-b94eac9.json) keeps the 11 computed output sets. Verification takes only the state transitions, counters, waits and stop decisions on the normal path in lines 230 to 811 of the pinned EV-side version. Message exchange and device actions are replaced with fixed readiness, clock, value and state flags, and controlled charger reports are supplied per scenario. The battery, voltage and cable clocks run first, then the application decisions. Only requests and responses already processed by the EV side are counted. No physical messages, identifiers, raw packets or device inputs are included.
 
-每列依序為階段、請求時間、樁端回覆時間、車端處理時間、處理決定、公布的半百分點數、回報的十分之一伏特及十分之一安培。時間單位為 ms，空值代表該步驟沒有這個欄位。Rust 同時比對每筆、狀態動作順序、最後電量和總時間。[原始計算取樣](model/tests/vectors/pyplc-b94eac9.csv)另由 [hardwareInterface](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/hardwareInterface.py#L454-L500) 的示範、授權、電池運算與 [cableChecker](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/cableChecker.py#L65-L74) 的純計時片段取得。[連線與逾時數值](model/tests/vectors/worker-b94eac9.json)取自 [connMgr](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/connMgr.py#L63-L141) 和[計時判斷](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L186-L203)。
+Each row contains, in order: stage, request time, charger response time, EV processing time, processing decision, published half-percentage points, reported tenths of a volt and tenths of an ampere. Times are in ms; an empty value means the step has no such field. Rust compares every record, the order of state actions, the final charge and the total time. The [raw computed samples](model/tests/vectors/pyplc-b94eac9.csv) also come from the demo, authorization and battery arithmetic in [hardwareInterface](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/hardwareInterface.py#L454-L500) and the pure timing segment of [cableChecker](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/cableChecker.py#L65-L74). The [connection and timeout values](model/tests/vectors/worker-b94eac9.json) come from [connMgr](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/connMgr.py#L63-L141) and the [timing decisions](https://github.com/uhi22/pyPLC/blob/b94eac949cf80cbb359a5b02eb33b30b16479c9e/fsmPev.py#L186-L203).
 
-## 離線結果
+## Offline results
 
-[54 組標準時間摘要](reports/normal/sessions.csv)中，28 組正常結束，26 組如預期被阻擋或中止。兩套協定各 14 組正常、13 組受控結束。所有測次結束時，模型的輸出關閉並回到 CP A。輸出旗標無法證明實體接點狀態。依時序分組的 [270 測次](reports/normal/schedules.csv)已包含標準時間的 54 組，共有 283,066 次電流回覆。
+Of the [54 standard-timing summaries](reports/normal/sessions.csv), 28 end normally and 26 are blocked or aborted as expected. Each protocol has 14 normal and 13 controlled ends. At the end of every run, the model output is off and back at CP A. The output flag cannot prove the physical contact state. The [270 runs](reports/normal/schedules.csv) grouped by timing include the 54 standard-timing sets and contain 283,066 current responses in total.
 
-| 長測試的雙端處理時間 | 每套協定的電流回覆 | 虛擬歷時 | 累計電量 |
+| Processing time at both ends, long test | Current responses per protocol | Virtual duration | Accumulated energy |
 | --- | ---: | ---: | ---: |
-| 2 ms | 31,375 | 53 分 21.54 秒 | 16,000.133 Wh |
-| 6 ms | 30,191 | 53 分 21.60 秒 | 16,000.079 Wh |
-| 14 ms | 28,073 | 53 分 21.81 秒 | 16,000.391 Wh |
-| 36 ms | 23,532 | 53 分 22.19 秒 | 16,000.349 Wh |
-| 變動 | 26,818 | 53 分 21.84 秒 | 16,000.110 Wh |
+| 2 ms | 31,375 | 53 min 21.54 s | 16,000.133 Wh |
+| 6 ms | 30,191 | 53 min 21.60 s | 16,000.079 Wh |
+| 14 ms | 28,073 | 53 min 21.81 s | 16,000.391 Wh |
+| 36 ms | 23,532 | 53 min 22.19 s | 16,000.349 Wh |
+| Variable | 26,818 | 53 min 21.84 s | 16,000.110 Wh |
 
-在 40 kWh 虛擬電池上，40% 到 80% 要增加 16 kWh。標準處理時間的長測試每套協定共 60,414 份應用訊息，虛擬時間 3,201,602 ms。第一筆達標回覆觸發停止，因此比目標多 0.079 Wh。表中的處理時間只包含兩端虛擬運算，電流迴圈另有 100 ms 輪詢時間。這些時間沒有量測 PLC、作業系統或線材的實際延遲。
+On a 40 kWh virtual battery, going from 40% to 80% adds 16 kWh. The long test at standard processing time has 60,414 application messages per protocol and 3,201,602 ms of virtual time. The first response that reaches the target triggers the stop, so it ends 0.079 Wh above the target. The processing time in the table covers only the virtual computation at both ends; the current loop has an additional 100 ms polling time. These times do not measure the real latency of the PLC, operating system or cabling.
 
-### 電量與協定交叉檢查
+### Energy and protocol cross-checks
 
-- 虛擬電池在每次時間前進時積分。Rust 另以接收端解碼數值和樁端做出決定的時間切分區間，使用獨立整數累加器核對。標準時間的 [61,036 筆電表資料](reports/normal/meter.csv)再以十進位算法按瓦特和秒重算，僅在輸出 mWh 時四捨五入。60,944 筆依電量檢查 SOC，92 筆依示範時鐘檢查。[分組結果](reports/normal/verification/verified-meter.csv)保留無回覆案例，沒有補造讀值。
-- 一般電池的初始能量由容量乘目標百分比後扣除要求電量還原。接近目標的案例可能從 79.9% 或 79.975% 開始，通訊欄位僅傳整數百分比。電流回覆等候逾時的案例雖未收到讀值，標準時間下的模型電表仍累計 371 mWh。
-- 另一套 Rust 解碼器檢查標準時間下的 63,389 份協定協商或 ISO 15118-2 文件。另以測試限定的 [EVerest libcbv2g](https://github.com/EVerest/libcbv2g/tree/e837e14d24683f47dca77ac292cdb98d9436de36) 在 Linux x86-64 比對 5 組處理時間的全部 588,474 份 EXI 文件，涵蓋協商、DIN 和 ISO。送達的重複輪詢分開計數，不計未送達回覆、SLAC、SDP、TCP 標頭。[每組獨立計數](reports/normal/verification/exi-compare.csv)和 Rust 匯出相符。
-- [486 組設備與分段條件](reports/normal/equipment.csv)涵蓋兩套協定及各三種電池電壓、車端上限、樁端上限、初始 SOC、記憶體讀取長度。另對 [52 組重新建立的配對](reports/normal/new-pairs.csv)核對冷啟動摘要。重新建立模擬器不等於同一片實板反覆拔插或重開機。
+- The virtual battery integrates on every time step. Rust also splits intervals by the values decoded at the receiver and the times at which the charger makes decisions, and checks them with an independent integer accumulator. The [61,036 standard-timing meter records](reports/normal/meter.csv) are recalculated again in decimal by watts and seconds, rounding only when outputting mWh. 60,944 records check SOC against energy and 92 against the demo clock. The [grouped results](reports/normal/verification/verified-meter.csv) keep the no-response cases without fabricating readings.
+- The initial energy of the default battery is reconstructed as capacity times target percentage minus the requested energy. Cases close to the target may start at 79.9% or 79.975%; the communication fields only carry integer percentages. In cases where the current response times out, no reading is received, but the model meter still accumulates 371 mWh at standard timing.
+- Another Rust decoder checks 63,389 protocol negotiation or ISO 15118-2 documents at standard timing. The test-only [EVerest libcbv2g](https://github.com/EVerest/libcbv2g/tree/e837e14d24683f47dca77ac292cdb98d9436de36) on Linux x86-64 also compares all 588,474 EXI documents across the 5 processing times, covering negotiation, DIN and ISO. Delivered repeated polls are counted separately; undelivered responses, SLAC, SDP and TCP headers are not counted. The [independent counts per set](reports/normal/verification/exi-compare.csv) match the Rust export.
+- The [486 equipment and segment conditions](reports/normal/equipment.csv) cover both protocols with three values each of battery voltage, EV-side limit, charger-side limit, initial SOC and memory read length. Cold start summaries were also checked for [52 re-created pairings](reports/normal/new-pairs.csv). Re-creating the simulator is not the same as repeatedly unplugging or rebooting the same physical board.
 
 
-## 打樣前還差什麼
+## What is still missing before prototyping
 
-**建議先做電路與可製造性審查，暫不發行打樣檔。** 現階段最有價值的工作是取得 PLC 模組供應商的書面條件、板廠的疊構與公差、線束對接資料。這三項都可能改變板圖。下列是本版的工程建議，正式的放行條件由負責工程師核定。
+**Recommendation: do a circuit and manufacturability review first and hold off on releasing prototype files.** The most valuable work right now is getting written conditions from the PLC module vendor, the stackup and tolerances from the board fab, and harness mating data. Any of these three can change the layout. The following are this version's engineering recommendations; formal release criteria are approved by the responsible engineer.
 
-| 優先項目 | 現有證據 | 低壓工程樣板發行前建議取得 |
+| Priority item | Current evidence | Recommended before releasing the low-voltage engineering sample |
 | --- | --- | --- |
-| 板上 PLC | 兩板已有不同角色的候選模組，軟體只模擬協定。供應商文件的同步說明仍需套用到實際版本 | 確認 PEV 和 EVSE 角色、料號、韌體、交期及 SECC 的直流使用情境。請供應商書面確認同步條件及是否需外部參考。[模組資料表 §12.2](https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf) |
-| USB-C 供電及溫升 | 每片的設計假設為 USB-C PD 9 V／3 A。每板三個工作點在預算內，重載與高線損兩個壓力條件超出預算。普通 5 V 電源不符合此版假設 | 限定支援電源、線材及最大負載。確認啟動浪湧、負載瞬態、欠壓恢復與熱預算。現有[直流試算](reports/circuits/power.csv)和[啟動電容估算](reports/circuits/ramp-screen.csv)未包含完整電源協商及動態模型 |
-| CP、PP 與可換線束 | 24 個 CP 低壓模型中，12 個符合整組條件，7 個容性壓力條件與 5 個故障條件被擋下。負向量測用固定參考時，對專案下界僅餘 11 mV。參考量測誤差假設為 ±5 mV 時，餘量 340 mV | 定義有效線束負載、實際對接料號、線束識別、鎖定回讀和校準。CCS1／CCS2 各自確認充電孔及槍端。核對[導引條件](reports/circuits/cp-sweep.csv)及[校準估算](reports/circuits/cp-calibration.csv) |
-| PCB 與組裝 | KiCad 9.0.9 重跑兩板 ERC、DRC 及圖板一致性，均為 0 違規、0 未連接。USB 差分名義值 90.0994 Ω，公差掃描 79.2122 至 101.7668 Ω。16 個角落有 4 個超出專案 90 Ω ±10% 條件 | 板廠書面確認疊構、阻抗及加工能力，組裝廠確認封裝、焊盤、鋼網、料表與插拔空間。名義 STEP 模型仍有 [EVCC 2 件](reports/EVCC/step-check.json)、[SECC 5 件](reports/SECC/step-check.json)通孔端子待實際配合確認。[USB 試算](reports/usb-screen.csv) |
-| 軟體與驗收 | Rust 版已跑通受測的離線會話。上游和編解碼配對在樁端停充、預充條件、鎖定順序上有差異。沒有整機映像驗收 | 定案停止與異常收尾預期，規劃低壓測台、版本追蹤、失敗判準、斷電恢復與回復前版，完成獨立電路與安全審查 |
+| On-board PLC | Both boards have candidate modules for different roles; the software only simulates the protocol. The synchronization notes in the vendor documents still need to be applied to the actual version | Confirm the PEV and EVSE roles, part numbers, firmware, lead time and the SECC DC use case. Ask the vendor to confirm in writing the synchronization conditions and whether an external reference is needed. [Module datasheet §12.2](https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf) |
+| USB-C power and temperature rise | The design assumption per board is USB-C PD 9 V / 3 A. Three operating points per board are within budget; two stress conditions, heavy load and high line loss, exceed it. An ordinary 5 V supply does not meet this version's assumption | Restrict the supported supplies, cables and maximum load. Confirm start-up inrush, load transients, brown-out recovery and the thermal budget. The existing [DC calculation](reports/circuits/power.csv) and [start-up capacitance estimate](reports/circuits/ramp-screen.csv) do not include full power negotiation or a dynamic model |
+| CP, PP and swappable harnesses | Of 24 CP low-voltage models, 12 meet all conditions, and 7 capacitive stress conditions and 5 fault conditions are blocked. With a fixed reference for the negative measurement, only 11 mV of margin remains to the project's lower bound. Assuming ±5 mV reference measurement error, the margin is 340 mV | Define the valid harness load, actual mating part numbers, harness identification, lock readback and calibration. Confirm the vehicle inlet and connector side separately for CCS1/CCS2. Check the [pilot conditions](reports/circuits/cp-sweep.csv) and [calibration estimate](reports/circuits/cp-calibration.csv) |
+| PCB and assembly | KiCad 9.0.9 reran ERC, DRC and schematic-layout consistency on both boards: 0 violations, 0 unconnected. USB differential nominal value 90.0994 Ω, tolerance sweep 79.2122 to 101.7668 Ω. 4 of 16 corners exceed the project's 90 Ω ±10% condition | Get written confirmation from the board fab on stackup, impedance and process capability, and from the assembler on footprints, pads, stencil, BOM and mating clearance. The nominal STEP models still have [2 EVCC](reports/EVCC/step-check.json) and [5 SECC](reports/SECC/step-check.json) through-hole terminals awaiting a physical fit check. [USB calculation](reports/usb-screen.csv) |
+| Software and acceptance | The Rust version runs the tested offline sessions end to end. Upstream and the codec pairing differ in charger-side stop, precharge conditions and lock order. No full-system image acceptance | Settle the expected stop and abnormal shutdown behavior, plan a low-voltage test bench, version tracking, failure criteria, power-loss recovery and rollback to the previous version, and complete an independent circuit and safety review |
 
-### 模型測次怎麼看
+### How to read the model run counts
 
-重跑 ngspice 與電路試算後，16 份 [CSV 與專案資料逐位元組一致](reports/normal/verification/circuit-equality.csv)。[線束／導引交叉測試](reports/normal/harness.csv)為 24 個 CP 模型 × 30 個 PP 測點 × 2 套協定。720 組因未判定在位而未啟動配對，360 組由導引條件阻擋，360 組完成固定短會話。PP 僅代表在位判斷，沒有驗證線束額定值、腳位或機構。
+After rerunning ngspice and the circuit calculations, the 16 [CSV files are byte-for-byte identical to the project data](reports/normal/verification/circuit-equality.csv). The [harness/pilot cross test](reports/normal/harness.csv) is 24 CP models × 30 PP test points × 2 protocols. 720 sets did not start pairing because presence was not detected, 360 were blocked by the pilot conditions, and 360 completed a fixed short session. PP represents only presence detection; harness ratings, pinout and mechanics are not verified.
 
-[供電條件交叉檢查](reports/normal/power-screen.csv)是兩板各 5 種來源、5 種負載的預算組合，共 625 組。依序分類後 525 組不符合來源假設，64 組超出供電預算，36 組同時符合。這些是刻意選取的計算條件，不代表產品良率、實際失效率或 625 次 USB PD 協商。校準表的 393,216 個數值是 4 種狀態 × 3 種參考假設 × 32,768 個角落，並無這麼多片實物。
+The [power condition cross-check](reports/normal/power-screen.csv) combines 5 sources and 5 loads per board against the budget, 625 combinations in total. Classified in order, 525 do not meet the source assumptions, 64 exceed the power budget and 36 meet both. These are deliberately chosen calculation conditions and do not represent product yield, real failure rates or 625 USB PD negotiations. The 393,216 values in the calibration table are 4 states × 3 reference assumptions × 32,768 corners; there are not that many physical boards.
 
-### 樣板之後的驗收
+### Acceptance after sample boards
 
-- 低壓工程樣板才能確認每片獨立開機、自檢、供電協商、電源實測、溫升、程式更新及回復。ARM64 模擬只檢查應用程式的執行結果，未模擬整台 CM4 的開機、儲存、周邊或實體 PLC。
-- 兩片板均應先在隔離的低壓測台驗證。需量測導引波形、校準誤差、真實線束與板上 PLC 互通。SECC 兩路預留訊號保持未接負載。舊雙路繼電器的完整型號與用途未核定，標示 DC 30 V 的接點不能據此用於高壓直流。[OMRON 繼電器使用限制](https://www.ia.omron.com/product/cautions/36/safety_precautions.html)
-- 實車、充電設備、高壓或量產使用前，需由有資格的工程團隊獨立驗證保護、隔離、EMC、互通及適用標準。數位通訊與設備安全需分開驗收。[IEC 61851-23](https://webstore.iec.ch/en/publication/32973) 與 [IEC 61851-24](https://webstore.iec.ch/en/publication/32582)
+- Only the low-voltage engineering sample can confirm independent boot of each board, self-test, power negotiation, measured power, temperature rise, firmware update and rollback. ARM64 emulation only checks the application's execution results; it does not emulate the boot, storage, peripherals or physical PLC of a complete CM4.
+- Both boards should first be verified on an isolated low-voltage test bench. Pilot waveforms, calibration error, real harnesses and interoperability with the on-board PLC must be measured. The two reserved SECC signals stay unloaded. The full model and purpose of the old dual relay have not been approved, and contacts marked DC 30 V must not be used for high-voltage DC on that basis. [OMRON relay usage limits](https://www.ia.omron.com/product/cautions/36/safety_precautions.html)
+- Before any use with real vehicles, charging equipment, high voltage or mass production, a qualified engineering team must independently verify protection, isolation, EMC, interoperability and the applicable standards. Digital communication and equipment safety need separate acceptance. [IEC 61851-23](https://webstore.iec.ch/en/publication/32973) and [IEC 61851-24](https://webstore.iec.ch/en/publication/32582)
 
-## 程式與重跑方式
+## Code and how to rerun
 
-從含有 `Cargo.lock` 的 `pilot-b1` 工作目錄執行。下列命令使用已快取的 Rust 相依套件與固定版本，缺少快取時需先在可連網的開發環境取得指定相依。程式執行時不需網路。
+Run from the `pilot-b1` working directory that contains `Cargo.lock`. The commands below use cached Rust dependencies at pinned versions; if the cache is missing, fetch the specified dependencies first in a development environment with network access. The program itself needs no network at run time.
 
 ```sh
 cargo fmt -p pilot-b1-model --check
@@ -119,23 +119,23 @@ cargo test --locked --offline --release -p pilot-b1-model -p pilot-b1-sense -p p
 cargo run --locked --offline --release -p pilot-b1-model --bin normal-check -- run-001
 ```
 
-[執行入口](model/src/bin/normal-check.rs)產生 10 個 CSV、JSON、單檔 HTML 及 SHA-256 清單。要調整狀態邏輯，從 [上游行為模型](model/src/bench/upstream.rs)、[一般會話](model/src/bench/session.rs)與[回歸案例](model/src/bench/normal_tests.rs)著手。修改後換新目錄再跑。若出現預期之外的差異，應逐項檢查行為，不能直接用新結果覆蓋固定對照值。這套工作流程目前只更新本機模擬器。
+The [entry point](model/src/bin/normal-check.rs) produces 10 CSV files, JSON, a single-file HTML and a SHA-256 list. To adjust the state logic, start from the [upstream behavior model](model/src/bench/upstream.rs), [normal session](model/src/bench/session.rs) and [regression cases](model/src/bench/normal_tests.rs). After changes, rerun into a new directory. If unexpected differences appear, check the behavior item by item; do not simply overwrite the fixed reference values with the new results. This workflow currently only updates the local simulator.
 
-[匯出後的 Rust 複核](model/src/bin/normal_check/readback.rs)先從新目錄讀回檔案，檢查 CSV 欄位、JSON、互動頁內嵌資料、每組結果與檔案雜湊，再寫出完成清單。另用功率階躍的時間和變化量重算電表。以初始功率為零的模型來說，時間 t 的累計電量等於當下功率乘 t，再扣除每次功率變化量乘發生時間的總和。此處使用標準案例雙端各 3 ms 的中點，與執行中用樁端決策時間做的分段積分分開判讀。兩項額外回歸測試涵蓋含逗號的狀態描述和升流、降流、歸零的電量。
+The [post-export Rust recheck](model/src/bin/normal_check/readback.rs) first reads the files back from the new directory and checks CSV fields, JSON, the data embedded in the interactive page, every result set and the file hashes, and only then writes the completion list. It also recalculates the meter from the times and magnitudes of power steps. For a model with zero initial power, the accumulated energy at time t equals the current power times t, minus the sum of each power change multiplied by the time it occurred. This uses the midpoint of 3 ms at both ends in the standard case and is interpreted separately from the segmented integration done at run time using charger decision times. Two additional regression tests cover state descriptions containing commas and energy for ramping up, ramping down and going to zero.
 
-[本版校驗值](output/Pilot-Normal.sha256)包括 Windows 壓縮檔、摘要 PDF、本文件及兩份清單。若從 `pilot-b1` 目錄執行 `sha256sum -c output/Pilot-Normal.sha256` 可確認這五個檔案。清單記錄內容一致性，不代表簽章或硬體安全認證。
+The [checksums for this version](output/Pilot-Normal.sha256) cover the Windows archive, summary PDF, this document and the two lists. Running `sha256sum -c output/Pilot-Normal.sha256` from the `pilot-b1` directory verifies these five files. The list records content consistency; it is not a signature or a hardware safety certification.
 
-| 目標 | 本次通過項目 | 證據 |
+| Target | Tests passed this time | Evidence |
 | --- | ---: | --- |
-| Linux x86-64，WSL | 65 | [51 項模型、10 項判讀、2 項匯出、2 項試算](reports/normal/verification/linux-x64.txt) |
-| Linux ARM64，QEMU 使用者模式 | 65 | [共用測試結果](reports/normal/verification/linux-arm64-qemu.txt) |
-| Windows x86-64，原生執行 | 63 | [共用模型、判讀與匯出測試](reports/normal/verification/windows-x64.txt)，不含另兩項 Linux 試算測試 |
+| Linux x86-64, WSL | 65 | [51 model, 10 interpretation, 2 export, 2 calculation tests](reports/normal/verification/linux-x64.txt) |
+| Linux ARM64, QEMU user mode | 65 | [Shared test results](reports/normal/verification/linux-arm64-qemu.txt) |
+| Windows x86-64, native | 63 | [Shared model, interpretation and export tests](reports/normal/verification/windows-x64.txt), excluding the two additional Linux calculation tests |
 
-Rust 1.100.1。Linux 目標為 x86_64 和 aarch64 的 musl 執行檔，Windows 為 x86_64-pc-windows-gnu。三次產生的 13 個檔案全部[逐位元組相同](reports/normal/verification/platform-equality.csv)。這三列有共用測試，不加總為獨立情境。一般測試包含平時略過的長測試。[另一次隔離執行](reports/normal/verification/offline.txt)在 Linux 的獨立網路空間中只保留本機迴路，結果仍與上述 13 個檔案完全一致。Windows 工具不含以下額外檢查。
+Rust 1.100.1. The Linux targets are musl executables for x86_64 and aarch64; Windows is x86_64-pc-windows-gnu. All 13 files produced by the three runs are [byte-for-byte identical](reports/normal/verification/platform-equality.csv). The three rows share tests and are not summed as independent scenarios. The normal tests include the long tests that are usually skipped. [A separate isolated run](reports/normal/verification/offline.txt) in a Linux network namespace with only the loopback interface still produced exactly the same 13 files. The Windows tool does not include the extra checks below.
 
-- **外部參考**　於 x86-64 Linux 使用已備妥的 libcbv2g 乾淨原始碼、C 編譯器、ar、git、Rust musl 目標與相依快取。從工作目錄進入 `model` 後執行下列命令。最後一個參數須指向本機已固定版本的原始碼。工具先核對版本、資料結構大小及對齊，再執行測試。[驗證程式](model/tools/check-reference.rs)與[本次輸出](reports/normal/verification/reference.txt)
-- **電路試算**　另在含 ngspice 42 的 Linux 環境，從工作目錄用 `cargo run --locked --offline --release -p pilot-b1-bench -- circuits-new` 輸出到獨立目錄。通訊模型讀取編譯時的專案檢查點，新的電路模型需先獨立審查。
-- **圖板檢查**　兩板均在副本驗證並核對六個來源檔案雜湊。[EVCC ERC](reports/normal/verification/EVCC-erc.txt)、[EVCC DRC](reports/normal/verification/EVCC-drc.txt)、[SECC ERC](reports/normal/verification/SECC-erc.txt)、[SECC DRC](reports/normal/verification/SECC-drc.txt)。規則通過無法證明零件、供電或機構能實際運作。
+- **External reference** On x86-64 Linux, using a prepared clean libcbv2g source tree, a C compiler, ar, git, the Rust musl target and a dependency cache. Enter `model` from the working directory and run the commands below. The last argument must point to the locally pinned source. The tool first checks the version, data structure sizes and alignment, then runs the tests. [Verification program](model/tools/check-reference.rs) and [this run's output](reports/normal/verification/reference.txt)
+- **Circuit calculations** Separately, in a Linux environment with ngspice 42, run `cargo run --locked --offline --release -p pilot-b1-bench -- circuits-new` from the working directory to output into a separate directory. The communication model reads the project checkpoints from compile time; a new circuit model must be independently reviewed first.
+- **Schematic and layout checks** Both boards were verified on a copy, and the hashes of the six source files were checked. [EVCC ERC](reports/normal/verification/EVCC-erc.txt), [EVCC DRC](reports/normal/verification/EVCC-drc.txt), [SECC ERC](reports/normal/verification/SECC-erc.txt), [SECC DRC](reports/normal/verification/SECC-drc.txt). Passing the rules cannot prove that parts, power or mechanics actually work.
 
 ```sh
 cd model
@@ -143,4 +143,4 @@ rustc --edition=2021 --target x86_64-unknown-linux-musl -C linker=rust-lld tools
 ./check-reference /path/to/pinned/libcbv2g
 ```
 
-報告中的「基準版」表示 2026-12-15 另行完成的外部檢查。本機工具會核對測次摘要的雜湊，不會自動重跑 C 參考實作、電路試算或 CAD 檢查。更新任何相關程式後，仍需另行重驗。
+"Baseline" in the reports means the external checks completed separately on 2026-12-15. The local tool checks the hashes of the run summaries; it does not automatically rerun the C reference implementation, the circuit calculations or the CAD checks. After updating any related code, they still need to be re-verified separately.

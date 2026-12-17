@@ -18,33 +18,33 @@ pub fn csv_text(value: &str) -> String {
 
 pub fn title(s: Scenario) -> &'static str {
     match s {
-        Scenario::Normal => "正常充電 · 車端停止",
-        Scenario::Demo => "pyPLC 示範電池 · 20% 到 98%",
-        Scenario::Immediate => "首次輪詢即完成",
-        Scenario::Patient => "授權、參數與電纜檢查多次等待",
-        Scenario::AuthTimeout => "等候外部授權逾時",
-        Scenario::ParameterTimeout => "等候供電參數逾時",
-        Scenario::CableTimeout => "等候電纜檢查逾時",
-        Scenario::Feedback => "延遲收到鎖定與閉合回報",
-        Scenario::Taper => "電池接近目標時分段降流",
-        Scenario::Derating => "樁端暫時降流與恢復",
-        Scenario::Ramp => "較慢的虛擬預充",
-        Scenario::Custom => "自訂電池與電流上限",
-        Scenario::TargetSoc => "短測試 · 距 80% 差 10 Wh",
-        Scenario::Full => "長測試 · 從 40% 充到 80%",
-        Scenario::LockTimeout => "接頭鎖定逾時",
-        Scenario::ContactorTimeout => "接觸器無閉合確認",
-        Scenario::CableRejected => "電纜檢查未通過",
-        Scenario::PrechargeTimeout => "預充電壓未達標",
-        Scenario::Limited => "樁端電流上限 24 A",
-        Scenario::StationStop => "正常充電 · 樁端停止",
-        Scenario::Denied => "外部授權未通過",
-        Scenario::SdpRetry => "首次探索未收到回覆",
-        Scenario::NoCommon => "雙方無共同協定",
-        Scenario::NoLink => "PLC 通道無回應",
-        Scenario::Unplug => "充電中失去 CP",
-        Scenario::Timeout => "電流請求等待逾時",
-        Scenario::HeavyCp => "CP 負載過大",
+        Scenario::Normal => "Normal charging · EV stop",
+        Scenario::Demo => "pyPLC demo battery · 20% to 98%",
+        Scenario::Immediate => "Completes on first poll",
+        Scenario::Patient => "Repeated waits for authorization, parameters and cable check",
+        Scenario::AuthTimeout => "External authorization wait timeout",
+        Scenario::ParameterTimeout => "Supply parameter wait timeout",
+        Scenario::CableTimeout => "Cable check wait timeout",
+        Scenario::Feedback => "Delayed lock and closure feedback",
+        Scenario::Taper => "Stepped current taper near target",
+        Scenario::Derating => "Temporary charger derating and recovery",
+        Scenario::Ramp => "Slower virtual precharge",
+        Scenario::Custom => "Custom battery and current limits",
+        Scenario::TargetSoc => "Short test · 10 Wh short of 80%",
+        Scenario::Full => "Long test · charge from 40% to 80%",
+        Scenario::LockTimeout => "Connector lock timeout",
+        Scenario::ContactorTimeout => "No contactor closure confirmation",
+        Scenario::CableRejected => "Cable check not passed",
+        Scenario::PrechargeTimeout => "Precharge voltage not reached",
+        Scenario::Limited => "Charger current limit 24 A",
+        Scenario::StationStop => "Normal charging · charger stop",
+        Scenario::Denied => "External authorization denied",
+        Scenario::SdpRetry => "No response to first discovery",
+        Scenario::NoCommon => "No common protocol on both sides",
+        Scenario::NoLink => "No response on PLC channel",
+        Scenario::Unplug => "CP lost while charging",
+        Scenario::Timeout => "Current request wait timeout",
+        Scenario::HeavyCp => "CP load too heavy",
     }
 }
 pub fn stage(r: &Row) -> &'static str {
@@ -57,17 +57,17 @@ pub fn stage(r: &Row) -> &'static str {
 pub fn status(r: &Run) -> String {
     let ok = r.outcome == Outcome::Completed;
     let result = match r.outcome {
-        Outcome::Completed => "正常結束",
-        Outcome::NoProtocol => "無共同協定",
-        Outcome::AuthorizationDenied => "授權被拒",
-        Outcome::CableCheckFailed => "電纜檢查失敗",
-        Outcome::TimedOut => "等待逾時",
-        Outcome::PilotLost => "CP 中斷",
-        Outcome::PilotOutOfRange => "CP 電壓超界",
-        Outcome::NoLink => "配對未完成",
+        Outcome::Completed => "Normal end",
+        Outcome::NoProtocol => "No common protocol",
+        Outcome::AuthorizationDenied => "Authorization denied",
+        Outcome::CableCheckFailed => "Cable check failed",
+        Outcome::TimedOut => "Wait timed out",
+        Outcome::PilotLost => "CP lost",
+        Outcome::PilotOutOfRange => "CP voltage out of range",
+        Outcome::NoLink => "Pairing not completed",
     };
     format!(
-        r#"<strong class="{}">{}　符合預期</strong><b>{}</b><span>虛擬時間 <b>{:.3} s</b></span><span>應用層訊息 <b>{}</b></span><span>電流回覆 <b>{} 輪</b></span>"#,
+        r#"<strong class="{}">{} (as expected)</strong><b>{}</b><span>Virtual time <b>{:.3} s</b></span><span>Application messages <b>{}</b></span><span>Current responses <b>{} rounds</b></span>"#,
         if ok { "" } else { "stop" },
         result,
         r.config.standard.name(),
@@ -78,9 +78,9 @@ pub fn status(r: &Run) -> String {
 }
 pub fn item(i: usize, r: &Row, selected: bool) -> String {
     let (class, direction) = match r.from {
-        "EVCC" => ("fwd", "EVCC 至 SECC"),
-        "SECC" => ("rev", "SECC 至 EVCC"),
-        _ => ("local", "本機"),
+        "EVCC" => ("fwd", "EVCC to SECC"),
+        "SECC" => ("rev", "SECC to EVCC"),
+        _ => ("local", "Local"),
     };
     let label = if class == "local" {
         format!("{} · {}", r.layer, r.name)
@@ -106,62 +106,62 @@ fn explanation(name: &str) -> &'static str {
         .or_else(|| name.strip_suffix("Res"))
         .unwrap_or(name);
     match key {
-        "CM_SLAC_PARM.REQ" | "CM_SLAC_PARM.CNF" => "兩端確認訊號衰減配對的參數。",
+        "CM_SLAC_PARM.REQ" | "CM_SLAC_PARM.CNF" => "Both sides confirm the parameters for signal-attenuation pairing.",
         "CM_START_ATTEN_CHAR.IND" | "CM_MNBC_SOUND.IND" => {
-            "虛擬車端發出配對測試訊息。衰減值由模擬通道提供，沒有使用實體 PLC 波形。"
+            "The virtual EV side sends pairing sounding messages. Attenuation values come from the simulated channel; no physical PLC waveform is used."
         }
         "CM_ATTEN_CHAR.IND" | "CM_ATTEN_CHAR.RSP" => {
-            "交換模擬衰減結果，確認雙方位於同一條虛擬連線。"
+            "Simulated attenuation results are exchanged to confirm that both sides are on the same virtual link."
         }
         "CM_SLAC_MATCH.REQ" | "CM_SLAC_MATCH.CNF" | "LinkReady" => {
-            "配對完成後等待數據鏈路就緒。兩個端點都確認後才開始服務探索。"
+            "After pairing, wait for the data link to be ready. Service discovery starts only after both endpoints confirm."
         }
-        "SECCDiscovery" => "車端用 IPv6 與 UDP 探索樁端。樁端回傳此次模擬使用的虛擬端點。",
-        "Established" => "虛擬 TCP 的三向交握已完成，兩個獨立網路堆疊都已進入 Established。",
+        "SECCDiscovery" => "The EV side discovers the charger over IPv6 and UDP. The charger returns the virtual endpoint used in this simulation.",
+        "Established" => "The virtual TCP three-way handshake is complete; both independent network stacks have entered Established.",
         "supportedAppProtocol" => {
-            "車端提出支援的協定，樁端決定能否採用。後續訊息必須使用雙方同意的 EXI 格式。"
+            "The EV side offers its supported protocols and the charger decides which to accept. Later messages must use the agreed EXI format."
         }
         "SessionSetup" | "SessionAssigned" => {
-            "建立新的通訊會話。後續每一筆訊息都會核對這個會話的識別碼。"
+            "A new communication session is set up. Every later message is checked against this session ID."
         }
-        "ServiceDiscovery" => "車端查詢樁端提供的充電服務與付款方式。",
+        "ServiceDiscovery" => "The EV side queries the charging services and payment options offered by the charger.",
         "PaymentServiceSelection" | "ServicePaymentSelection" => {
-            "選取充電服務及外部授權方式。本機模擬不連接金流系統。"
+            "Selects the charging service and external authorization method. The local simulation does not connect to any payment system."
         }
         "ContractAuthentication" | "Authorization" | "Authorized" => {
-            "等待模擬的外部授權決定。Ongoing 表示尚未完成，車端稍後再次查詢。"
+            "Waits for the simulated external authorization decision. Ongoing means not yet complete; the EV side queries again later."
         }
-        "ChargeParameterDiscovery" => "交換車輛與充電樁能接受的直流充電條件和功率上限。",
-        "CableCheck" | "CableChecked" => "等待模擬絕緣檢查完成。此處沒有實體絕緣量測。",
-        "PreCharge" => "虛擬電源逐步升壓。車端根據模型中的入口電壓決定是否完成預充。",
-        "PowerDelivery" | "DeliveryStarted" => "兩端以 PowerDelivery 確認開始或停止模擬供電。",
-        "CurrentDemand" => "車端依雙方上限提出電壓和電流需求。樁端回報的輸出值會與虛擬電表比對。",
-        "WeldingDetection" => "虛擬接觸器開啟後，車端確認樁端回報的電壓已下降。",
-        "SessionStop" => "車端請求終止會話，樁端確認。雙方皆須完成結束程序才算通過。",
-        "FIN" | "Closed" => "檢查兩端的終止狀態，釋放這次模擬使用的虛擬連線。",
-        "Invalid" => "在設定的取樣時間，CP 電壓未達 B 狀態範圍，已停止後續通訊。",
-        "A" => "CP 未連接。電源輸出維持關閉。",
-        "B" => "連接但尚未就緒。5% PWM 代表可進行數位通訊。",
-        "C" => "虛擬車端已就緒。此狀態本身不會開啟模擬輸出。",
+        "ChargeParameterDiscovery" => "Exchanges the DC charging conditions and power limits acceptable to the vehicle and the charger.",
+        "CableCheck" | "CableChecked" => "Waits for the simulated insulation check to finish. No physical insulation measurement is made here.",
+        "PreCharge" => "The virtual power supply ramps up the voltage. The EV side decides whether precharge is complete from the inlet voltage in the model.",
+        "PowerDelivery" | "DeliveryStarted" => "Both sides use PowerDelivery to confirm start or stop of simulated power delivery.",
+        "CurrentDemand" => "The EV side requests voltage and current within both limits. The output values reported by the charger are compared with the virtual meter.",
+        "WeldingDetection" => "After the virtual contactors open, the EV side confirms that the voltage reported by the charger has dropped.",
+        "SessionStop" => "The EV side requests session termination and the charger confirms. Both sides must complete the stop procedure to pass.",
+        "FIN" | "Closed" => "Checks the termination state on both sides and releases the virtual connection used in this simulation.",
+        "Invalid" => "At the configured sampling time the CP voltage was not within the state B range; further communication was stopped.",
+        "A" => "CP not connected. Power output stays off.",
+        "B" => "Connected but not ready. 5% PWM indicates digital communication is available.",
+        "C" => "The virtual EV side is ready. This state alone does not turn on the simulated output.",
         "LocalStop" | "CurrentZero" | "ContactorsOpened" | "PowerOff" => {
-            "停止模擬電流並確認虛擬輸出關閉。"
+            "Stops the simulated current and confirms the virtual output is off."
         }
         "LockRequested" | "Locked" | "Unlocked" => {
-            "接頭需先完成虛擬鎖定才能進入 C 狀態。模擬輸出關閉後才解除鎖定。"
+            "The connector must complete the virtual lock before entering state C. It is unlocked only after the simulated output is off."
         }
-        "Sequence" => "車端尚未收到模擬機構的確認。等待時間到期，結束這次會話。",
-        "Ongoing" => "等待中的階段已超時。車端結束這次會話，清除虛擬輸出。",
-        "ClosureRequested" => "預充完成。車端等待模型確認接觸器已經閉合。",
+        "Sequence" => "The EV side has not received confirmation from the simulated mechanism. The wait expired and this session ends.",
+        "Ongoing" => "The waiting stage has timed out. The EV side ends this session and clears the virtual output.",
+        "ClosureRequested" => "Precharge complete. The EV side waits for the model to confirm the contactors have closed.",
         "TargetReached" => {
-            "車端在首次收到達標回報時停充。一般模型用電量積分，pyPLC 示範模式用時間推算電量百分比。"
+            "The EV side stops charging on the first report that reaches the target. The default model integrates energy; the pyPLC demo mode estimates the percentage from time."
         }
-        "ContactorsClosed" => "只有在模型確認授權、電纜檢查及預充成功後，才會閉合虛擬接觸器。",
+        "ContactorsClosed" => "The virtual contactors close only after the model confirms authorization, cable check and precharge succeeded.",
         "FailClosed" | "Abort" | "PeerClosed" | "NoLink" | "LinkStalled" | "Response" => {
-            "通訊或授權未完成。模擬器會結束這次嘗試並清除虛擬輸出。"
+            "Communication or authorization was not completed. The simulator ends this attempt and clears the virtual output."
         }
-        "SdpRetry" => "第一次探索沒有回應。虛擬計時器到期後，車端會再次嘗試。",
-        "NetworkSummary" => "計入虛擬網路內的傳輸與確認封包。這個數字比應用層訊息數大。",
-        _ => "此項由離線模擬器記錄。",
+        "SdpRetry" => "The first discovery got no response. After the virtual timer expires, the EV side retries.",
+        "NetworkSummary" => "Counts transport and acknowledgment packets inside the virtual network. This number is larger than the application message count.",
+        _ => "Recorded by the offline simulator.",
     }
 }
 pub fn detail(run: &Run, i: usize) -> String {
@@ -169,7 +169,7 @@ pub fn detail(run: &Run, i: usize) -> String {
     let direction = match r.from {
         "EVCC" => "EVCC → SECC",
         "SECC" => "SECC → EVCC",
-        _ => "本機事件",
+        _ => "Local event",
     };
     let size = if r.bytes == 0 {
         String::new()
@@ -186,7 +186,7 @@ pub fn detail(run: &Run, i: usize) -> String {
             let s = &run.samples[index];
             write!(
                 data,
-                "<span class=sample>第 {} 輪 · SOC {}% · 累積 {:.3} Wh</span>",
+                "<span class=sample>Round {} · SOC {}% · cumulative {:.3} Wh</span>",
                 index + 1,
                 s.soc_percent,
                 s.energy_mwh as f64 / 1000.
@@ -196,7 +196,7 @@ pub fn detail(run: &Run, i: usize) -> String {
     }
     let states = if let Some(state) = r.state.and_then(|ix| run.states.get(ix)) {
         format!(
-            r#"<div class="states"><span>送出時的狀態</span><div><b>EVCC</b> {}</div><div><b>SECC</b> {}</div></div>"#,
+            r#"<div class="states"><span>State when sent</span><div><b>EVCC</b> {}</div><div><b>SECC</b> {}</div></div>"#,
             escape(&state.evcc),
             escape(&state.secc)
         )
@@ -215,9 +215,9 @@ pub fn detail(run: &Run, i: usize) -> String {
 pub fn meter(r: &Run) -> String {
     if r.samples.is_empty() {
         if r.config.scenario == Scenario::Timeout {
-            return format!("<p class=empty>車端未收到第一筆電流回覆，無法繪圖。</p><p class=empty>等待期間，虛擬電源累積了 <b>{:.3} Wh</b>。此值由樁端模型計算。</p>",r.total_mwh as f64/1000.);
+            return format!("<p class=empty>The EV side never received the first current response; nothing to plot.</p><p class=empty>During the wait the virtual power supply accumulated <b>{:.3} Wh</b>. This value is computed by the charger-side model.</p>",r.total_mwh as f64/1000.);
         }
-        return "<p class=empty>本次模擬在電流迴圈前結束。</p>".into();
+        return "<p class=empty>This simulation ended before the current loop.</p>".into();
     }
     let last = r.samples.last().unwrap();
     let top = r.samples.iter().map(|s| s.milliamps).max().unwrap();
@@ -227,7 +227,7 @@ pub fn meter(r: &Run) -> String {
         format!("{:.3} Wh", last.energy_mwh as f64 / 1000.)
     };
     let mut html = format!(
-        r#"<div class="numbers"><span>回報電壓<b>{:.0} V</b></span><span>峰值電流<b>{:.0} A</b></span><span>最後累積電量<b>{energy}</b></span></div>"#,
+        r#"<div class="numbers"><span>Reported voltage<b>{:.0} V</b></span><span>Peak current<b>{:.0} A</b></span><span>Final cumulative energy<b>{energy}</b></span></div>"#,
         last.millivolts as f64 / 1000.,
         top as f64 / 1000.
     );
@@ -244,17 +244,17 @@ pub fn meter(r: &Run) -> String {
             }
         }
         let seconds = r.elapsed_ms / 1000;
-        write!(html,r##"<svg viewBox="0 0 360 142" role="img" aria-label="模擬電池電量隨時間從百分之四十增加到百分之八十">
+        write!(html,r##"<svg viewBox="0 0 360 142" role="img" aria-label="Simulated battery charge rising over time from forty to eighty percent">
         <g stroke="#d2ddea" fill="none"><path d="M38 15H348M38 65H348M38 115H348" stroke-dasharray="3 4"/></g>
         <text y="19">80%</text><text y="69">60%</text><text y="119">40%</text>
         <path fill="#e3f5ef" d="{steps}V115Z"/><path d="{steps}" stroke="#087660" stroke-width="2" fill="none"/>
         <line id="marker" x1="0" x2="0" y1="12" y2="115" stroke="#2351c2" stroke-width="2"/>
-        <text x="38" y="137">0 分</text><text x="348" y="137" text-anchor="end">{} 分 {} 秒</text></svg>
-        <p>電池模型 40 kWh · SOC 40% → 80%</p>
-        <p>綠線顯示各輪回覆時的整數電量。藍線標示所選事件，位置隨左側時序移動。</p>"##,seconds/60,seconds%60).unwrap();
+        <text x="38" y="137">0 min</text><text x="348" y="137" text-anchor="end">{} min {} s</text></svg>
+        <p>Battery model 40 kWh · SOC 40% → 80%</p>
+        <p>The green line shows the integer charge level at each round response. The blue line marks the selected event and moves with the timeline on the left.</p>"##,seconds/60,seconds%60).unwrap();
         return html;
     }
-    html.push_str(r##"<svg viewBox="0 0 360 142" role="img" aria-label="每輪回報電流，縱軸單位為安培"><g stroke="#d2ddea" fill="none"><path d="M32 15H350M32 65H350M32 115H350" stroke-dasharray="3 4"/></g><text x="1" y="19">50 A</text><text x="1" y="69">25 A</text><text x="1" y="119">0 A</text>"##);
+    html.push_str(r##"<svg viewBox="0 0 360 142" role="img" aria-label="Reported current per round, vertical axis in amperes"><g stroke="#d2ddea" fill="none"><path d="M32 15H350M32 65H350M32 115H350" stroke-dasharray="3 4"/></g><text x="1" y="19">50 A</text><text x="1" y="69">25 A</text><text x="1" y="119">0 A</text>"##);
     let count = r.samples.len();
     let mut path = String::new();
     let mut dots = String::new();
@@ -274,21 +274,21 @@ pub fn meter(r: &Run) -> String {
         }
     }
     let end = if count > 1 {
-        format!(r#"<text x="350" y="137" text-anchor="end">第 {count} 輪</text>"#)
+        format!(r#"<text x="350" y="137" text-anchor="end">Round {count}</text>"#)
     } else {
         String::new()
     };
     let start = r.config.equipment.soc_pct();
-    write!(html,r##"<path d="{path}" stroke="#087660" stroke-width="2.5" fill="none"/>{dots}<text x="32" y="137">第 1 輪</text>{end}</svg><p>電池模型 40 kWh · SOC {start}% → {}%</p><p>各輪電流取自 CurrentDemand 回覆。電量依模擬時間積分，SOC 回報取整數。</p>"##,last.soc_percent).unwrap();
+    write!(html,r##"<path d="{path}" stroke="#087660" stroke-width="2.5" fill="none"/>{dots}<text x="32" y="137">Round 1</text>{end}</svg><p>Battery model 40 kWh · SOC {start}% → {}%</p><p>Current per round is taken from the CurrentDemand responses. Energy is integrated over simulated time; reported SOC is rounded to an integer.</p>"##,last.soc_percent).unwrap();
     html
 }
 pub fn checks(r: &Run) -> String {
     let mut h = String::new();
     for (k, v) in [
-        ("協定", r.config.standard.name().into()),
-        ("測試情境", title(r.config.scenario).into()),
+        ("Protocol", r.config.standard.name().into()),
+        ("Test scenario", title(r.config.scenario).into()),
         (
-            "車端與樁端電流上限",
+            "EV and charger current limits",
             format!(
                 "{} A / {} A",
                 r.config.equipment.vehicle_a, r.config.equipment.station_a
@@ -296,21 +296,21 @@ pub fn checks(r: &Run) -> String {
         ),
         ("EVCC", r.evcc_end.clone()),
         ("SECC", r.secc_end.clone()),
-        ("串流讀取次數", r.stream_reads.to_string()),
+        ("Stream reads", r.stream_reads.to_string()),
         (
-            "電源模型累積電量",
+            "Power model cumulative energy",
             format!("{:.3} Wh", r.total_mwh as f64 / 1000.),
         ),
         (
-            "交叉解碼",
-            format!("{} / {} 筆", r.independent_decodes, r.v2g_frames),
+            "Cross-decoding",
+            format!("{} / {} frames", r.independent_decodes, r.v2g_frames),
         ),
         (
-            "虛擬電源",
+            "Virtual power supply",
             if r.power_off {
-                "已關閉"
+                "Off"
             } else {
-                "未關閉"
+                "Not off"
             }
             .into(),
         ),
@@ -322,6 +322,6 @@ pub fn checks(r: &Run) -> String {
         )
         .unwrap();
     }
-    h.push_str("<p>使用 EIM 外部授權模型。離線執行 SLAC、IPv6、UDP、TCP 與 EXI，不含真實 PLC 載波、TLS 或硬體驗證。交叉解碼計算第二套 Rust 解碼器核對的 SAP 與 ISO 15118-2 訊息。</p>");
+    h.push_str("<p>Uses the EIM external authorization model. SLAC, IPv6, UDP, TCP and EXI run offline, without real PLC carrier, TLS or hardware verification. Cross-decoding counts the SAP and ISO 15118-2 messages checked by a second Rust decoder.</p>");
     h
 }

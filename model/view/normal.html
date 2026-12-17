@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>Pilot B1｜車樁通訊模擬</title>
+<title>Pilot B1 | EV-Charger Communication Simulation</title>
 <style>
 *{box-sizing:border-box}
 :root{--page:#f6f7f3;--sheet:#fff;--ink:#132f31;--watch:#123536;--muted:#526b6b;--minor:#617673;--rule:#ccd8d3;--light:#e6eee9;--green:#006952;--bright:#5ce3bc;--amber:#ffbe70;--rust:#91421d;--sand:#fff0db;--num:Consolas,"SFMono-Regular","Liberation Mono",monospace;--body:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif}
@@ -108,104 +108,104 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;
 <div class="screen">
 <header><div class="bar wrap">
 <div class="brand"><svg viewBox="0 0 46 32" width="47" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 16H12L15 6L20 26L25 6L30 26L34 16H41"/><circle r="3" cx="4" cy="16"/><circle r="3" cx="42" cy="16"/></g></svg><b>Pilot</b><span>B1</span></div>
-<nav aria-label="主要頁面"><a href="#session">車樁通訊</a><a href="#reference">pyPLC 比對</a><a href="#readiness">打樣檢查</a></nav>
-<div class="tools"><span class="hold"><i></i>暫緩打樣</span><button class="print" type="button" aria-label="列印三頁驗證摘要" title="列印驗證摘要"><svg width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 7V2h12v5M6 16H2V7h18v9h-4m-11-3h12v7H5zM15 10h2"/></svg><span>列印摘要</span></button></div>
+<nav aria-label="Main pages"><a href="#session">EV-charger communication</a><a href="#reference">pyPLC comparison</a><a href="#readiness">Prototype check</a></nav>
+<div class="tools"><span class="hold"><i></i>Prototype fabrication on hold</span><button class="print" type="button" aria-label="Print the three-page verification summary" title="Print verification summary"><svg width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 7V2h12v5M6 16H2V7h18v9h-4m-11-3h12v7H5zM15 10h2"/></svg><span>Print summary</span></button></div>
 </div></header>
 <main class="wrap">
-<noscript>此頁需開啟本機 JavaScript 才能顯示模擬結果。文字版資料保存在 sessions.csv、schedules.csv 和 meter.csv。</noscript>
+<noscript>This page needs local JavaScript enabled to show the simulation results. The text data is saved in sessions.csv, schedules.csv and meter.csv.</noscript>
 <section id="session" class="view">
-<div class="lead"><div><div class="overline"><span class="tiny-led"></span>離線模擬 &nbsp; / &nbsp; EVCC + SECC</div><h1>車樁通訊紀錄</h1>
-<p>兩端在記憶體內交換直流充電訊息。電壓、電流和電量都來自模型。</p></div>
+<div class="lead"><div><div class="overline"><span class="tiny-led"></span>Offline simulation &nbsp; / &nbsp; EVCC + SECC</div><h1>EV-charger communication log</h1>
+<p>Both sides exchange DC charging messages in memory. Voltage, current and energy all come from the model.</p></div>
 <div class="selectors">
-<div><div class="control-label">通訊協定</div><div role="group" aria-label="通訊協定" class="seg" id="profiles"><button data-p="din" aria-pressed="true">DIN 70121</button><button data-p="iso2" aria-pressed="false">ISO 15118-2</button></div></div>
-<label><span class="control-label">測試情境 <small>27</small></span><select id="pick" aria-label="選擇測試情境"></select></label>
+<div><div class="control-label">Protocol</div><div role="group" aria-label="Protocol" class="seg" id="profiles"><button data-p="din" aria-pressed="true">DIN 70121</button><button data-p="iso2" aria-pressed="false">ISO 15118-2</button></div></div>
+<label><span class="control-label">Test scenario <small>27</small></span><select id="pick" aria-label="Select test scenario"></select></label>
 </div></div>
-<div class="shortcuts" id="shortcut" aria-label="常用情境">
-<button data-s="normal">車端停止</button><button data-s="full">40% 至 80%</button><button data-s="derating">樁端降流</button><button data-s="taper">接近目標降流</button><button data-s="station-stop">樁端停止</button><button data-s="pyplc-demo">示範電池</button><button data-s="timeout">等待逾時</button>
+<div class="shortcuts" id="shortcut" aria-label="Common scenarios">
+<button data-s="normal">EV stop</button><button data-s="full">40% to 80%</button><button data-s="derating">Charger derating</button><button data-s="taper">Taper near target</button><button data-s="station-stop">Charger stop</button><button data-s="pyplc-demo">Demo battery</button><button data-s="timeout">Wait timed out</button>
 </div>
 <div class="mainpair">
-<section class="plot"><div class="plot-head"><h2 id="graphTitle">電流變化</h2>
-<div class="plot-tabs" id="plotMode" role="group" aria-label="選擇圖表"><button data-mode="current" aria-pressed="true">電流</button><button data-mode="energy" aria-pressed="false">電量與 SOC</button></div></div>
+<section class="plot"><div class="plot-head"><h2 id="graphTitle">Current over time</h2>
+<div class="plot-tabs" id="plotMode" role="group" aria-label="Select chart"><button data-mode="current" aria-pressed="true">Current</button><button data-mode="energy" aria-pressed="false">Energy and SOC</button></div></div>
 <div id="chartarea">
 <div class="key" id="legend"></div>
 <div class="graph" id="graph"></div>
-<div class="readout"><div class="sliderbox"><output id="round" for="cursor"></output><div class="roundcontrol" id="jumpTools"><button id="backRound" aria-label="上一輪">−</button><label for="jumpRound">前往</label><input id="jumpRound" type="number" inputmode="numeric" min="1" step="1" aria-label="輸入輪次"><button id="aheadRound" aria-label="下一輪">＋</button></div><input id="cursor" type="range" min="0" max="7" step="1" value="0" aria-label="查看充電輪次"></div><div id="values" aria-live="polite"></div></div></div>
+<div class="readout"><div class="sliderbox"><output id="round" for="cursor"></output><div class="roundcontrol" id="jumpTools"><button id="backRound" aria-label="Previous round">−</button><label for="jumpRound">Go to</label><input id="jumpRound" type="number" inputmode="numeric" min="1" step="1" aria-label="Enter round"><button id="aheadRound" aria-label="Next round">+</button></div><input id="cursor" type="range" min="0" max="7" step="1" value="0" aria-label="Browse charging rounds"></div><div id="values" aria-live="polite"></div></div></div>
 <div class="empty" id="empty" hidden><div><svg width="80" height="40" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 21h14l5-15 7 28 5-13h7m11 0h28" stroke-linejoin="round"/><path d="M43 12v18" stroke-dasharray="3 3"/></svg><h3 id="why"></h3><p id="halt"></p></div></div>
 </section>
 <aside class="verdict" aria-live="polite">
-<div class="result-head"><h2>本次會話</h2><span id="done"></span></div>
+<div class="result-head"><h2>This session</h2><span id="done"></span></div>
 <div class="result-body"><div id="stopreason"></div><strong id="energy"></strong><div id="method"></div></div>
 <dl id="metrics"></dl>
-<div class="safety"><span>結束時</span><b id="final"></b></div>
+<div class="safety"><span>At end</span><b id="final"></b></div>
 </aside>
 </div>
 <div class="annotation" id="annotation"></div>
 <div class="bottompair">
-<section class="sequence"><div class="section-head"><h2>通訊順序</h2><div class="pager"><button id="firstStage">起點</button><button id="prevStage" aria-label="上一階段">‹</button><span id="stepIndex"></span><button id="nextStage" aria-label="下一階段">›</button><button id="lastStage">終點</button></div></div>
-<div class="routehead"><b>階段</b><b>EVCC</b><span></span><b>SECC</b><b>時間 <small>ms</small></b></div>
-<div class="stream" id="route" role="group" aria-label="各階段訊息與時間"></div>
+<section class="sequence"><div class="section-head"><h2>Communication sequence</h2><div class="pager"><button id="firstStage">Start</button><button id="prevStage" aria-label="Previous stage">‹</button><span id="stepIndex"></span><button id="nextStage" aria-label="Next stage">›</button><button id="lastStage">End</button></div></div>
+<div class="routehead"><b>Stage</b><b>EVCC</b><span></span><b>SECC</b><b>Time <small>ms</small></b></div>
+<div class="stream" id="route" role="group" aria-label="Messages and timing per stage"></div>
 <div id="pointdata" aria-live="polite"></div>
 </section>
 <section class="aside-table">
-<div class="section-head"><h2>兩端處理時間</h2><span>同一情境重跑 5 次</span></div>
-<p>每次改變兩端處理一組請求與回覆的虛擬時間，觀察停充結果及電量。這些時間不代表實體 PLC 的延遲。</p>
-<table><thead><tr><th>來回時間</th><th>電流回覆</th><th>虛擬時間</th><th>電量 <small>Wh</small></th></tr></thead><tbody id="timing"></tbody></table>
+<div class="section-head"><h2>Processing time on both sides</h2><span>Same scenario rerun 5 times</span></div>
+<p>Each run changes the virtual time both sides take to handle one request/response pair, then records the stop result and energy. These times do not represent physical PLC latency.</p>
+<table><thead><tr><th>Round-trip time</th><th>Current responses</th><th>Virtual time</th><th>Energy <small>Wh</small></th></tr></thead><tbody id="timing"></tbody></table>
 <p class="fine" id="timingnote"></p>
 <div id="contract"></div>
 </section>
 </div>
 </section>
 <section class="view" id="reference" hidden>
-<div class="lead"><div><div class="overline">pyPLC &nbsp; / &nbsp; b94eac9</div><h1>正常充電流程比對</h1><p>用兩種方法核對上游程式。先驗證計算與狀態轉移，再看實際編解碼的雙端流程。</p></div></div>
+<div class="lead"><div><div class="overline">pyPLC &nbsp; / &nbsp; b94eac9</div><h1>Normal charging flow comparison</h1><p>The upstream code is checked in two ways: first the calculations and state transitions, then the two-sided flow with real encoding and decoding.</p></div></div>
 <div class="summary-band">
-<div><small>上游行為模型</small><strong>11 <em>種情境</em></strong><p>含最後一次輪詢才完成、等候逾時、車端及樁端停止。</p></div>
-<div><small>對照相同階段</small><strong id="stages"></strong><p>每套協定各比 10 種情境。合併連續同類請求後核對先後順序。</p></div>
-<div><small>保留的差異</small><strong class="caution">樁端停止</strong><p>兩套協定各有一組收尾方式不同。兩端關閉輸出不等於完成正常結束。</p></div>
+<div><small>Upstream behavior model</small><strong>11 <em>scenarios</em></strong><p>Includes completion on the last poll, wait timeouts, and EV-side and charger-side stops.</p></div>
+<div><small>Matching stages</small><strong id="stages"></strong><p>Each protocol is compared across 10 scenarios. Consecutive requests of the same type are merged before the order is checked.</p></div>
+<div><small>Known difference</small><strong class="caution">Charger stop</strong><p>Each protocol has one case with a different shutdown sequence. Both sides switching off output is not the same as a normal end.</p></div>
 </div>
 <div class="comparegrid">
-<section><h2>上游行為模型</h2>
-<p>依車端及樁端的 Python 狀態機，在 Rust 以固定時間步進重寫。只交換抽象動作和數值，沒有資料封包。</p>
-<label><span class="control-label">選擇上游情境</span><select id="refselect"></select></label>
+<section><h2>Upstream behavior model</h2>
+<p>The EV-side and charger-side Python state machines are rewritten in Rust with a fixed time step. Only abstract actions and values are exchanged; there are no data packets.</p>
+<label><span class="control-label">Select upstream scenario</span><select id="refselect"></select></label>
 <div id="refdetails"></div>
 <div id="refchecks"></div>
 </section>
-<section><h2>實際編解碼的 Rust 配對</h2><p>兩端有各自的應用狀態機，透過記憶體中的 IPv6、UDP、TCP 傳送 V2GTP 與 EXI。電池、電表與時鐘共用同一個虛擬環境。</p>
+<section><h2>Rust pair with real encoding and decoding</h2><p>Each side has its own application state machine and sends V2GTP and EXI over in-memory IPv6, UDP and TCP. Battery, meter and clock share one virtual environment.</p>
 <div id="refpeer"></div>
-<div class="subnote"><h3>為何樁端停止要分開看</h3>
-<p>收到樁端停止通知時，上游車端轉入保護性收尾。另一套 Rust 通訊核心會完成停供、熔接檢查與會話結束。兩種行為都有測試，產品版仍需定案。</p></div>
+<div class="subnote"><h3>Why charger stop is shown separately</h3>
+<p>When the charger-side stop notice arrives, the upstream EV side enters a protective shutdown. The separate Rust communication core completes power-off, welding detection and session end. Both behaviors are tested; the product version is still to be decided.</p></div>
 </section>
 </div>
-<section class="block"><h2>目前可核對的範圍</h2>
+<section class="block"><h2>What can be checked now</h2>
 <div class="listlines">
-<div><h3>訊息格式</h3><p><span id="externalCheck"></span></p></div>
-<div><h3>訊息選擇與連線</h3><p id="agreements"></p></div>
-<div><h3>讀取大小與重啟</h3><p>以兩種協定、三種電壓、車端與樁端各三種電流上限、三種初始 SOC、三種讀取大小組成 486 個案例。另有 52 組前序情境結束後，重新建立模擬器，核對新一輪結果是否與首次一致。</p></div>
-<div><h3>上游數值</h3><p>依據上游車端的判斷分支及模擬樁端讀值，逐輪核對 11 個情境的 930 次請求、回覆與處理時間。另核對 171 個數值時間點、連線層級和逾時。沒有直接執行整套 Python 車樁程式。</p></div>
-<div><h3>仍有差異</h3><p>上游模型採用 30 ms 步進，停充回覆等待設定為 1 秒並向上取整。上游先進入 CP C 再等待鎖定，配對模型先等虛擬鎖定再切換。示範電池的電壓設定、預充模型、輪詢間隔和逾時策略也不同。</p></div>
-<div><h3>適用邊界</h3><p>對照範圍限一般直流與模擬外部授權。ISO 15118-2 是擴充驗證。未驗證實體 PLC 訊號、憑證式即插即充、後台付款、整機安全或認證。不同軟體之間的互通仍需第三方設備驗證。</p></div>
+<div><h3>Message format</h3><p><span id="externalCheck"></span></p></div>
+<div><h3>Protocol selection and connection</h3><p id="agreements"></p></div>
+<div><h3>Read sizes and restarts</h3><p>Two protocols, three voltages, three current limits each on the EV and charger side, three initial SOC values and three read sizes form 486 cases. In 52 more sets, the simulator is rebuilt after a preceding scenario ends, and the new run is checked against the first.</p></div>
+<div><h3>Upstream values</h3><p>Following the upstream EV-side decision branches and simulated charger readings, 930 requests, responses and processing times across 11 scenarios are checked per round. Another 171 value time points, connection levels and timeouts are also checked. The full Python EV and charger programs were not run directly.</p></div>
+<div><h3>Remaining differences</h3><p>The upstream model uses a 30 ms step, and the stop-response wait is set to 1 second, rounded up. Upstream enters CP state C before waiting for the lock; the pair model waits for the virtual lock before switching. The demo battery voltage setting, precharge model, polling interval and timeout strategy also differ.</p></div>
+<div><h3>Scope limits</h3><p>The comparison covers only standard DC and simulated external authorization. ISO 15118-2 is an extended check. Physical PLC signals, certificate-based Plug and Charge, backend payment, system safety and certification are not verified. Interoperability between different software stacks still needs third-party equipment testing.</p></div>
 </div></section></section>
 
 <section id="readiness" class="view" hidden>
-<div class="lead"><div><div class="overline">B1 &nbsp; / &nbsp; 低壓工程樣板</div><h1>目前先做設計審查</h1><p>兩張板都規劃板上 Linux 與 PLC。還沒有證據證明只接 USB-C 就能獨立工作。</p></div></div>
-<div class="holdbox"><b>暫緩打樣</b><p>工程資料可供電路與製程審查。兩路低壓訊號保持未接負載。禁止將此版用於車輛、充電設備或高壓。</p></div>
-<section class="block"><div class="section-head"><h2>送樣前需要確認的五件事</h2><span>設計基準 2026-12-15</span></div>
+<div class="lead"><div><div class="overline">B1 &nbsp; / &nbsp; Low-voltage engineering prototype</div><h1>Design review comes first</h1><p>Both boards plan on-board Linux and PLC. There is no evidence yet that they work standalone on USB-C alone.</p></div></div>
+<div class="holdbox"><b>Prototype fabrication on hold</b><p>The engineering data is ready for circuit and manufacturing review. The two low-voltage signals stay unloaded. Do not use this revision on vehicles, charging equipment or high voltage.</p></div>
+<section class="block"><div class="section-head"><h2>Five items to confirm before fabrication</h2><span>Design baseline 2026-12-15</span></div>
 <div id="gate-list" class="listlines gates"></div>
 </section>
 <div class="comparegrid">
-<section><h2>CP 與 PP 交叉驗證</h2><p>24 組控制導引條件、30 組線束讀值和兩套協定。線束分類不代表線材額定電流或接頭相容。</p>
-<table><thead><tr><th>每套協定</th><th>PP 停止</th><th>CP 停止</th><th>正常結束</th></tr></thead><tbody id="cross"></tbody></table>
-<p class="fine">PP 條件未通過時，未啟動配對。CP 檢查另有 12 組在範圍內及 12 組超出範圍。這些離散點不代表連續波形或實測容差。</p></section>
-<section><h2>USB-C 與供電預算</h2><p>兩張板各取 5 種電源條件及 5 種負載條件。625 種組合只比對現有供電假設，不代表實際發生 625 次 USB-C 協商。</p>
-<table><thead><tr><th>分類</th><th>組合數</th></tr></thead><tbody id="power"></tbody></table>
-<p class="fine">36 是固定組合下同時符合預算的數量。這份試算沒有取樣機率，無法推論量產良率。</p></section>
+<section><h2>CP and PP cross-check</h2><p>24 Control Pilot (CP) conditions, 30 harness readings and two protocols. The harness class does not indicate cable current rating or connector compatibility.</p>
+<table><thead><tr><th>Per protocol</th><th>PP stop</th><th>CP stop</th><th>Normal end</th></tr></thead><tbody id="cross"></tbody></table>
+<p class="fine">When the PP condition fails, pairing does not start. The CP check also has 12 sets in range and 12 sets out of range. These discrete points do not represent continuous waveforms or measured tolerances.</p></section>
+<section><h2>USB-C and power budget</h2><p>Each board takes 5 source conditions and 5 load conditions. The 625 combinations only check the current power assumptions; they do not mean 625 actual USB-C negotiations.</p>
+<table><thead><tr><th>Category</th><th>Combinations</th></tr></thead><tbody id="power"></tbody></table>
+<p class="fine">36 is the number of fixed combinations that meet the budget. This estimate has no sampling probability and cannot predict production yield.</p></section>
 </div>
-<section class="block"><h2>首批低壓樣板回來後</h2><div class="listlines">
-<div><h3>兩端獨立開機</h3><p>驗證實際電源、冷啟動、重新啟動、模組辨識、斷電復原、更新與版本回復，記錄每一張板的測試結果。</p></div>
-<div><h3>通訊與線束實測</h3><p>用隔離的低壓測試治具檢查 CP、PP、鎖定回讀及實體 PLC 通道，核對兩套線束的接合、校準及穩定性。兩路保留訊號只列入低壓假負載驗證計畫。</p></div>
-<div><h3>進入產品驗證前</h3><p>獨立硬體安全審查、電磁相容、熱與長時間運轉、第三方互通及適用標準符合性，均需另行規劃。通訊紀錄不能證明實體接觸器、絕緣或保護設備正常。</p></div>
+<section class="block"><h2>After the first low-voltage prototypes arrive</h2><div class="listlines">
+<div><h3>Standalone boot on both sides</h3><p>Verify real power, cold start, restart, module detection, power-loss recovery, updates and version rollback, and record the test results for each board.</p></div>
+<div><h3>Communication and harness measurements</h3><p>Use an isolated low-voltage test fixture to check CP, PP, lock readback and the physical PLC channel, and verify mating, calibration and stability of both harnesses. The two reserved signals are only included in the low-voltage dummy-load test plan.</p></div>
+<div><h3>Before product validation</h3><p>Independent hardware safety review, EMC, thermal and long-duration operation, third-party interoperability and compliance with applicable standards all need separate planning. Communication logs cannot prove that physical contactors, insulation or protective devices work.</p></div>
 </div></section></section>
 </main>
-<footer class="wrap foot"><span>Pilot B1 &nbsp; / &nbsp; 直流充電通訊模型</span><span>固定案例，在本機檢視 &nbsp; · &nbsp; 不連接實體設備</span></footer></div>
+<footer class="wrap foot"><span>Pilot B1 &nbsp; / &nbsp; DC charging communication model</span><span>Fixed cases, viewed locally &nbsp; · &nbsp; No physical equipment connected</span></footer></div>
 <div id="paper"></div>
 <script id="data" type="application/json">__REPORT_DATA__</script>
 <script>
@@ -213,50 +213,50 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;
 const $=s=>document.getElementById(s), all=s=>[...document.querySelectorAll(s)],data=JSON.parse($('data').textContent);
 const n=v=>v.toLocaleString('en-US'), dec=(x,d=3)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const set=(id,t)=>{$(id).textContent=t},put=(id,h)=>{$(id).innerHTML=h};
-const currentName=v=>v+' A', duration=t=>t<60000?dec(t/1000)+' s':Math.floor(t/60000)+' 分 '+dec((t%60000)/1000,2)+' 秒';
+const currentName=v=>v+' A', duration=t=>t<60000?dec(t/1000)+' s':Math.floor(t/60000)+' min '+dec((t%60000)/1000,2)+' s';
 const wh=e=>dec(e/1000), eu=e=>e>=1e6?dec(e/1e6,6)+' kWh':wh(e)+' Wh';
 const tr=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
 const dl=items=>items.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
 const pick=(c,p='din')=>data.sessions.find(x=>x.case===c&&x.profile===p);
-const profiles={din:"DIN 70121",iso2:"ISO 15118-2"}, tempos={Fast:"2 ms",Regular:"6 ms",Moderate:"14 ms",Busy:"36 ms",Variable:"變動"};
+const profiles={din:"DIN 70121",iso2:"ISO 15118-2"}, tempos={Fast:"2 ms",Regular:"6 ms",Moderate:"14 ms",Busy:"36 ms",Variable:"Variable"};
 const externalNote=data.baseline_summary_match?
- '基準版另用 EVerest libcbv2g 核對五種速度的 '+n(data.counts.all_exi)+' 份 EXI 文件，完整解碼並重新編碼，逐位元組相同。含重複輪詢。':
- '本次各組摘要與基準版不同，須重新執行獨立編解碼檢查。';
-set('externalCheck','本次 270 組共送達 '+n(data.counts.all_exi)+' 份 EXI 文件。'+externalNote+(data.baseline_summary_match?' 本次的測次摘要和基準一致。':'')+' 獨立檢查是額外測試，未內建於模擬器。');
+ 'The baseline also used EVerest libcbv2g to check '+n(data.counts.all_exi)+' EXI documents across five speeds; each was fully decoded and re-encoded, byte-for-byte identical. Repeated polls included.':
+ 'The per-set summaries of this run differ from the baseline; rerun the independent encode/decode check.';
+set('externalCheck','The 270 sets of this run delivered '+n(data.counts.all_exi)+' EXI documents. '+externalNote+(data.baseline_summary_match?' The run summaries of this run match the baseline.':'')+' The independent check is an extra test and is not built into the simulator.');
 const groups=[
- ['正常與電量目標',['normal','full','pyplc-demo','target-soc','taper','station-stop']],
- ['電流限制與等待',['limited','derating','custom','ready-now','wait-ready','slow-precharge','feedback','sdp-retry']],
- ['未開始充電',['cp-load','no-link','no-common','denied','auth-timeout','offer-timeout','lock-timeout','cable-rejected','cable-timeout','precharge-timeout','contactor-timeout']],
- ['充電中止',['timeout','unplug']]
+ ['Normal and energy target',['normal','full','pyplc-demo','target-soc','taper','station-stop']],
+ ['Current limits and waits',['limited','derating','custom','ready-now','wait-ready','slow-precharge','feedback','sdp-retry']],
+ ['Charging not started',['cp-load','no-link','no-common','denied','auth-timeout','offer-timeout','lock-timeout','cable-rejected','cable-timeout','precharge-timeout','contactor-timeout']],
+ ['Charging aborted',['timeout','unplug']]
 ];
 for(const [name,ids] of groups){const g=document.createElement('optgroup');g.label=name;for(const id of ids){const s=pick(id);g.append(new Option(s.title,id))}$('pick').append(g)}
-const refLabels={Demo:'示範電池達標',DriverStop:'由車端停止',StationStop:'由樁端停止',WaitForReady:'多輪等待',LastReady:'最後一次輪詢才完成',WaitForUserExpired:'授權輪詢逾時',WaitForParamsExpired:'供電參數逾時',WaitForCableExpired:'電纜檢查逾時',WaitForLockExpired:'等不到鎖定',WaitForInletExpired:'等不到預充',WaitForClosureExpired:'等不到閉合回報'};
+const refLabels={Demo:'Demo battery reaches target',DriverStop:'Stopped by EV side',StationStop:'Stopped by charger side',WaitForReady:'Multi-round wait',LastReady:'Completes on last poll',WaitForUserExpired:'Authorization poll timeout',WaitForParamsExpired:'Supply parameter timeout',WaitForCableExpired:'Cable check timeout',WaitForLockExpired:'Lock never confirmed',WaitForInletExpired:'Precharge never ready',WaitForClosureExpired:'Closure never reported'};
 for(const x of data.reference)$('refselect').append(new Option(refLabels[x.example],x.example));
 const gates=[
- ['供電與溫升','兩張板各有 3 組穩態條件符合預算，重載與線材壓降兩組超出預算。','先界定允許的電源、線材與負載範圍，完成冷啟動、瞬態及熱預算審查。一般 5 V 電源不符合 B1 假設。'],
- ['板上 PLC','兩端均規劃內建模組。直流環境下，SECC 的同步條件尚未確認。','請模組供應商確認角色、韌體版本、供貨及目標使用情境，再核對介面與隔離設計。'],
- ['CP、PP 與線束','導引檢查在部分負載下無法按時回到待機。CCS1、CCS2 尚無完整對接件與實測。','確認線束料號、公差、回讀與校準計畫。兩路低壓介面仍屬預留，舊繼電器規格和用途尚未核定。'],
- ['製程與組裝','KiCad 規則檢查無錯誤。USB 模型的 16 組公差條件有 4 組超出專案範圍，車端 2 個、樁端 5 個端子仍待試配。','需要板廠確認實際疊構和阻抗，組裝廠確認焊盤、填孔、鋼網、端子公差及用料。'],
- ['軟體與驗收','目前驗證的是雙端離線模型，整機映像與開機流程尚無驗收。','定案樁端停充策略，備妥低壓治具、測項、失敗判準、版本追溯與回復計畫。由獨立硬體工程師完成安全審查。']
+ ['Power supply and temperature rise','Each board has 3 steady-state conditions within budget; the heavy-load and cable-drop conditions exceed it.','First define the allowed source, cable and load ranges, then complete cold-start, transient and thermal budget reviews. A generic 5 V supply does not meet the B1 assumptions.'],
+ ['On-board PLC','Both sides plan a built-in module. In a DC environment, the SECC synchronization conditions are not yet confirmed.','Ask the module supplier to confirm role, firmware version, supply and target use case, then check the interface and isolation design.'],
+ ['CP, PP and harness','Under some loads the pilot check cannot return to standby in time. CCS1 and CCS2 have no complete mating parts or measurements yet.','Confirm harness part numbers, tolerances, readback and calibration plan. The two low-voltage interfaces remain reserved; the legacy relay specification and purpose are not yet approved.'],
+ ['Manufacturing and assembly','KiCad rule checks show no errors. 4 of 16 tolerance conditions in the USB model exceed the project range, and 2 EV-side and 5 charger-side terminals still await test fitting.','The board house must confirm the actual stackup and impedance; the assembler must confirm pads, via filling, stencil, terminal tolerances and materials.'],
+ ['Software and acceptance','Only the two-sided offline model is verified so far; the full system image and boot flow have no acceptance yet.','Decide the charger-side stop strategy and prepare the low-voltage fixture, test items, failure criteria, version traceability and rollback plan. An independent hardware engineer completes the safety review.']
 ];
 put('gate-list',gates.map(([a,b,c],i)=>'<div><h3><small>0'+(i+1)+'</small>'+a+'</h3><p><b>'+b+'</b> '+c+'</p></div>').join(''));
-put('cross',['Ccs1','Ccs2'].map(h=>tr([h.toUpperCase(),...data.inputs['din / '+h]])).join('')+tr(['兩套合計',720,360,360]));
-put('power',[['電源條件不符',data.counts.source_held],['負載條件不符',data.counts.rail_held],['同時符合預算',data.counts.budget_within]].map(tr).join(''));
-put('stages',data.counts.same_stages+' <em>/ '+data.comparison.length+' 組</em>');
-set('agreements','獨立檢查 '+data.choices.length+' 組協定組合，10 組選到共同協定、2 組無共同協定。每次端到端配對只提出一種協定。另以同一個連線管理模型測試兩次造訪，確認連線層級回落與重新啟動。');
+put('cross',['Ccs1','Ccs2'].map(h=>tr([h.toUpperCase(),...data.inputs['din / '+h]])).join('')+tr(['Both protocols',720,360,360]));
+put('power',[['Source condition not met',data.counts.source_held],['Load condition not met',data.counts.rail_held],['Within budget on both',data.counts.budget_within]].map(tr).join(''));
+put('stages',data.counts.same_stages+' <em>/ '+data.comparison.length+' sets</em>');
+set('agreements','Independently checked '+data.choices.length+' protocol combinations: 10 select a common protocol and 2 have none. Each end-to-end pairing offers only one protocol. The same connection manager model is also tested over two visits to confirm connection-level fallback and restart.');
 function showRef(){
  const u=data.reference.find(x=>x.example===$('refselect').value);
  const compared=data.comparison.filter(x=>x[0]===u.example), v=u.visits;
  put('refdetails','<h3>'+refLabels[u.example]+'</h3><dl>'+dl([
- ['虛擬時間',duration(u.duration)],['授權輪詢',v.Authorize||0],['供電參數',v.Parameters||0],['電纜檢查',v.Cable||0],['預充輪詢',v.Precharge||0],['電流交換',v.Demand||0],['決定停充時的示範 SOC',v.Demand?u.at_decision/2+'%':'未進入充電'],['SessionStop',u.session_stop?'已完成':'未執行'],['虛擬輸出',u.released?'已解除':'待檢查']])+'</dl>');
+ ['Virtual time',duration(u.duration)],['Authorization polls',v.Authorize||0],['Supply parameters',v.Parameters||0],['Cable check',v.Cable||0],['Precharge polls',v.Precharge||0],['Current exchanges',v.Demand||0],['Demo SOC at stop decision',v.Demand?u.at_decision/2+'%':'Charging not reached'],['SessionStop',u.session_stop?'Completed':'Not run'],['Virtual output',u.released?'Released':'To check']])+'</dl>');
  const same=compared.every(x=>x[3]==='SameStages');
- set('refchecks',!compared.length?'僅檢查上游的輪詢上限。':same?'兩套協定的請求階段順序均相符。':'兩套協定都與上游的停止順序不同。');
+ set('refchecks',!compared.length?'Only the upstream polling limit is checked.':same?'Request stage order matches for both protocols.':'Both protocols differ from the upstream stop order.');
  if(!compared.length){
-   put('refpeer','<h3>這一組只測參考模型</h3><p>上游先檢查完成狀態，再判斷是否逾時。第 120 次授權、第 60 次供電參數、第 61 次電纜檢查若剛好完成，應繼續充電。配對核心採計時器，因此不把輪數當成相同。</p>');
+   put('refpeer','<h3>This case tests the reference model only</h3><p>Upstream checks the completion state before deciding on a timeout. If the 120th authorization, 60th supply parameter or 61st cable check poll completes just in time, charging should continue. The pair core uses timers, so round counts are not treated as equal.</p>');
    return;
  }
  const items=compared.map(z=>pick(z[2],z[1]));
- put('refpeer','<h3>'+items[0].title+'</h3><table><thead><tr><th>協定</th><th>應用訊息</th><th>電流回覆</th><th>會話結束</th></tr></thead><tbody>'+items.map(s=>tr([profiles[s.profile],n(s.messages),n(s.loops),s.session_stop?'完成':'未完成'])).join('')+'</tbody></table><button id="jump">檢視這組通訊紀錄 →</button>');
+ put('refpeer','<h3>'+items[0].title+'</h3><table><thead><tr><th>Protocol</th><th>Application messages</th><th>Current responses</th><th>Session end</th></tr></thead><tbody>'+items.map(s=>tr([profiles[s.profile],n(s.messages),n(s.loops),s.session_stop?'Done':'Not done'])).join('')+'</tbody></table><button id="jump">View this communication log →</button>');
  $('jump').onclick=()=>{choose(items[0].case);location.hash='session'};
 }
 $('refselect').onchange=showRef;showRef();
@@ -278,28 +278,28 @@ for(const b of all('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;drawChart()
 $('pick').onchange=()=>choose($('pick').value);
 
 const explanation={
- 'pyplc-demo':'示範 SOC 隨虛擬時間快速上升。車端在首次觀察到 98% 以上時要求停止，虛擬電表仍依每段電流積分。這個百分比不能換算成實際充入的電量。',
- full:'40 kWh 電池從 40% 到 80%，目標增量為 16 kWh。可輸入輪次或移動滑桿查看每一筆讀值。曲線保留變化點，等速區段只取部分點繪圖。',
- 'target-soc':'起始電量 31,990 Wh，距離目標 10 Wh。車端收到第一筆達標回覆時停止，因此最後一輪可能略超過目標。',
- taper:'車端接近目標時分段降低電流需求，這是固定模型，未模擬電芯溫度或化學反應。',
- derating:'第 3 輪由樁端降至 12 A。車端讀取新上限後，下一輪跟著調整需求。樁端恢復供應後，實際電流逐步回升。',
- 'station-stop':'本次配對核心在收到樁端停止通知後，繼續完成會話結束。上游參考模型會進入保護收尾，詳見 pyPLC 比對。',
- feedback:'等候鎖定和閉合回讀，再進入充電。停止後收到三次殘壓回報，最後一次通過後才結束會話。',
- timeout:'第一筆電流回覆沒有送達車端。電量來自停等期間的虛擬電路積分，沒有補造車端量測值。',
- unplug:'控制導引中斷後，停止交換並解除虛擬輸出。最後一筆讀值取自中斷前。',
- 'cp-load':'配對前已被 CP 條件擋下，沒有進入應用層。',
- 'no-link':'虛擬通道沒有完成配對。沒有執行服務探索、充電協商或電流交換。'
+ 'pyplc-demo':'The demo SOC rises quickly with virtual time. The EV side requests a stop the first time it sees 98% or more, while the virtual meter still integrates each current segment. This percentage cannot be converted into energy actually delivered.',
+ full:'A 40 kWh battery from 40% to 80%, a target increase of 16 kWh. Enter a round or move the slider to see each reading. The curve keeps change points and plots only some points in constant-rate sections.',
+ 'target-soc':'Starting energy 31,990 Wh, 10 Wh short of the target. The EV side stops on the first response that reaches the target, so the last round may slightly exceed it.',
+ taper:'The EV side lowers its current demand in steps near the target. This is a fixed model; cell temperature and chemistry are not simulated.',
+ derating:'In round 3 the charger side derates to 12 A. After the EV side reads the new limit, it adjusts its demand in the next round. Once the charger restores supply, the actual current ramps back up.',
+ 'station-stop':'In this run the pair core completes the session end after the charger-side stop notice. The upstream reference model enters a protective shutdown instead; see the pyPLC comparison.',
+ feedback:'Waits for lock and closure readback before charging. After the stop, three residual-voltage reports arrive, and the session ends only after the last one passes.',
+ timeout:'The first current response never reached the EV side. The energy comes from the virtual circuit integration during the wait; no EV-side measurement was fabricated.',
+ unplug:'After the Control Pilot is interrupted, the exchange stops and the virtual output is released. The last reading is from before the interruption.',
+ 'cp-load':'Blocked by the CP condition before pairing; the application layer was never reached.',
+ 'no-link':'The virtual channel did not complete pairing. No service discovery, charge negotiation or current exchange took place.'
 };
 function choose(name){
  s=pick(name,profile);$('pick').value=name;
  active('shortcut','s',name);active('profiles','p',profile);
  const ok=s.outcome==='Completed';
  $('done').classList.toggle('control',!ok);
- set('done',ok?'正常結束':'依預期停止');set('stopreason',s.reason);
+ set('done',ok?'Normal end':'Stopped as expected');set('stopreason',s.reason);
  put('energy',s.total>=1e6?dec(s.total/1e6,6)+' <em>kWh</em>':wh(s.total)+' <em>Wh</em>');
- set('method',name==='timeout'?'等待期間的電路模型估算':'虛擬電表累計電量');
- put('metrics',dl([['虛擬時間',duration(s.ms)],['應用訊息',n(s.messages)+' 份'],['電流回覆',n(s.loops)+' 輪'],['SessionStop',s.session_stop?'完成':'未完成']]));
- set('final',(s.off?'輸出已關閉':'仍有輸出')+' · CP '+s.pilot);
+ set('method',name==='timeout'?'Circuit model estimate during the wait':'Virtual meter cumulative energy');
+ put('metrics',dl([['Virtual time',duration(s.ms)],['Application messages',n(s.messages)+' messages'],['Current responses',n(s.loops)+' rounds'],['SessionStop',s.session_stop?'Done':'Not done']]));
+ set('final',(s.off?'Output off':'Output still on')+' · CP '+s.pilot);
  set('annotation',explanation[name]||'');
  const has=s.samples.length>0;
  $('chartarea').hidden=!has;$('empty').hidden=has;$('plotMode').hidden=!has;
@@ -307,30 +307,30 @@ function choose(name){
  pt=Math.max(s.samples.length-1,0);
  $('cursor').max=pt;$('cursor').value=pt;$('cursor').disabled=pt===0;
  if(!has){
-    set('graphTitle','尚無電流回覆');set('why',s.reason);
-    set('halt',name==='timeout'?'車端等候第一筆回覆時逾時。只有模型電表累計值，沒有可繪圖的電流讀值。':'本次在電流迴圈開始前結束。可在下方通訊順序查看最後一個完成的階段。');
+    set('graphTitle','No current response yet');set('why',s.reason);
+    set('halt',name==='timeout'?'The EV side timed out waiting for the first response. There is only the model meter total and no current reading to plot.':'This run ended before the current loop started. See the communication sequence below for the last completed stage.');
  }
  const perf=data.schedules.filter(q=>q[0]===profile&&q[1]===name);
  put('timing',perf.map(q=>tr([tempos[q[2]],n(q[6]),duration(q[4]),wh(q[7])]).replace('<tr>',q[2]==='Regular'?'<tr class="chosen">':'<tr>')).join(''));
- set('timingnote','標示列為上圖使用的 6 ms 條件。'+(perf.every(q=>q[3]===s.outcome)?'5 組都符合預期結束狀態。':'請複核各組差異。'));
- let values=[['外部授權方式',s.selected?'已選擇 EIM':'未選擇']];
- if(s.plan)values.push(['初始 SOC / 目標',s.plan.initial_soc+'% / '+s.plan.target_soc+'%'],['車端電流上限',s.plan.vehicle_max_ma/1000+' A'],['要求電量',n(s.plan.request_wh)+' Wh']);
- if(s.offer!==null)values.push(['樁端初始上限',s.offer/1000+' A']);
- if(s.residual.length)values.push(['殘壓回報',s.residual.map(v=>v/1000).join(' → ')+' V']);
- put('contract','<h3>充電參數</h3><dl>'+dl(values)+'</dl>');
+ set('timingnote','The highlighted row is the 6 ms condition used in the chart above. '+(perf.every(q=>q[3]===s.outcome)?'All 5 sets reach the expected end state.':'Review the differences between sets.'));
+ let values=[['External authorization method',s.selected?'EIM selected':'Not selected']];
+ if(s.plan)values.push(['Initial SOC / target',s.plan.initial_soc+'% / '+s.plan.target_soc+'%'],['EV current limit',s.plan.vehicle_max_ma/1000+' A'],['Requested energy',n(s.plan.request_wh)+' Wh']);
+ if(s.offer!==null)values.push(['Charger initial limit',s.offer/1000+' A']);
+ if(s.residual.length)values.push(['Residual voltage reports',s.residual.map(v=>v/1000).join(' → ')+' V']);
+ put('contract','<h3>Charge parameters</h3><dl>'+dl(values)+'</dl>');
  drawChart();drawTimeline();
 }
 function drawTimeline(){
  const a=s.timeline, area=$('route'); let activeIndex=0;
- put('route',a.map(([label,t0,t1,car,evse],i)=>'<button class="route" data-i="'+i+'" aria-pressed="false"><span>'+label+'</span><small>'+(car?n(car):'')+'</small><i class="'+(!car&&!evse?'local':'')+'"></i><small>'+(evse?n(evse):'')+'</small><span class="time">'+n(t0)+(t1===t0?'':' 至 '+n(t1))+'</span></button>').join(''));
+ put('route',a.map(([label,t0,t1,car,evse],i)=>'<button class="route" data-i="'+i+'" aria-pressed="false"><span>'+label+'</span><small>'+(car?n(car):'')+'</small><i class="'+(!car&&!evse?'local':'')+'"></i><small>'+(evse?n(evse):'')+'</small><span class="time">'+n(t0)+(t1===t0?'':' to '+n(t1))+'</span></button>').join(''));
  function focus(i,scroll){
    const [label,t0,t1,car,evse,k]=a[i],e=area.children[i];
    activeIndex=i;set('stepIndex',(i+1)+' / '+a.length);
    $('firstStage').disabled=$('prevStage').disabled=i===0;
    $('lastStage').disabled=$('nextStage').disabled=i===a.length-1;
    for(const q of area.children)q.setAttribute('aria-pressed',String(q===e));
-   const count=(car+evse)>0?'車端送出 '+n(car)+' 份，樁端送出 '+n(evse)+' 份。':'本機記錄的狀態變化。';
-   const snap=k!=null?'<br>當時的應用狀態<br><code>EVCC &nbsp;'+s.states[k].evcc+'<br>SECC &nbsp;'+s.states[k].secc+'</code>':'';
+   const count=(car+evse)>0?'EV side sent '+n(car)+', charger side sent '+n(evse)+'.':'Locally recorded state change.';
+   const snap=k!=null?'<br>Application state at that time<br><code>EVCC &nbsp;'+s.states[k].evcc+'<br>SECC &nbsp;'+s.states[k].secc+'</code>':'';
    put('pointdata','<b>'+label+' &nbsp;·&nbsp; '+n(t0)+' ms</b>'+count+snap);
    if(scroll)area.scrollTop=area.children[Math.max(0,i-3)].getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop;
  }
@@ -338,7 +338,7 @@ function drawTimeline(){
  $('prevStage').onclick=()=>focus(Math.max(0,activeIndex-1),true);
  $('nextStage').onclick=()=>focus(Math.min(a.length-1,activeIndex+1),true);
  $('firstStage').onclick=()=>focus(0,true);$('lastStage').onclick=()=>focus(a.length-1,true);
- let i=a.findIndex(t=>t[0]==='電流需求');
+ let i=a.findIndex(t=>t[0]==='Current demand');
  if(i<0)i=Math.max(0,a.findLastIndex(t=>t[3]+t[4]>0));
  focus(i,true);
 }
@@ -377,8 +377,8 @@ function drawChart(){
  if(!s||$('session').hidden||!s.samples.length)return;
  active('plotMode','mode',mode);
  const current=mode==='current',a=linePoints(s.samples);
- set('graphTitle',current?'電流變化':'電量與 SOC');
- put('legend',(current?['樁端回報','車端要求','樁端上限']:['累計電量','電池 SOC']).map((v,i)=>'<span><i class="'+['','want','limit'][i]+'"></i>'+v+'</span>').join(''));
+ set('graphTitle',current?'Current over time':'Energy and SOC');
+ put('legend',(current?['Charger reported','EV requested','Charger limit']:['Cumulative energy','Battery SOC']).map((v,i)=>'<span><i class="'+['','want','limit'][i]+'"></i>'+v+'</span>').join(''));
  const g=$('graph'),w=g.clientWidth,h=g.clientHeight;
  if(w<100||h<70)return;
  const l=current?36:58,r=w-(current?14:43),t=19,b=h-27,wide=(r-l)>450;
@@ -388,7 +388,7 @@ function drawChart(){
  const top=current?Math.ceil(Math.max(...a.map(v=>v[4]))/10000)*10:s.total/factor||1;
  const y=v=>b-(b-t)*v/top,ys=v=>b-(b-t)*v/100;
  const label=(x,y,v,anc='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'">'+v+'</text>';
- let svg='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(current?'各輪要求電流、回報電流和樁端上限':'各輪累計電量與電池 SOC')+'"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#67e4ba" stop-opacity=".22"/><stop offset="1" stop-color="#67e4ba" stop-opacity=".015"/></linearGradient></defs>';
+ let svg='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(current?'Requested current, reported current and charger limit per round':'Cumulative energy and battery SOC per round')+'"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#67e4ba" stop-opacity=".22"/><stop offset="1" stop-color="#67e4ba" stop-opacity=".015"/></linearGradient></defs>';
  for(let i=0;i<=4;i++){
     const v=top*i/4,yy=y(v);
     const unit=i===4?(current?'A':factor===1e6?'kWh':factor===1?'mWh':'Wh'):'';
@@ -416,13 +416,13 @@ function drawChart(){
  svg+=dot(q,request(q),'#ffbf73',5)+dot(q,main(q),'#5ce3bc',3.5);
  g.innerHTML=svg+'</svg>';
  layout={l,r,w,x};
- let detail=current?[['車端要求',currentName(q[2]/1000)],['樁端回報',currentName(q[3]/1000)],['電壓',q[7]/1000+' V']]:[['累計電量',eu(q[5])],['電池 SOC',q[6]+'%']];
+ let detail=current?[['EV requested',currentName(q[2]/1000)],['Charger reported',currentName(q[3]/1000)],['Voltage',q[7]/1000+' V']]:[['Cumulative energy',eu(q[5])],['Battery SOC',q[6]+'%']];
  put('values',detail.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join(''));
  $('jumpTools').hidden=s.samples.length<120;
  $('jumpRound').max=s.samples.length;
  if(document.activeElement!==$('jumpRound'))$('jumpRound').value=pt+1;
  $('backRound').disabled=pt===0;$('aheadRound').disabled=pt+1===s.samples.length;
- set('round','第 '+n(q[0])+' 輪 · '+(q[1]>=120000?n(q[1])+' ms':timeText(q[1])));$('cursor').setAttribute('aria-valuetext',$('round').textContent);
+ set('round','Round '+n(q[0])+' · '+(q[1]>=120000?n(q[1])+' ms':timeText(q[1])));$('cursor').setAttribute('aria-valuetext',$('round').textContent);
 }
 $('cursor').oninput=e=>{pt=Number(e.target.value);drawChart()};
 function move(ev){
@@ -445,48 +445,48 @@ choose('full');selectRoute();
 function paper(){
  const p=pick('full'),d=data.counts,cmp=data.comparison.filter(x=>x[1]==='din');
  const start=(n,section)=>'<section class="sheet"><div class="ph">'+document.querySelector('.brand').outerHTML+'<span>0'+n+' &nbsp; / &nbsp; '+section+' &nbsp;&nbsp; · &nbsp;&nbsp; 2026-12-15</span></div>';
- const foot=i=>'<div class="pf"><span>Pilot B1 &nbsp; / &nbsp; 僅限離線模擬 &nbsp; · &nbsp; 暫緩打樣</span><b>0'+i+' &nbsp; / &nbsp; 03</b></div></section>';
+ const foot=i=>'<div class="pf"><span>Pilot B1 &nbsp; / &nbsp; Offline simulation only &nbsp; · &nbsp; Prototype fabrication on hold</span><b>0'+i+' &nbsp; / &nbsp; 03</b></div></section>';
  const points=linePoints(p.samples).map(a=>[37+341*a[1]/p.ms,128-108*a[5]/p.total]);
  const line=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
- const fig='<svg viewBox="0 0 403 155" aria-label="隨時間增加的累積電量" role="img">'+
+ const fig='<svg viewBox="0 0 403 155" aria-label="Cumulative energy rising over time" role="img">'+
  [0,4,8,12,16].map(v=>'<path d="M37 '+(128-v*6.75)+' h341" stroke="#45655e" stroke-dasharray="3 3"/><text x="31" text-anchor="end" y="'+(132-v*6.75)+'" fill="#dbeee9" font-size="12">'+v+'</text>').join('')+
- '<text x="3" y="10" font-size="11" fill="#cef0e5">kWh</text><path d="'+line+' L378 128H37Z" fill="#245950"/><path d="'+line+'" stroke="#66e9bd" stroke-width="2.4" fill="none"/><circle cx="378" cy="20" r="3.7" fill="#66e9bd"/><g fill="#dbeee9" font-size="12"><text x="37" y="147">0 分</text><text x="207" y="147" text-anchor="middle">26.7 分</text><text x="379" y="147" text-anchor="end">53.4 分</text></g></svg>';
+ '<text x="3" y="10" font-size="11" fill="#cef0e5">kWh</text><path d="'+line+' L378 128H37Z" fill="#245950"/><path d="'+line+'" stroke="#66e9bd" stroke-width="2.4" fill="none"/><circle cx="378" cy="20" r="3.7" fill="#66e9bd"/><g fill="#dbeee9" font-size="12"><text x="37" y="147">0 min</text><text x="207" y="147" text-anchor="middle">26.7 min</text><text x="379" y="147" text-anchor="end">53.4 min</text></g></svg>';
  const stats=arr=>'<div class="stats">'+arr.map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('')+'</div>';
  const url='https://github.com/uhi22/pyPLC/blob/'+data.pyplc+'/';
  const src=(file,label)=>'<a href="'+url+file+'">'+label+'</a>';
- const sheet1=start(1,'雙端驗證')+
- '<h1>車樁已完成離線充電通訊</h1><p class="subtitle">EVCC 車端與 SECC 樁端已在 Rust 模型中完成直流充電及正常停止。兩張板的供電、裝配與實體 PLC 仍待審查，現階段暫緩送廠。</p>'+
- stats([[data.sessions.length,'配對情境'],[d.completed,'正常結束'],[d.controlled_ends,'按預期中止或阻擋'],[data.schedules.length,'含不同速度的總測次']])+
- '<h2>40 kWh 虛擬電池，從 40% 到 80%</h2><p>以收到的電流、電壓和時間重算電量。兩套協定在標準速度下各交換 '+n(p.messages)+' 份應用層訊息，完成 '+n(p.loops)+' 輪電流回覆。</p>'+
- '<div class="cover-fig">'+fig+'<div><small>電表積分結果</small><b class="num">'+dec(p.total/1e6,6)+'</b><small>kWh &nbsp; · &nbsp; 處理 6 ms</small><small class="tiny">最後一輪多計入</small><b class="num">'+dec((p.total-16000000)/1000)+' Wh</b></div></div>'+
- '<h2>兩端處理時間改變後，何時停止？</h2><table><thead><tr><th>兩端處理</th><th>電流回覆</th><th>虛擬時間</th><th>累積電量 (Wh)</th><th>停充 SOC</th></tr></thead><tbody>'+
+ const sheet1=start(1,'Two-sided verification')+
+ '<h1>EV and charger completed offline charging communication</h1><p class="subtitle">The EVCC (EV side) and SECC (charger side) completed DC charging and a normal stop in the Rust model. Power supply, assembly and the physical PLC of both boards are still under review; fabrication is on hold for now.</p>'+
+ stats([[data.sessions.length,'Paired scenarios'],[d.completed,'Normal end'],[d.controlled_ends,'Aborted or blocked as expected'],[data.schedules.length,'Total runs across speeds']])+
+ '<h2>40 kWh virtual battery, from 40% to 80%</h2><p>Energy is recomputed from the received current, voltage and time. At standard speed each protocol exchanges '+n(p.messages)+' application-layer messages and completes '+n(p.loops)+' current-response rounds.</p>'+
+ '<div class="cover-fig">'+fig+'<div><small>Meter integration result</small><b class="num">'+dec(p.total/1e6,6)+'</b><small>kWh &nbsp; · &nbsp; processing 6 ms</small><small class="tiny">Overshoot in last round</small><b class="num">'+dec((p.total-16000000)/1000)+' Wh</b></div></div>'+
+ '<h2>When does charging stop as processing time changes?</h2><table><thead><tr><th>Processing</th><th>Current responses</th><th>Virtual time</th><th>Cumulative energy (Wh)</th><th>Stop SOC</th></tr></thead><tbody>'+
  data.schedules.filter(x=>x[0]==='din'&&x[1]==='full').map(q=>tr([tempos[q[2]],n(q[6]),duration(q[4]),wh(q[7]),'80%']).replace('<tr>',q[2]==='Regular'?'<tr class="chosen">':'<tr>')).join('')+
- '</tbody></table><p class="pnote">兩套協定在相同速度下的輪數、時間及電量一致。270 次已包含標準速度的 54 組，無需重複加總。</p>'+
- '<div class="twins"><div><h3>格式與數值</h3><p>'+externalNote+'</p></div><div><h3>驗證邊界</h3><p>所有測次結束時，虛擬輸出都已關閉。通訊與外部授權僅在本機模擬。未實際付款、啟動實體設備或傳輸電能。</p></div></div>'+
+ '</tbody></table><p class="pnote">Both protocols give the same rounds, time and energy at the same speed. The 270 runs already include the 54 standard-speed sets; do not add them again.</p>'+
+ '<div class="twins"><div><h3>Format and values</h3><p>'+externalNote+'</p></div><div><h3>Verification limits</h3><p>At the end of every run the virtual output was off. Communication and external authorization are simulated locally only. No payment was made, no physical equipment was started and no energy was transferred.</p></div></div>'+
  ''+foot(1);
 
- const sheet2=start(2,'移植範圍')+'<h1>pyPLC 的哪些行為已經重現？</h1>'+
- '<p class="subtitle">基準為上游 uhi22/pyPLC 的 b94eac9 版本。先用 Rust 重寫正常狀態機，再和能實際編解碼的雙端模型比對。DIN 70121 為主，ISO 15118-2 直流流程另列為擴充。</p>'+
- '<div class="flow"><div><b>01　連線</b>配對、探索與協商</div><div><b>02　準備</b>服務、授權與參數</div><div><b>03　充電</b>檢查、預充與電流</div><div><b>04　停充</b>停止、檢查與結束</div></div>'+
- '<h2>每套協定各對照 10 組情境</h2><table class="p2"><thead><tr><th>情境</th><th>上游行為模型</th><th>DIN 配對</th><th>ISO 配對</th><th>請求階段</th></tr></thead><tbody>'+
+ const sheet2=start(2,'Port scope')+'<h1>Which pyPLC behaviors are reproduced?</h1>'+
+ '<p class="subtitle">The baseline is upstream uhi22/pyPLC at version b94eac9. The normal state machine is first rewritten in Rust, then compared with the two-sided model that performs real encoding and decoding. DIN 70121 is the main target; the ISO 15118-2 DC flow is listed separately as an extension.</p>'+
+ '<div class="flow"><div><b>01 Connect</b>Pairing, discovery and negotiation</div><div><b>02 Prepare</b>Service, authorization and parameters</div><div><b>03 Charge</b>Checks, precharge and current</div><div><b>04 Stop</b>Stop, checks and session end</div></div>'+
+ '<h2>10 scenarios compared per protocol</h2><table class="p2"><thead><tr><th>Scenario</th><th>Upstream behavior model</th><th>DIN pair</th><th>ISO pair</th><th>Request stages</th></tr></thead><tbody>'+
  cmp.map(([key,_,id,check])=>{
   const u=data.reference.find(q=>q.example===key);
-  const end=z=>z.session_stop?'正常結束':'中止';
-  return tr([refLabels[key],u.session_stop?'正常結束':'保護收尾',end(pick(id)),end(pick(id,'iso2')),check==='SameStages'?'相同':'不同']).replace('<tr>',check==='SameStages'?'<tr>':'<tr class="diff">')
+  const end=z=>z.session_stop?'Normal end':'Abort';
+  return tr([refLabels[key],u.session_stop?'Normal end':'Protective shutdown',end(pick(id)),end(pick(id,'iso2')),check==='SameStages'?'Same':'Different']).replace('<tr>',check==='SameStages'?'<tr>':'<tr class="diff">')
  }).join('')+'</tbody></table>'+
- '<p class="pnote">合併連續同類請求後比較應用階段，18 組相同。這個檢查不代表所有欄位、輪詢次數或計時相同。第 11 個上游案例單獨測試最後一次輪詢剛好完成。</p>'+
- '<div class="banner caution"><b>樁端停止仍有兩種收尾</b>　上游車端把樁端停止通知視為保護收尾。Rust 編解碼配對會繼續完成停供、熔接檢查和 SessionStop。產品版需要先確認希望採用的行為。</div>'+
- '<div class="twins"><div><h3>電量與時間基準</h3><p>上游示範電池以 30 ms 為一個週期，從 20% 開始，首次觀察到 98% 以上便停充。上游設定範本缺少停充回覆等待值，此處假設 1 秒並向上取整。</p></div><div><h3>獨立驗證</h3><p>逐輪核對 930 次判斷和 171 筆示範數值，另測連線與逾時、12 組協定選擇、486 組電池與讀取條件，及 52 組重建配對。</p></div></div>'+
- '<p class="footnote">上游先進入 CP C 再等鎖定，配對模型先等虛擬鎖定。示範電池目標電壓、預充及逾時規則也有差異。尚未執行整套 Python 對打、實體 PLC、憑證式即插即充或第三方互通測試。</p>'+
- '<div class="links">上游依據 '+src('fsmPev.py','車端狀態機')+src('fsmEvse.py','樁端狀態機')+src('hardwareInterface.py','示範電池')+src('cableChecker.py','電纜檢查')+src('doc/pyPlc.ini.template','設定範本')+'</div>'+foot(2);
- const sheet3=start(3,'工程樣板')+
- '<h1>打樣前還有五項待確認</h1><p class="subtitle">EVCC 與 SECC 各自規劃板上 Linux、PLC、USB-C 供電和可換線束。目標是裝配完成後能獨立啟動，現有資料尚無法證明插電即可使用。</p>'+
- '<div class="stamps"><span>兩張板的 KiCad 9.0.9 檢查</span><b>ERC 0 &nbsp; / &nbsp; DRC 0 &nbsp; / &nbsp; 未連接 0</b></div>'+
+ '<p class="pnote">Application stages are compared after merging consecutive requests of the same type; 18 sets match. This check does not mean all fields, poll counts or timing are identical. The 11th upstream case separately tests completion exactly on the last poll.</p>'+
+ '<div class="banner caution"><b>Charger stop still has two shutdown sequences</b> The upstream EV side treats the charger-side stop notice as a protective shutdown. The Rust encode/decode pair continues to complete power-off, welding detection and SessionStop. The desired behavior must be confirmed for the product version.</div>'+
+ '<div class="twins"><div><h3>Energy and time basis</h3><p>The upstream demo battery uses a 30 ms cycle, starts at 20% and stops charging the first time it sees 98% or more. The upstream configuration template lacks a stop-response wait value; 1 second, rounded up, is assumed here.</p></div><div><h3>Independent verification</h3><p>Per-round check of 930 decisions and 171 demo values, plus tests of connection and timeouts, 12 protocol selections, 486 battery and read conditions, and 52 rebuilt pairs.</p></div></div>'+
+ '<p class="footnote">Upstream enters CP state C before waiting for the lock; the pair model waits for the virtual lock first. The demo battery target voltage, precharge and timeout rules also differ. Full Python head-to-head runs, physical PLC, certificate-based Plug and Charge and third-party interoperability tests have not been performed.</p>'+
+ '<div class="links">Upstream sources '+src('fsmPev.py','EV state machine')+src('fsmEvse.py','Charger state machine')+src('hardwareInterface.py','Demo battery')+src('cableChecker.py','Cable check')+src('doc/pyPlc.ini.template','Configuration template')+'</div>'+foot(2);
+ const sheet3=start(3,'Engineering prototype')+
+ '<h1>Five items to confirm before prototype fabrication</h1><p class="subtitle">EVCC and SECC each plan on-board Linux, PLC, USB-C power and a replaceable harness. The goal is standalone boot after assembly; current data cannot yet prove plug-and-use operation.</p>'+
+ '<div class="stamps"><span>KiCad 9.0.9 checks on both boards</span><b>ERC 0 &nbsp; / &nbsp; DRC 0 &nbsp; / &nbsp; Unconnected 0</b></div>'+
  '<div class="listlines gates">'+$('gate-list').innerHTML+'</div>'+
- '<div class="twins"><div><h3>控制導引與線束</h3><p>24 組 CP 與 30 組 PP 條件各跑兩套協定。720 組因 PP 未啟動配對，360 組因 CP 被阻擋，另 360 組正常結束。只包含離散模型讀值。</p></div><div><h3>供電預算</h3><p>兩板各取 5 種電源、5 種負載。625 種組合中，525 組電源條件不符，64 組負載超出範圍，36 組同時符合。數量不代表合格率。</p></div></div>'+
- '<h2>取得首批低壓樣板後才能確認</h2><p>實際供電協商、冷啟動、溫升、系統更新與回復、兩端 PLC 對通，以及真實線束與導引波形。整機安全、電磁相容與第三方互通也需要獨立驗證。</p>'+
- '<div class="banner caution"><b>暫緩打樣</b>　目前可進行電路及可製造性審查。兩路低壓訊號保持未接負載。請勿將這份設計用於真車、實際充電樁或高壓設備。</div>'+
- '<div class="links">參考資料 <a href="https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf">PLC 模組資料表 §12.2</a><a href="https://webstore.iec.ch/en/publication/32973">IEC 61851-23</a><a href="https://webstore.iec.ch/en/publication/32582">IEC 61851-24</a><a href="https://www.ia.omron.com/product/cautions/36/safety_precautions.html">繼電器額定限制</a></div>'+foot(3);
+ '<div class="twins"><div><h3>Control Pilot and harness</h3><p>24 CP and 30 PP conditions, each run with both protocols. 720 sets did not start pairing due to PP, 360 sets were blocked by CP and the other 360 ended normally. Only discrete model readings are included.</p></div><div><h3>Power budget</h3><p>Each board takes 5 sources and 5 loads. Of the 625 combinations, 525 fail the source condition, 64 exceed the load range and 36 meet both. The counts are not a pass rate.</p></div></div>'+
+ '<h2>Confirmable only after the first low-voltage prototypes</h2><p>Actual power negotiation, cold start, temperature rise, system update and rollback, PLC link between both sides, and real harness and pilot waveforms. System safety, EMC and third-party interoperability also need independent verification.</p>'+
+ '<div class="banner caution"><b>Prototype fabrication on hold</b> Circuit and manufacturability review can proceed now. The two low-voltage signals stay unloaded. Do not use this design on real vehicles, actual chargers or high-voltage equipment.</div>'+
+ '<div class="links">References <a href="https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf">PLC module datasheet §12.2</a><a href="https://webstore.iec.ch/en/publication/32973">IEC 61851-23</a><a href="https://webstore.iec.ch/en/publication/32582">IEC 61851-24</a><a href="https://www.ia.omron.com/product/cautions/36/safety_precautions.html">Relay rating limits</a></div>'+foot(3);
  put('paper',sheet1+sheet2+sheet3)
 }
 paper();

@@ -1,47 +1,47 @@
-# Pilot B1　組裝、鋼網與首件檢驗資料確認
+# Pilot B1 assembly, stencil and first-article inspection data confirmation
 
-PCBA 組裝廠與代採購窗口　｜　2026-12-15　｜　低壓原型可行性審查
+PCBA assembler and component sourcing contact | 2026-12-15 | Low-voltage prototype feasibility review
 
-請依實際產線能力回覆兩板的組裝風險、可用材料與首件檢驗方式。
+Please reply on the assembly risks of the two boards, available materials and the first-article inspection method based on your actual production line capability.
 
-## 比對資料
+## Reference data
 
-| 項目 | 本次依據 |
+| Item | Basis for this request |
 | --- | --- |
-| 主機連接器 | U2A、U2B 為 DF40C-100DS-0.4V(51)，每板 200 個印刷開口。 |
-| 通孔配合 | EVCC 兩件、SECC 五件。端子系列為 Phoenix Contact 與 JST XH。 |
-| 裝配清點 | 每板另裝一顆 CM4。兩路 SECC 預留接點均不接負載。 |
+| Host connectors | U2A and U2B are DF40C-100DS-0.4V(51), 200 print apertures per board. |
+| Through-hole fit | Two parts on the EVCC, five on the SECC. Terminal series are Phoenix Contact and JST XH. |
+| Assembly checklist | One CM4 is also fitted on each board. Neither of the two reserved SECC contacts drives a load. |
 
-上述面積比是工程估算，鋼網厚度尚未指定。任何替代料、焊盤或封裝調整，請先回報。
+The area ratios above are engineering estimates; the stencil thickness has not been specified. Please report any substitute part, pad or footprint change first.
 
-## 請分項回覆
+## Please reply item by item
 
-### A01　連接器印刷製程
+### A01 Connector printing process
 
-U2 最小面積比依 120 µm 估為 0.648，依 100 µm 估為 0.778。請按實際開口、鋼網及錫膏提出可行性與檢驗計畫。
+The minimum U2 area ratio is estimated at 0.648 for 120 µm and 0.778 for 100 µm. Please give a feasibility assessment and inspection plan based on the actual apertures, stencil and solder paste.
 
-請附鋼網審查、SPI、AOI 及不可見焊點檢驗方法。
+Please attach the stencil review, SPI, AOI and the inspection method for hidden solder joints.
 
-### A02　通孔與插拔配合
+### A02 Through-hole and mating fit
 
-請逐項核對 1757242、1757268 及 JST XH 的 B2B、B3B、B8B。核實成形針、成品孔、板厚、插拔空間與組裝順序。
+Please check 1757242, 1757268 and JST XH B2B, B3B and B8B item by item. Verify formed pins, finished holes, board thickness, mating clearance and assembly order.
 
-請附七處端子的公差評估與首件試配計畫。
+Please attach a tolerance assessment for the seven terminal locations and a first-article trial fit plan.
 
-### A03　實際代採料號
+### A03 Actual sourced part numbers
 
-請回覆可交付的製造商完整料號、等級及批次。BOM 的 EMK325ABJ476KMHP 與 TMK325B7226KMHP 是舊料號，請附對照和偏壓資料。
+Please reply with the deliverable full manufacturer part numbers, grades and batches. EMK325ABJ476KMHP and TMK325B7226KMHP in the BOM are legacy part numbers; please attach a cross-reference and bias data.
 
-請附受控 BOM、代料差異與實際電容特性。
+Please attach a controlled BOM, substitution differences and actual capacitor characteristics.
 
-### A04　模組、裝配及追溯
+### A04 Modules, assembly and traceability
 
-請確認 PLC 模組受熱次數、返修限制，以及 CM4 堆疊高度、平行度與安裝次序。兩款板如何分別追溯 PCB 與實裝零件版本？
+Please confirm the number of heat cycles and rework limits for the PLC module, and the CM4 stack height, parallelism and mounting order. How are the PCB and fitted component versions traced separately for the two board designs?
 
-請附製程紀錄、首件驗收表與追溯欄位。
+Please attach process records, a first-article acceptance form and traceability fields.
 
-## 公開參考資料
+## Public references
 
-[Hirose DF40](https://www.hirose.com/en/product/p/CL0684-4033-4-51)　·　[47 µF 舊料對照](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCASE32MAB5476KPNDT1&u=M)　·　[22 µF 舊料對照](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCAST32MSB7226KPNA01&u=M)　·　[JST XH](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
+[Hirose DF40](https://www.hirose.com/en/product/p/CL0684-4033-4-51) · [47 µF legacy part cross-reference](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCASE32MAB5476KPNDT1&u=M) · [22 µF legacy part cross-reference](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCAST32MSB7226KPNA01&u=M) · [JST XH](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
 
-請標示產品版本、適用條件、文件日期及回覆窗口。無資料者請註明。本次只確認可行性，未授權下單、投產、改圖或代料。
+Please state the product version, applicable conditions, document date and reply contact. Where no data is available, please say so. This request only confirms feasibility and does not authorize ordering, production, design changes or part substitution.

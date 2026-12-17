@@ -79,25 +79,25 @@ fn signature(r: &Run) -> Result<String> {
 fn reason(r: &Run) -> &'static str {
     use Scenario::*;
     match r.config.scenario {
-        StationStop => "樁端提出停止",
-        Demo => "示範電池達到 98%",
-        Full | TargetSoc | Taper => "電量積分達到 80%",
+        StationStop => "Charger side requested stop",
+        Demo => "Demo battery reached 98%",
+        Full | TargetSoc | Taper => "Integrated energy reached 80%",
         Normal | Custom | Limited | SdpRetry | Immediate | Patient | Feedback | Derating | Ramp => {
-            "車端提出停止"
+            "EV side requested stop"
         }
-        LockTimeout => "未取得鎖定確認",
-        AuthTimeout => "外部授權逾時",
-        ParameterTimeout => "供電參數逾時",
-        CableTimeout => "電纜檢查逾時",
-        CableRejected => "電纜檢查未通過",
-        PrechargeTimeout => "預充未就緒",
-        ContactorTimeout => "未取得閉合回報",
-        NoCommon => "協定選擇未成功",
-        Denied => "外部授權未通過",
-        Timeout => "等候電流回覆逾時",
-        Unplug => "控制導引中斷",
-        HeavyCp => "導引檢查未通過",
-        NoLink => "配對未完成",
+        LockTimeout => "No lock confirmation",
+        AuthTimeout => "External authorization timeout",
+        ParameterTimeout => "Supply parameter timeout",
+        CableTimeout => "Cable check timeout",
+        CableRejected => "Cable check not passed",
+        PrechargeTimeout => "Precharge not ready",
+        ContactorTimeout => "No closure feedback",
+        NoCommon => "Protocol selection failed",
+        Denied => "External authorization denied",
+        Timeout => "Current response wait timeout",
+        Unplug => "Control Pilot interrupted",
+        HeavyCp => "Pilot check failed",
+        NoLink => "Pairing not completed",
     }
 }
 
@@ -113,49 +113,49 @@ fn timeline(r: &Run) -> Vec<Value> {
     for (i, t) in r.rows.iter().enumerate() {
         let label = match t.layer {
             "CP" => match t.name.as_str() {
-                "A" if i == 0 => "待機",
-                "A" => "回到待機",
+                "A" if i == 0 => "Standby",
+                "A" => "Back to standby",
                 "B" => "CP B",
                 "C" => "CP C",
-                _ => "CP 條件不符",
+                _ => "CP condition not met",
             },
             "SLAC" => "SLAC",
             "SDP" | "UDP" => "SDP",
             "TCP" => match t.name.as_str() {
-                "Established" => "TCP 連線",
-                "FIN" => "TCP 關閉",
-                "Abort" => "連線中止",
+                "Established" => "TCP connect",
+                "FIN" => "TCP close",
+                "Abort" => "Connection aborted",
                 _ => continue,
             },
-            "SAP" => "協定協商",
+            "SAP" => "Protocol negotiation",
             "V2G" => match t.name.trim_end_matches("Req").trim_end_matches("Res") {
-                "SessionSetup" => "建立會話",
-                "ServiceDiscovery" => "服務探索",
-                "ServicePaymentSelection" | "PaymentServiceSelection" => "外部付款選擇",
-                "ContractAuthentication" | "Authorization" => "外部授權",
-                "ChargeParameterDiscovery" => "充電參數",
-                "CableCheck" => "電纜檢查",
-                "PreCharge" => "預充",
+                "SessionSetup" => "Session setup",
+                "ServiceDiscovery" => "Service discovery",
+                "ServicePaymentSelection" | "PaymentServiceSelection" => "External payment selection",
+                "ContractAuthentication" | "Authorization" => "External authorization",
+                "ChargeParameterDiscovery" => "Charge parameters",
+                "CableCheck" => "Cable check",
+                "PreCharge" => "Precharge",
                 "PowerDelivery"
-                    if t.info == "Start" || (t.name.ends_with("Res") && previous == "開始供電") =>
+                    if t.info == "Start" || (t.name.ends_with("Res") && previous == "Start power delivery") =>
                 {
-                    "開始供電"
+                    "Start power delivery"
                 }
-                "PowerDelivery" => "停止供電",
-                "CurrentDemand" => "電流需求",
-                "WeldingDetection" => "熔接檢查",
-                "SessionStop" => "結束會話",
+                "PowerDelivery" => "Stop power delivery",
+                "CurrentDemand" => "Current demand",
+                "WeldingDetection" => "Welding detection",
+                "SessionStop" => "Session stop",
                 _ => continue,
             },
             _ => match t.name.as_str() {
-                "Locked" => "鎖定確認",
-                "ContactorsClosed" => "閉合確認",
-                "CurrentZero" => "電流歸零",
-                "ContactorsOpened" => "斷開確認",
-                "Unlocked" => "解除鎖定",
-                "FailClosed" => "監督程式收尾",
-                "PowerOff" => "輸出已關閉",
-                "LinkStalled" => "回覆未送達",
+                "Locked" => "Lock confirmed",
+                "ContactorsClosed" => "Closure confirmed",
+                "CurrentZero" => "Current at zero",
+                "ContactorsOpened" => "Opening confirmed",
+                "Unlocked" => "Unlock",
+                "FailClosed" => "Supervisor shutdown",
+                "PowerOff" => "Output off",
+                "LinkStalled" => "Response not delivered",
                 "LocalStop" | "TargetReached" => reason(r),
                 "SECCDiscoveryReq" | "SECCDiscoveryRes" | "SdpRetry" => "SDP",
                 _ => continue,

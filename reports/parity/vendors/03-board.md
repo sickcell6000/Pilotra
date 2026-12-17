@@ -1,47 +1,47 @@
-# Pilot B1　裸板製程與阻抗資料確認
+# Pilot B1 bare board process and impedance data confirmation
 
-PCB 板廠工程部　｜　2026-12-15　｜　低壓原型可行性審查
+PCB fab engineering department | 2026-12-15 | Low-voltage prototype feasibility review
 
-請先評估兩款低壓板的製造能力與公差。此頁只供可製造性審查，未授權投產。
+Please first assess manufacturing capability and tolerances for the two low-voltage boards. This page is for manufacturability review only and does not authorize production.
 
-## 比對資料
+## Reference data
 
-| 項目 | 本次依據 |
+| Item | Basis for this request |
 | --- | --- |
-| 受審對象 | B1 EVCC、SECC 各一款。四層，外形 164 × 114 mm。 |
-| 工程假設 | CAD 板厚 1.5642 mm。USB 差分目標 90 Ω，專案範圍 81–99 Ω。 |
-| 需關注處 | 每板 11 個標為填孔及覆銅的 0.20 mm 過孔，另有通孔端子。 |
+| Under review | One B1 EVCC and one SECC design. Four layers, outline 164 × 114 mm. |
+| Engineering assumptions | CAD board thickness 1.5642 mm. USB differential target 90 Ω, project range 81–99 Ω. |
+| Points of attention | 11 vias of 0.20 mm per board marked as filled and capped, plus through-hole terminals. |
 
-原專案規則檢查通過。部分文字小於 6 mil，部分外框小於 5 mil。原 USB 試算有 4／16 組超出範圍，請按實際製程複核。
+The original project rule checks pass. Some text is smaller than 6 mil and some outlines are thinner than 5 mil. The original USB calculation had 4/16 sets out of range; please recheck against your actual process.
 
-## 請分項回覆
+## Please reply item by item
 
-### P01　實際可供疊構
+### P01 Actually available stackup
 
-請列出壓合後介質、介電常數和測試頻率、內外層成品銅厚、阻焊厚度與公差，並區分芯板、整板及含阻焊的厚度定義。
+Please list the pressed dielectric, dielectric constant and test frequency, finished copper thickness of inner and outer layers, solder mask thickness and tolerance, and distinguish the thickness definitions for core, whole board and including solder mask.
 
-請附具版本的量產疊構及成品板厚公差表。
+Please attach a versioned production stackup and a finished board thickness tolerance table.
 
-### P02　差分阻抗與驗收方法
+### P02 Differential impedance and acceptance method
 
-按可供疊構計算差分阻抗，說明線寬、間距、蝕刻偏差及阻焊影響。能否承諾 81–99 Ω？如需調整，請先提供差異。
+Calculate the differential impedance for the available stackup, explaining trace width, spacing, etch deviation and solder mask effects. Can you commit to 81–99 Ω? If adjustments are needed, please provide the differences first.
 
-請附阻抗計算、測試試片、TDR 驗收及抽樣方式。
+Please attach the impedance calculation, test coupons, TDR acceptance and sampling method.
 
-### P03　孔加工與平整度
+### P03 Hole processing and flatness
 
-請列成品孔徑、鍍層、孔位及槽孔公差，確認 0.20 mm 過孔的填孔、覆銅及凹凸允收值，以及端子成品孔的檢驗方式。
+Please list finished hole diameter, plating, hole position and slot tolerances, confirm the filling, capping and dimple/protrusion acceptance values for the 0.20 mm vias, and the inspection method for finished terminal holes.
 
-請附鑽孔能力表、剖面及平整度驗收依據。
+Please attach a drilling capability table, cross-sections and the flatness acceptance basis.
 
-### P04　製造例外與變更
+### P04 Manufacturing exceptions and changes
 
-兩款各一片能否承作？請說明拼板、板翹、0.40 mm 腳距的電測方式、0.13 mm 絲印文字與 0.12 mm 外框的限制。改動前請先列差異。
+Can you build one board of each design? Please explain panelization, warpage, the electrical test method for 0.40 mm pitch, and the limits for 0.13 mm silkscreen text and 0.12 mm outlines. Please list any differences before making changes.
 
-請附兩板分列的 DFM 回覆、例外清單及版本識別。
+Please attach a DFM reply listed separately for the two boards, an exception list and version identification.
 
-## 公開參考資料
+## Public references
 
-[端子 1757242](https://www.phoenixcontact.com/en-us/products/pcb-header-mstba-25-2-g-508-1757242)　·　[端子 1757268](https://www.phoenixcontact.com/us/products/1757268/pdf)　·　[JST XH 系列](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
+[Terminal 1757242](https://www.phoenixcontact.com/en-us/products/pcb-header-mstba-25-2-g-508-1757242) · [Terminal 1757268](https://www.phoenixcontact.com/us/products/1757268/pdf) · [JST XH series](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
 
-請標示產品版本、適用條件、文件日期及回覆窗口。無資料者請註明。本次只確認可行性，未授權下單、投產、改圖或代料。
+Please state the product version, applicable conditions, document date and reply contact. Where no data is available, please say so. This request only confirms feasibility and does not authorize ordering, production, design changes or part substitution.

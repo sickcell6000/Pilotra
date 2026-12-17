@@ -1,47 +1,47 @@
-# Pilot B1　充電孔、槍線與轉接線束資料確認
+# Pilot B1 vehicle inlet, connector cable and adapter harness data confirmation
 
-連接器或線束供應商　｜　2026-12-15　｜　低壓原型可行性審查
+Connector or harness supplier | 2026-12-15 | Low-voltage prototype feasibility review
 
-請分別回覆 CCS1、CCS2 的車端充電孔及樁端充電槍，共四種對接件。
+Please reply separately for the CCS1 and CCS2 EV-side vehicle inlets and charger-side charging connectors, four mating parts in total.
 
-## 比對資料
+## Reference data
 
-| 項目 | 本次依據 |
+| Item | Basis for this request |
 | --- | --- |
-| CCS1 範例 | 車端 1211606、槍線 1105880。車端列有 2.7 kΩ 編碼。 |
-| CCS2 範例 | 車端 1211220、槍線 1106637。車端列有 4.7 kΩ 編碼。 |
-| 比對範圍 | 上列為 Phoenix Contact 公開範例。請按實際報價品回覆。 |
+| CCS1 example | Vehicle inlet 1211606, connector cable 1105880. The inlet lists a 2.7 kΩ coding resistor. |
+| CCS2 example | Vehicle inlet 1211220, connector cable 1106637. The inlet lists a 4.7 kΩ coding resistor. |
+| Comparison scope | The above are public Phoenix Contact examples. Please reply for the items actually quoted. |
 
-插座編碼若在板端額外出現，部分在位狀態會判為無效。請以整組實物的量測結果答覆。
+If the inlet coding resistor also appears at the board side, some presence states will be judged invalid. Please answer with measurements of the complete physical assembly.
 
-## 請分項回覆
+## Please reply item by item
 
-### H01　可交付的四套對接件
+### H01 The four deliverable mating sets
 
-請分列廠牌、料號、版本、線長與公差，附低壓轉接件、防呆及線束識別資料。請說明是否可提供僅供低壓測試的配套。
+Please list brand, part number, version, cable length and tolerance for each, with the low-voltage adapters, keying and harness identification data. Please state whether a kit intended only for low-voltage testing can be provided.
 
-請附四套受控圖面、接頭外形與插拔空間。
+Please attach controlled drawings, connector outlines and mating clearance for all four sets.
 
-### H02　板端實際看到的識別阻值
+### H02 Identification resistance actually seen at the board
 
-每組在未插、插入及適用的按鍵狀態下，板端看到的 PP 或 CS 等效阻值範圍各是多少？是否已含插座及轉接線束的電阻？
+For each set, in the unplugged, plugged and (where applicable) button-pressed states, what is the range of the PP or CS equivalent resistance seen at the board? Does it already include the resistance of the inlet and the adapter harness?
 
-請附量測端點定義、狀態表、最小值與最大值。
+Please attach the measurement point definitions, a state table, and minimum and maximum values.
 
-### H03　導引線的等效負載
+### H03 Equivalent load of the pilot line
 
-請分列 CP 與 PE 間每米電容、固定端與接頭電容、總成實測範圍。拔除後，車端和樁端各保留多少電容？
+Please list separately the capacitance per meter between CP and PE, the capacitance of the fixed end and the connector, and the measured range for the assembly. After unplugging, how much capacitance remains on the EV side and on the charger side?
 
-請附含量測頻率、線長、溫度與樣本數的紀錄。
+Please attach records including measurement frequency, cable length, temperature and sample size.
 
-### H04　鎖定與回讀
+### H04 Locking and readback
 
-請確認各版本的鎖定機構、作動電源需求、回讀接點額定及鎖定、未鎖定、異常時的狀態。若無該功能請註明。
+Please confirm, for each version, the locking mechanism, actuator power requirements, readback contact rating, and the states when locked, unlocked and faulted. If the feature is not present, please say so.
 
-請附製造商狀態表、額定資料及機構公差。
+Please attach the manufacturer's state table, rating data and mechanical tolerances.
 
-## 公開參考資料
+## Public references
 
-[CCS1 充電孔](https://www.phoenixcontact.com/en-us/products/vehicle-charging-inlet-charx-t1hbi12-dc250-20m1-1211606?type=pdf)　·　[CCS1 槍線](https://www.phoenixcontact.com/us/products/1105880/pdf)　·　[CCS2 充電孔](https://www.phoenixcontact.com/en-us/products/vehicle-charging-inlet-charx-t2hbi24-dc250-20m2-1211220?type=pdf)　·　[CCS2 槍線](https://www.phoenixcontact.com/en-us/products/dc-charging-cable-ev-t2g4cc-dc40a-50m60esbk11-1106637?type=pdf)
+[CCS1 vehicle inlet](https://www.phoenixcontact.com/en-us/products/vehicle-charging-inlet-charx-t1hbi12-dc250-20m1-1211606?type=pdf) · [CCS1 connector cable](https://www.phoenixcontact.com/us/products/1105880/pdf) · [CCS2 vehicle inlet](https://www.phoenixcontact.com/en-us/products/vehicle-charging-inlet-charx-t2hbi24-dc250-20m2-1211220?type=pdf) · [CCS2 connector cable](https://www.phoenixcontact.com/en-us/products/dc-charging-cable-ev-t2g4cc-dc40a-50m60esbk11-1106637?type=pdf)
 
-請標示產品版本、適用條件、文件日期及回覆窗口。無資料者請註明。本次只確認可行性，未授權下單、投產、改圖或代料。
+Please state the product version, applicable conditions, document date and reply contact. Where no data is available, please say so. This request only confirms feasibility and does not authorize ordering, production, design changes or part substitution.

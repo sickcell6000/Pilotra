@@ -16,5 +16,5 @@ SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"powe
 Error: Expected a new folder: absent/inner
 
 Caused by:
-    系統找不到指定的路徑。 (os error 3)
+    The system cannot find the path specified. (os error 3)
 All 9 files still match the supplied example. No other output files appeared.

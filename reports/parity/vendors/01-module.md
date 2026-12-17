@@ -1,47 +1,47 @@
-# Pilot B1　PLC 模組資料確認
+# Pilot B1 PLC module data confirmation
 
-chargebyte 或授權代理商　｜　2026-12-15　｜　低壓原型可行性審查
+chargebyte or authorized distributor | 2026-12-15 | Low-voltage prototype feasibility review
 
-確認車端與樁端的實際供貨版本，以及純直流設備所需的同步條件。
+Please confirm the versions actually supplied for the EV side and the charger side, and the synchronization conditions required for pure DC equipment.
 
-## 比對資料
+## Reference data
 
-| 項目 | 本次依據 |
+| Item | Basis for this request |
 | --- | --- |
-| 車端 EVCC | I2PLCBMN-ISP-004-T　｜　PEV，SPI |
-| 樁端 SECC | I2PLCBMN-ISE-004-T　｜　EVSE，SPI |
-| 公開文件 | -004 對應韌體 1.2.5。-T 為每盤 20 顆，最小訂購量另確認。 |
+| EV side (EVCC) | I2PLCBMN-ISP-004-T (PEV, SPI) |
+| Charger side (SECC) | I2PLCBMN-ISE-004-T (EVSE, SPI) |
+| Public documents | -004 corresponds to firmware 1.2.5. -T is 20 pieces per reel; minimum order quantity to be confirmed. |
 
-資料表只說明一般共存情境。耦合元件標稱值無法直接當作整個模組的等效負載。
+The datasheet only describes general coexistence scenarios. The nominal values of the coupling components cannot be used directly as the equivalent load of the whole module.
 
-## 請分項回覆
+## Please reply item by item
 
-### M01　實際交付版本
+### M01 Actual delivered version
 
-請分別列出可供貨料號、硬體修訂、出廠韌體及設定檔版本。兩款能否按上述角色直接出貨？
+Please list the orderable part numbers, hardware revision, factory firmware and configuration file version for each. Can both be shipped directly in the roles above?
 
-請附版本聲明、樣品標籤或批次文件。
+Please attach a version statement, sample labels or batch documents.
 
-### M02　純直流設備的同步條件
+### M02 Synchronization conditions for pure DC equipment
 
-樁端沒有交流過零參考時，所報版本是否支援指定的直流使用情境？請列出共存條件、限制及是否必須另有外部參考。
+Without an AC zero-crossing reference on the charger side, does the quoted version support the specified DC use case? Please list the coexistence conditions, limitations and whether a separate external reference is required.
 
-請附適用於所報版本的書面答覆或應用文件。
+Please attach a written answer or application document that applies to the quoted version.
 
-### M03　負載與電源資料
+### M03 Load and power data
 
-請提供模組在 CP 端的等效負載或阻抗曲線、量測頻率與公差，並列出 3.3 V 供電的啟動及發送峰值、持續時間。
+Please provide the module's equivalent load or impedance curve at the CP terminal, with measurement frequency and tolerance, and list the start-up and transmit peaks and durations on the 3.3 V supply.
 
-請附測試條件、保證上限或實測範圍。
+Please attach the test conditions, guaranteed limits or measured ranges.
 
-### M04　供貨與製程限制
+### M04 Supply and process constraints
 
-請提供樣品供應、最小訂購量、交期、供貨狀態、變更通知，以及該批次的儲存、回焊與返修限制。
+Please provide sample availability, minimum order quantity, lead time, supply status, change notices, and the storage, reflow and rework limits for the batch.
 
-請附具有效期的供貨及製程文件。
+Please attach supply and process documents with their validity period.
 
-## 公開參考資料
+## Public references
 
-[模組資料表 §12–15](https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf)　·　[版本變更通知 §3.5](https://chargebyte.com/assets/downloads/pcn---plc-stamp-mini-2---introducing-version-004_v1.1-1601374339.pdf)
+[Module datasheet §12–15](https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf) · [Version change notice §3.5](https://chargebyte.com/assets/downloads/pcn---plc-stamp-mini-2---introducing-version-004_v1.1-1601374339.pdf)
 
-請標示產品版本、適用條件、文件日期及回覆窗口。無資料者請註明。本次只確認可行性，未授權下單、投產、改圖或代料。
+Please state the product version, applicable conditions, document date and reply contact. Where no data is available, please say so. This request only confirms feasibility and does not authorize ordering, production, design changes or part substitution.

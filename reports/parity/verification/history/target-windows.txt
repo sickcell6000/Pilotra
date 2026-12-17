@@ -5,7 +5,7 @@ READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltage
 SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
 LOCAL ONLY. No device or physical release verified.
 MANIFEST 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
-Open 成對 測試\Pilot-Parity.html
+Open Paired test\Pilot-Parity.html
 
 TIMING SNAPSHOT. Use --full to recompute the 3168 timing cases.
 READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
@@ -23,7 +23,7 @@ Error: unknown option
 TIMING SNAPSHOT. Use --full to recompute the 3168 timing cases.
 READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
 SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
-Error: Expected a new folder: 不存在/測試
+Error: Expected a new folder: absent/test
 
 Caused by:
-    系統找不到指定的路徑。 (os error 3)
+    The system cannot find the path specified. (os error 3)

@@ -1,68 +1,68 @@
-# USB-C 電源與熱裕量
+# USB-C power and thermal margin
 
-[回五項審查](../../../PARITY.md) · [接點分流](CONTACTS.md) · [調節器模型](REGULATOR.md) · [互動圖表](../../../output/Pilot-Power.html) · [供電模型](../../../bench/src/power/study.rs) · [公差與電容模型](../../../bench/src/power/reserve.rs)
+[Back to the five reviews](../../../PARITY.md) · [Contact current sharing](CONTACTS.md) · [Regulator model](REGULATOR.md) · [Interactive charts](../../../output/Pilot-Power.html) · [Supply model](../../../bench/src/power/study.rs) · [Tolerance and capacitance model](../../../bench/src/power/reserve.rs)
 
-**結論　電源仍待工程審查。** 可以先詢問 PCB 與 PCBA 製程。現有結果不足以確認指定電源、線材及模組組合能在實際板上冷啟動、連續運作或從欠壓恢復。
+**Conclusion: power still awaits engineering review.** PCB and PCBA process inquiries can go ahead. The existing results are insufficient to confirm that the specified supply, cable and module combination can cold start, run continuously or recover from undervoltage on the real board.
 
-## 一　協商與靜態條件
+## 1. Negotiation and static conditions
 
-兩板各用一個 USB-C PD 固定 9 V／3 A 來源。原廠 [Raspberry Pi 27 W USB-C 電源](https://www.raspberrypi.com/products/27w-power-supply/)公開列有此檔位，僅列為候選。未測特定台灣插頭版本、供電器或實際合約。一般 USB 5 V 不在本版的工作前提內。
+Each board uses one USB-C PD fixed 9 V/3 A source. The vendor [Raspberry Pi 27 W USB-C power supply](https://www.raspberrypi.com/products/27w-power-supply/) publicly lists this level and is listed only as a candidate. No specific Taiwan plug version, supply or actual contract was tested. Plain USB 5 V is not within the operating assumptions of this revision.
 
-- [兩板網表複核](board/static-supply.csv)核對了四組分壓的連接與 CM4 電源接點。[Infineon CYPD3176 表 2–4](https://www.infineon.com/assets/row/public/documents/30/49/infineon-cypd3176-24lqxq-datasheet-en.pdf)為靜態判斷依據。
-- [分壓公差](power/pd-tolerance.csv)有 405 組。把額外偏移限定在 ±50 mV 內的 243 組全數留在目標區間。其他偏移為敏感度探查，並無實測擾動機率。
-- [合約條件](power/pd-conditions.csv)交叉 1,152 種來源資訊、接受、就緒與電壓回報。18 種符合專案組合，1,134 種被擋。這是邏輯表，沒有驅動 PD 晶片。
-- [欠壓比較](power/sag.csv)共 585 組，5 V 時皆未啟用，8.55 V 時皆達啟用條件。下陷期間 235 組維持啟用，帶入各自恢復電壓後 430 組啟用。僅模擬比較器及假設遲滯，不包含真實斷電、電源重試、儲存或重啟。
-- [CM4 資料表](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf)列出 5 V 的 4.75–5.25 V 範圍、上升要求與 3.3 V 輸出負荷。3.3 V 兩個接點合計不超過 600 mA 且各自不超過 300 mA。[220 種分流假設](power/pin-sharing.csv)有 198 種總量符合，但其中 89 種有一個接點超限。這裡沒有假設實際會出現特定分流比例。
+- The [netlist review of both boards](board/static-supply.csv) checks the connections of four voltage dividers and the CM4 power contacts. [Infineon CYPD3176 tables 2-4](https://www.infineon.com/assets/row/public/documents/30/49/infineon-cypd3176-24lqxq-datasheet-en.pdf) are the basis for the static judgment.
+- The [divider tolerance](power/pd-tolerance.csv) has 405 sets. All 243 sets with extra offset limited to ±50 mV stay within the target range. The other offsets are sensitivity probes; there is no measured disturbance probability.
+- The [contract conditions](power/pd-conditions.csv) cross 1,152 combinations of source information, accept, ready and voltage report. 18 match the project combination and 1,134 are blocked. This is a logic table; no PD chip is driven.
+- The [undervoltage comparison](power/sag.csv) has 585 sets: none enable at 5 V and all reach the enable condition at 8.55 V. During the sag 235 sets stay enabled, and with their respective recovery voltages 430 sets enable. Only the comparator and assumed hysteresis are simulated; real power loss, supply retry, storage or restart are not included.
+- The [CM4 datasheet](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf) lists the 4.75-5.25 V range for 5 V, the rise requirements and the 3.3 V output load. The two 3.3 V contacts together must not exceed 600 mA and each must not exceed 300 mA. Of the [220 sharing assumptions](power/pin-sharing.csv), 198 meet the total, but 89 of them have one contact over the limit. No particular sharing ratio is assumed to actually occur.
 
-## 二　穩態與浪湧
+## 2. Steady state and inrush
 
-[直流掃描](power/dc-grid.csv)按板別、負載及回路等效電阻摘要為 84 列。每列 144 個組合涵蓋 8.55、9.00、9.45 V，三個穩壓器偏移、兩個 PLC 消耗、四個溫度及兩種周邊條件。靜態等效電路取負載線的穩定高電壓解，再代回模型檢查殘差。專案的輸入與主機負荷篩選值均為 2.7 A，與電源標示 3 A 分開看。各失敗欄可重疊。
+The [DC sweep](power/dc-grid.csv) is summarized into 84 rows by board, load and loop equivalent resistance. Each row's 144 combinations cover 8.55, 9.00 and 9.45 V, three regulator offsets, two PLC consumptions, four temperatures and two peripheral conditions. The static equivalent circuit takes the stable high-voltage solution of the load line and substitutes it back into the model to check the residual. The project's screening values for input and host load are both 2.7 A, considered separately from the supply's 3 A rating. Failure columns can overlap.
 
-| 條件 | EVCC | SECC |
+| Condition | EVCC | SECC |
 | --- | ---: | ---: |
-| 全部條件 | 6,048 | 6,048 |
-| 符合模型 | 4,968 | 4,832 |
-| 缺穩定高電壓解 | 24 | 64 |
-| 有解但至少一項超出範圍 | 1,056 | 1,152 |
-| 主機不超過 2.35 A、回路不超過 0.17 Ω 的已取樣組合 | 1,728／1,728 | 1,728／1,728 |
-| 這個子集的最低主機電壓 | 4.88134 V | 4.88132 V |
-| 這個子集的最大輸入電流 | 1.98413 A | 2.27054 A |
+| All conditions | 6,048 | 6,048 |
+| Meets the model | 4,968 | 4,832 |
+| No stable high-voltage solution | 24 | 64 |
+| Solved but at least one item out of range | 1,056 | 1,152 |
+| Sampled combinations with host at most 2.35 A and loop at most 0.17 Ω | 1,728/1,728 | 1,728/1,728 |
+| Lowest host voltage in this subset | 4.88134 V | 4.88132 V |
+| Highest input current in this subset | 1.98413 A | 2.27054 A |
 
-無穩定高電壓解的 88 組都落在主機 3.3 A、回路 0.85 Ω 的壓力條件。負載模型不是特定 CM4 的尖峰包絡，子集結果也不能直接當成量產規格。主機電流、周邊電流及板銅阻抗的模型依據見[幾何轉移值](../../../bench/geometry/dc-transfer.csv)。
+All 88 sets without a stable high-voltage solution fall under the stress condition of host 3.3 A and loop 0.85 Ω. The load model is not the peak envelope of a specific CM4, and the subset results cannot be used directly as a production specification. The model basis for host current, peripheral current and board copper impedance is in the [geometry transfer values](../../../bench/geometry/dc-transfer.csv).
 
-[網表統計](board/capacitance.csv)將接頭側電容與開關後電容分開。以電容充電電流約為 C × ΔV ÷ Δt，加上背景負載的方式，對[1,008 個條件](power/inrush.csv)做均勻爬升估算。760 組不超過 3 A。這是等效平均量，真實瞬間峰值仍可能更高。
+The [netlist statistics](board/capacitance.csv) separate connector-side capacitance from post-switch capacitance. With capacitor charging current approximated as C × ΔV ÷ Δt plus the background load, a uniform-ramp estimate is made for [1,008 conditions](power/inrush.csv). 760 sets do not exceed 3 A. This is an equivalent average; real instantaneous peaks may still be higher.
 
-| 從 0 V 均勻上升，假設 0.5 ms 且背景 0.5 A | EVCC | SECC |
+| Uniform rise from 0 V, assuming 0.5 ms and 0.5 A background | EVCC | SECC |
 | --- | ---: | ---: |
-| 切換後的標稱總電容 | 118.7 µF | 128.1 µF |
-| 9 V、標稱容量 | 2.6366 A | 2.8058 A |
-| 9.45 V、標稱容量的 120% | 3.1921 A | 3.4053 A |
+| Nominal total capacitance after switching | 118.7 µF | 128.1 µF |
+| 9 V, nominal capacitance | 2.6366 A | 2.8058 A |
+| 9.45 V, 120% of nominal capacitance | 3.1921 A | 3.4053 A |
 
-## 三　偏壓與負載階躍
+## 3. Bias and load steps
 
-[TI TPSM53604 資料表](https://www.ti.com/lit/ds/symlink/tpsm53604.pdf)的建議運作條件及 5 V 輸出表格是篩選依據。最少 20 µF 輸入陶瓷電容，5 V 輸出對照 35 µF 有效電容。資料表的設計條件需套回實際元件及佈局。
+The recommended operating conditions and 5 V output table in the [TI TPSM53604 datasheet](https://www.ti.com/lit/ds/symlink/tpsm53604.pdf) are the screening basis: at least 20 µF of input ceramic capacitance, and 35 µF of effective capacitance for comparison on the 5 V output. The datasheet design conditions must be applied back to the actual components and layout.
 
-| 對象 | 25 °C 典型估算 | 此次敏感度最小值 | 符合比較值 |
+| Target | 25 °C typical estimate | Minimum in this sensitivity run | Meets comparison value |
 | --- | ---: | ---: | ---: |
-| 9 V 輸入，C8、C46 | 19.4480 µF | 13.3743 µF | 75／270 |
-| 9 V 輸入，另含 C49 | 29.1720 µF | 20.0615 µF | 270／270 |
-| 5 V 輸出，C9、C47 | 67.9620 µF | 46.3739 µF | 270／270 |
-| 5 V 輸出，另含 C48 | 101.9430 µF | 69.5608 µF | 270／270 |
-| 5 V 輸出，再計入 C11 | 118.3044 µF | 81.9804 µF | 270／270 |
+| 9 V input, C8, C46 | 19.4480 µF | 13.3743 µF | 75/270 |
+| 9 V input, plus C49 | 29.1720 µF | 20.0615 µF | 270/270 |
+| 5 V output, C9, C47 | 67.9620 µF | 46.3739 µF | 270/270 |
+| 5 V output, plus C48 | 101.9430 µF | 69.5608 µF | 270/270 |
+| 5 V output, also counting C11 | 118.3044 µF | 81.9804 µF | 270/270 |
 
-- [幾何距離](board/capacitor-location.csv)為同網路焊盤中心最小距離。輸入最近兩顆各 1.925 mm，第三顆 4.484 mm。輸出最後一顆距離 30.453 mm。直線距離無法證明高頻等效，將全部電容直接相加偏樂觀。最後一列僅計入四顆標稱合計 163 µF 的 MLCC。
-- [試算資料](power/capacitor-bias.csv)包含 1,350 組敏感度，將各自的一維偏壓與溫度曲線相乘，分列 90%、100%、110% 初始係數、90% 或 100% 額外保留率及 ±2 個百分點的曲線擾動。這些係數是分析假設，並未取得原廠聯合公差保證。三顆輸入合計最低只多 0.0615 µF，不足以據此宣告穩健。
-- [19 個讀圖點](power/cap-samples.csv)由 PDF 曲線取樣後再用頁面影像交叉核對，最大差 0.202 個百分點。[47 µF 參考曲線第 2 頁](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4378/EMK325ABJ476KMHP_SS.pdf)及[22 µF 參考曲線第 2 頁](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/06/2047485.pdf)是 BOM 原料號的典型資料。下單前須核對實際製造商完整料號與批次。[太陽誘電 47 µF 對照](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCASE32MAB5476KPNDT1&u=M) · [22 µF 對照](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCAST32MSB7226KPNA01&u=M)。未授權自動代料。
-- [階躍試算](power/load-step.csv)包含 576 個調節器暫未補償的情境，178 個在電壓範圍內。用 ΔI × ESR 加 ΔI × Δt ÷ C 估算短時電壓偏移。32 組 ngspice 比較最大差小於 0.000317 mV，僅驗算簡化的電容模型。
-- [換用有效容量後的 72 組](power/capacitor-steps.csv)中，車端 1.15→2.35 A、假設 ESR 25 mΩ，單靠電容維持的估算時間為 6.22–10.83 µs，取決於納入哪些電容。這個簡化計算沒有調節器回應。另行使用原廠切換模型的結果見下段。
+- The [geometric distance](board/capacitor-location.csv) is the minimum distance between same-net pad centers. The two nearest input capacitors are 1.925 mm each and the third is 4.484 mm. The last output capacitor is 30.453 mm away. Straight-line distance cannot prove high-frequency equivalence, and adding all capacitors directly is optimistic. The last row counts only four MLCCs totaling a nominal 163 µF.
+- The [calculation data](power/capacitor-bias.csv) contains 1,350 sensitivity sets, multiplying the respective one-dimensional bias and temperature curves, broken down by 90%, 100% and 110% initial coefficients, 90% or 100% extra retention, and ±2 percentage point curve perturbations. These coefficients are analysis assumptions; no joint tolerance guarantee from the vendor was obtained. The three input capacitors together exceed the requirement by as little as 0.0615 µF, which is not enough to declare robustness.
+- The [19 chart read points](power/cap-samples.csv) were sampled from PDF curves and cross-checked against page images, with a maximum difference of 0.202 percentage points. [Page 2 of the 47 µF reference curve](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4378/EMK325ABJ476KMHP_SS.pdf) and [page 2 of the 22 µF reference curve](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/06/2047485.pdf) are typical data for the BOM part numbers. Before ordering, the actual manufacturer's full part number and lot must be checked. [Taiyo Yuden 47 µF comparison](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCASE32MAB5476KPNDT1&u=M) · [22 µF comparison](https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MCAST32MSB7226KPNA01&u=M). Automatic part substitution is not authorized.
+- The [step calculation](power/load-step.csv) contains 576 scenarios with the regulator not yet compensating, 178 of which are within the voltage range. Short-term voltage deviation is estimated with ΔI × ESR plus ΔI × Δt ÷ C. 32 ngspice comparisons differ by at most 0.000317 mV, verifying only the simplified capacitor model.
+- Among the [72 sets using effective capacitance](power/capacitor-steps.csv), for the EV side 1.15→2.35 A with an assumed ESR of 25 mΩ, the estimated time sustained by capacitance alone is 6.22-10.83 µs, depending on which capacitors are included. This simplified calculation has no regulator response. Results using the vendor switching model are in the next section.
 
-## 四　主機接點與調節器
+## 4. Host contacts and regulator
 
-- [接點及回流](CONTACTS.md)以六個 5 V、兩個 3.3 V 及 51 個接地端點檢查分流。2.35 A 即使六點均分也超過插座公開 0.3 A 初篩值，仍需確認實際負載、端點電阻和特定條件的允收資料。
-- [33 次切換模型分析](REGULATOR.md)中，18 個標稱負載切換條件的調節器輸出介於 4.914 與 5.127 V。八個冷啟動條件有一個未達 4.75 V，另七個跨過後出現短時回落。以 432 個條件比對直流與瞬態時有 26 個電壓餘裕為負。模型相容性仍需核對。未驗證實際負載、線路電感、保護器、啟動順序或接點溫升。
+- [Contacts and return](CONTACTS.md) checks current sharing across six 5 V, two 3.3 V and 51 ground terminals. Even with equal sharing across six contacts, 2.35 A exceeds the connector's public 0.3 A screening value; actual load, terminal resistance and acceptance data for the specific conditions still need confirming.
+- In the [33 switching model analyses](REGULATOR.md), the regulator output for 18 nominal load step conditions lies between 4.914 and 5.127 V. Of eight cold start conditions, one does not reach 4.75 V and the other seven show a short dip after crossing it. Comparing DC and transients over 432 conditions, 26 have negative voltage margin. Model compatibility still needs checking. Actual load, line inductance, protection devices, startup sequence and contact temperature rise are not verified.
 
-## 五　溫升與後續驗收
+## 5. Temperature rise and follow-up acceptance testing
 
-[溫度敏感度](power/thermal.csv)用環境溫度加損耗乘等效熱阻估算接面溫度。448 組中 396 組低於本次的 125 °C 篩選線。以 2.35 A、65 °C、效率 88% 為例，熱阻 19.5 K/W 時估算 96.866 °C，40 K/W 時為 130.366 °C。前者是資料表參考條件，不能視為這兩片板子的實測熱阻。此試算不含外殼、相鄰 CM4、PLC 的交互加熱或機構散熱。
+The [temperature sensitivity](power/thermal.csv) estimates junction temperature as ambient plus loss times equivalent thermal resistance. 396 of 448 sets are below this run's 125 °C screening line. At 2.35 A, 65 °C and 88% efficiency, for example, the estimate is 96.866 °C at 19.5 K/W and 130.366 °C at 40 K/W. The former is a datasheet reference condition and cannot be taken as the measured thermal resistance of these two boards. This calculation excludes the enclosure, mutual heating from the adjacent CM4 and PLC, and mechanical heat sinking.
 
-**投板前的內部工作**　依模組供應商的峰值與實際電容資料、板廠銅厚及預計外殼條件重跑最差負載。確認電源型號、線材、持續與尖峰負載包絡，電路設計人員決定是否改版。**樣板後**　另在低壓測台量測啟動、突波、欠壓恢復、持續供電、單腳電流及溫升。未取得實測前維持 HOLD。
+**Internal work before board fabrication**: rerun the worst-case load using the module supplier's peak and actual capacitance data, the board house's copper thickness and the planned enclosure conditions. Confirm the supply model, cable, continuous and peak load envelope, and have the circuit designer decide whether to revise. **After the sample board**: additionally measure startup, surges, undervoltage recovery, continuous supply, per-pin current and temperature rise on a low-voltage test bench. Stays HOLD until measurements are obtained.

@@ -32,8 +32,8 @@ nodes.locked.value="fresh";nodes.profile.value=options[0];nodes.example.value=op
 const document={getElementById(id){assert.ok(nodes[id],id);return nodes[id];}};
 const logic=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 vm.runInNewContext(logic,{document},{timeout:2000});
-assert.equal(nodes.old.textContent,'檢查被拒絕');
-assert.equal(nodes.waited.textContent,'14.76 秒');
+assert.equal(nodes.old.textContent,'Check rejected');
+assert.equal(nodes.waited.textContent,'14.76 s');
 for(const [plug,role,pos,edge,,,,ns,ticks] of [...samples,...locks]){
   const long=Number(ticks)>4;
   nodes.locked.value=long?"fresh":"fixed";nodes.locked.events.change();
@@ -42,7 +42,7 @@ for(const [plug,role,pos,edge,,,,ns,ticks] of [...samples,...locks]){
   nodes.plug.value=plug;
   nodes[id].value=pos;
   nodes[id].events.input();
-  assert.equal(nodes[id+'-time'].textContent,(Number(ns)/1e6).toFixed(3)+' ms　→　'+k*30+' ms');
+  assert.equal(nodes[id+'-time'].textContent,(Number(ns)/1e6).toFixed(3)+' ms → '+k*30+' ms');
   const attrs=nodes[id+'-bar'].style;
   assert.equal(parseFloat(attrs['--actual']),Number(ns)/(long?2400000:1200000));
   assert.equal(attrs['--tick'],((long?12.5:25)*k)+'%');
@@ -69,16 +69,16 @@ for (const plug of ['Ccs1','Ccs2']){
     assert.equal(nodes.locked.disabled,!by.lockCases.includes(example));
     assert.equal(nodes['ec-x4'].textContent,fresh?240:120);
     const ok=normal==='true', bad=Number(rejected)===1;
-    assert.equal(nodes.baseline.textContent,(Number(baseline)/1000).toFixed(2)+' 秒');
-    assert.equal(nodes.waited.textContent,(Number(finished)/1000).toFixed(2)+' 秒');
-    assert.equal(nodes.increase.textContent,delta==='0'?'應用時間相同':'多等 '+delta+' ms');
+    assert.equal(nodes.baseline.textContent,(Number(baseline)/1000).toFixed(2)+' s');
+    assert.equal(nodes.waited.textContent,(Number(finished)/1000).toFixed(2)+' s');
+    assert.equal(nodes.increase.textContent,delta==='0'?'Same application time':'Extra wait '+delta+' ms');
     assert.equal(nodes.old.classList.bad,bad);
-    assert.equal(nodes.old.textContent,!ok?'未進入正常停充':bad?'檢查被拒絕':'檢查獲接受');
+    assert.equal(nodes.old.textContent,!ok?'Did not reach normal stop':bad?'Check rejected':'Check accepted');
     const result=nodes.verdict.textContent;
-    assert.ok(!result.includes('undefined')&&result.includes(turns+' 輪')&&result.includes((Number(meter)/1000).toFixed(3)+' Wh'));
-    assert.ok(result.startsWith(ok?'等候後正常完成':'按預期保護收尾'));
-    assert.equal(nodes['result-c'].textContent.includes('多等 30 ms'),held==='1');
-    assert.equal(nodes['result-b'].textContent.includes('第 0 ms 標記斷開'),ok);
+    assert.ok(!result.includes('undefined')&&result.includes(turns+' rounds')&&result.includes((Number(meter)/1000).toFixed(3)+' Wh'));
+    assert.ok(result.startsWith(ok?'Completed normally after waiting':'Protective shutdown as expected'));
+    assert.equal(nodes['result-c'].textContent.includes('waits an extra 30 ms'),held==='1');
+    assert.equal(nodes['result-b'].textContent.includes('marks the disconnect at 0 ms'),ok);
     assert.equal(off,'true');assert.equal(release,'NOT_VERIFIED');
     assert.ok(reason.length>0);
     checked++;

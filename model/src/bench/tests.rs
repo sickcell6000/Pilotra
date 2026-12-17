@@ -315,7 +315,7 @@ fn browser_descriptions_cover_every_scenario_and_escape_detail() {
     assert_eq!(report::escape("<a>&\""), "&lt;a&gt;&amp;&quot;");
     let r = case(Standard::Din, Scenario::Timeout, 2, 1);
     assert!(report::meter(&r).contains("0.371"));
-    assert!(report::status(&r).contains("等待逾時"));
+    assert!(report::status(&r).contains("Wait timed out"));
 }
 #[test]
 fn half_mwh_rounds_up_once_at_readout() {

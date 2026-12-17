@@ -1,110 +1,110 @@
-# 觀測程式何時真的收到 B 或 C
+# When the observer program actually receives B or C
 
-[回五項審查](../../../PARITY.md) · [取樣互動圖](../../../output/Pilot-Sampling.html) · [逐輪通訊](../Pilot-Parity.html) · [驗證總表](README.md)
+[Back to the five reviews](../../../PARITY.md) · [Interactive sampling chart](../../../output/Pilot-Sampling.html) · [Per-round communication](../Pilot-Parity.html) · [Verification overview](README.md)
 
-**HOLD，暫緩打樣。** 車端進入 C 和程式看到 C 有時間差。收到停止回覆的那一拍，模型立即記錄模擬斷開。接下來才等 B 的回報再進行後續診斷。不能因為等待以後兩端都能走完，就推論實際電壓已降下來或可以解除機械鎖定。
+**HOLD: hold off on prototype fabrication.** There is a time gap between the EV side entering C and the program seeing C. In the tick the stop reply arrives, the model immediately records a simulated disconnect. Only after that does it wait for the B report before further diagnostics. The fact that both sides can complete after waiting does not imply that the actual voltage has dropped or that the mechanical lock can be released.
 
-本報告區分三種時間。應用步進為 30 ms。感測器每窗約 50 ms。電腦實際花多久算完測試只用於重現環境。兩個端點的示範都在模型內，沒有開啟連接充電設備的介面。
+This report distinguishes three kinds of time. The application step is 30 ms. Each sensor window is about 50 ms. How long the computer actually takes to finish the tests is used only to reproduce the environment. Both endpoint demos run inside the model; no interface to connected charging equipment is opened.
 
-## 一　感測窗與第一筆有效回報
+## 1. Sensor windows and the first valid report
 
-以同一份 [B1 觀測映像的識別資料](observer-inputs.sha256)、[兩板類比波形](../../circuits/wave-nominal.csv)及[低壓 PP 試算](sense/pp-inlets.csv)驅動 rp2040js 1.4.3。只測穩態 B 與 C 的切換，沒有模擬插拔瞬態、接點彈跳或真實鎖具。CCS1 採原治具的 150 Ω，卡扣未按。CCS2 採 1,500 Ω。SECC 不作車端電阻分類。這裡沒有解決附加編碼電阻可能使 9／15 個標稱條件無效的[線束問題](BOARD.md)。
+rp2040js 1.4.3 is driven with the same [B1 observer image identification data](observer-inputs.sha256), the [analog waveforms of both boards](../../circuits/wave-nominal.csv) and the [low-voltage PP calculations](sense/pp-inlets.csv). Only switching between steady-state B and C is tested; plug/unplug transients, contact bounce or a real lock are not simulated. CCS1 uses the original fixture's 150 Ω with the latch not pressed. CCS2 uses 1,500 Ω. SECC does not classify the EV-side resistance. This does not resolve the [harness issue](BOARD.md) where the additional coding resistor may invalidate 9/15 nominal conditions.
 
-[觀測腳本](../../../verify/pico/observe-steps.cjs)針對兩端及兩種線束，在 180 至 229 ms 每隔 1 ms 讓合成訊號從 B 轉入 C。每組由重設狀態連續取得 10 份回報。每條指令和腳位變動都核對四個只供觀察的輸出點。Rust 經過原本的 [Decoder 與 Monitor](../../../sense/src/observation.rs)判讀。
+The [observation script](../../../verify/pico/observe-steps.cjs), for both sides and two harnesses, switches the synthetic signal from B to C at every 1 ms from 180 to 229 ms. Each set takes 10 consecutive reports from the reset state. Every instruction and pin change is checked against four observation-only output points. Rust interprets them through the original [Decoder and Monitor](../../../sense/src/observation.rs).
 
-| 情境與使用資料 | 最早至最晚有效回報 | 換成 30 ms 的節拍 | 觀察內容 |
+| Scenario and data used | Earliest to latest valid report | In 30 ms ticks | Observation |
 | --- | ---: | --- | --- |
-| [鎖定訊號維持穩定，B 轉 C](observer/phase-delay.csv) | 49.243184–98.283568 ms | 2、3、4 | 最早在下一個可辨識 C 的視窗完成後 |
-| [同一短測試，150 ms 後回到 B](observer/phase-delay.csv) | 0.323760–49.364176 ms | 1、2 | 合成訊號在窗尾改變時，可能很快看見 B |
-| [鎖定訊號延至進入 C 後 30 ms 才改變](observer/lock-delay.csv) | 180.323792–229.364208 ms | 7、8 | 發生窗內變化後，另需連續三份穩定資料 |
+| [Lock signal held stable, B to C](observer/phase-delay.csv) | 49.243184-98.283568 ms | 2, 3, 4 | At the earliest after the next window that can recognize C completes |
+| [Same short test, back to B after 150 ms](observer/phase-delay.csv) | 0.323760-49.364176 ms | 1, 2 | When the synthetic signal changes at the end of a window, B may be seen quickly |
+| [Lock signal changes only 30 ms after entering C](observer/lock-delay.csv) | 180.323792-229.364208 ms | 7, 8 | After an in-window change, three more consecutive stable reports are needed |
 
-- **固定鎖定**　[2,000 份回報](observer/window.csv)中，400 份仍在起始判讀，1,600 份是有效觀察。有 196 份在回報完成時輸入已經是 C，窗內觀察仍為 B。[檢查程式](../../../verify/pico/check-steps.rs)及[重現紀錄](observer/phase-proof.txt)可核對每個時間標示和最後回呼。
-- **鎖定晚到**　[另外 2,000 份回報](observer/lock-window.csv)中，800 份起始、356 份尚無鎖定、200 份窗內輸入改變、644 份有效。窗內變化在此為已知刺激，不能用這 200 筆估算故障率。[檢查程式](../../../verify/pico/check-locks.rs)與[覆核結果](observer/lock-proof.txt)另確認固定鎖定組經改版腳本重跑後仍逐位元組一致。
-- **時間起點**　回報內的毫秒標籤指向取樣窗的起點。短測試中最後一個位元組的模擬回呼比該標籤晚 50.082032 至 50.444816 ms。用標籤代表主機已收到資料會提前判讀。
-- **控制比較**　[八條正常結束的基準](observer/phase-checks.csv)共用每組 50 個位置。C 後第 30 ms 的首次線纜檢查發問時，0／50 已看見 C。第 60 ms 樁端回覆時為 11／50。回到 B 當拍的焊死偵測發問時為 0／50，樁端第 30 ms 回覆時為 30／50。這些是不同相位的覆蓋數。
+- **Fixed lock**: of [2,000 reports](observer/window.csv), 400 are still in start interpretation and 1,600 are valid observations. In 196, the input is already C when the report completes, but the in-window observation is still B. The [check program](../../../verify/pico/check-steps.rs) and [reproduction log](observer/phase-proof.txt) allow checking every timestamp and the last callback.
+- **Late lock**: of [another 2,000 reports](observer/lock-window.csv), 800 are start, 356 have no lock yet, 200 have an in-window input change and 644 are valid. The in-window changes here are a known stimulus; these 200 cannot be used to estimate a failure rate. The [check program](../../../verify/pico/check-locks.rs) and [review results](observer/lock-proof.txt) also confirm that the fixed-lock set is still byte-identical after rerunning with the revised script.
+- **Time origin**: the millisecond tag in a report points to the start of the sampling window. In the short test, the simulated callback for the last byte is 50.082032 to 50.444816 ms later than that tag. Using the tag to mean the host has received the data would interpret too early.
+- **Control comparison**: the [eight normally completing baselines](observer/phase-checks.csv) share 50 positions per set. When the first cable check request is made 30 ms after C, 0/50 have seen C. At the charger-side reply at 60 ms it is 11/50. When the welding detection request is made in the tick of returning to B it is 0/50, and at the charger-side reply at 30 ms it is 30/50. These are coverage counts at different phases.
 
-## 二　以兩端各自的回報時間跑 Rust 充電通訊
+## 2. Running the Rust charging communication with each side's own report times
 
-[配對邏輯](../../../model/src/bench/session/compat.rs)和[取樣延遲案例](../../../model/src/bench/session/compat/sampled.rs)使用相同的車樁對話。原版 `parity-check` 保留上游對照時間。`sampling-check` 將上述時間向上取整為應用節拍，再將車端 C、樁端 C、車端 B、樁端 B 分別組合。沒有將每個偏移各自當成一種硬體。短時間鎖定晚到組只保持 C，回到 B 使用固定鎖定組的另一筆觀察。下文另用一整輪連續觀察驗證這項簡化。
+The [pairing logic](../../../model/src/bench/session/compat.rs) and the [sampling delay cases](../../../model/src/bench/session/compat/sampled.rs) use the same EV-charger dialogue. The original `parity-check` keeps the upstream reference times. `sampling-check` rounds the times above up to application ticks, then combines EV-side C, charger-side C, EV-side B and charger-side B separately. Each offset is not treated as a separate piece of hardware. The short-duration late-lock set holds only C; the return to B uses another observation from the fixed-lock set. A full round of continuous observation below verifies this simplification.
 
-| 受測範圍 | 配對數 | 正常收尾 | 預期保護 | 樁端等 C | 對照組過早診斷遭拒 |
+| Scope under test | Pairs | Normal wrap-up | Expected protective | Charger waits for C | Premature diagnostics rejected in controls |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [固定鎖定，每向 30 ms](observer/pairs-nominal.csv) | 792 | 288 | 504 | 64 | 144 |
-| [鎖定晚到，每向 30 ms](observer/qualified-nominal.csv) | 256 | 128 | 128 | 0 | 64 |
-| [固定鎖定，144 種雙向時間](observer/pairs-by-case.csv) | 114,048 | 42,984 | 71,064 | 768 | 1,728 |
-| [鎖定晚到，144 種雙向時間](observer/qualified-by-case.csv) | 36,864 | 19,104 | 17,760 | 0 | 768 |
+| [Fixed lock, 30 ms per direction](observer/pairs-nominal.csv) | 792 | 288 | 504 | 64 | 144 |
+| [Late lock, 30 ms per direction](observer/qualified-nominal.csv) | 256 | 128 | 128 | 0 | 64 |
+| [Fixed lock, 144 two-way timings](observer/pairs-by-case.csv) | 114,048 | 42,984 | 71,064 | 768 | 1,728 |
+| [Late lock, 144 two-way timings](observer/qualified-by-case.csv) | 36,864 | 19,104 | 17,760 | 0 | 768 |
 
-144 種已包含第一個每向 30 ms 的條件。兩組分別有 11、8 種情境。授權、參數或鎖定已逾期的三種情境沒有新的有效鎖定回報，因此沒有套用鎖定晚到組。兩個協定分開跑，ISO 15118-2 採與 DIN 相同的受測策略。正常收尾的短組比同案上游基準分別多 60–150 ms 及 210–270 ms。保護收尾維持原定結果。少數慢速的樁端停止案例是模擬電量先達標。
+The 144 already include the first condition of 30 ms per direction. The two sets have 11 and 8 scenarios respectively. The three scenarios where authorization, parameters or lock have already timed out have no new valid lock report, so the late-lock set is not applied to them. The two protocols run separately; ISO 15118-2 uses the same strategy under test as DIN. The normal wrap-up of the short sets takes 60-150 ms and 210-270 ms longer than the upstream baseline of the same case, respectively. Protective wrap-ups keep their original results. A few slow charger-side stop cases are ones where the simulated energy reaches the target first.
 
-[固定組的彙整](observer/pairs-grid.csv)和[晚到組的彙整](observer/qualified-grid.csv)每列合併 12 種回覆延遲。兩批分別處理 7,738,776 與 2,531,680 輪。對照組在斷開時立刻發問，以確認何時會先於樁端 B 的回報。表中最後一欄只計對照結果。修正後的等待保留原先的斷開時間、虛擬電量與保護決策。
+Each row of the [fixed-set summary](observer/pairs-grid.csv) and the [late-set summary](observer/qualified-grid.csv) merges 12 reply delays. The two batches process 7,738,776 and 2,531,680 rounds respectively. The controls ask immediately on disconnect, to determine when they would get ahead of the charger-side B report. The last column of the table counts only control results. The corrected wait keeps the original disconnect time, virtual energy and protective decisions.
 
-## 三　串列傳輸和主機排程敏感度
+## 3. Serial transmission and host scheduling sensitivity
 
-[模擬器](observer/emulator.json)仍有 UARTDMACR 未實作的警告。每份回報首尾位元組回呼只差 3,944 ns，無法視為真實串列線傳送時間。另以 [Rust 計算](../../../model/tools/observer-transport.rs)把這個間距換成 30 位元組、每個 10 位元、115,200 位元／秒的理想線速時間，向上取整為 2,604,167 ns。接著假設主機另外花 0 至 30 ms，每 1 ms 掃一次。
+The [emulator](observer/emulator.json) still warns that UARTDMACR is unimplemented. The first and last byte callbacks of each report are only 3,944 ns apart, which cannot be taken as real serial line transmission time. Separately, a [Rust calculation](../../../model/tools/observer-transport.rs) replaces this gap with the ideal line time for 30 bytes of 10 bits each at 115,200 bit/s, rounded up to 2,604,167 ns. It then assumes the host spends an extra 0 to 30 ms, swept in 1 ms steps.
 
-[18,600 次試算的 372 組摘要](observer/delivery.csv)涵蓋 600 筆轉換、31 種主機時間。假設主機另花 0 至 8 ms，節拍範圍還在第二節內。9 ms 開始，B 和鎖定晚到的 C 各有 4 筆超出原範圍，固定鎖定的 C 在 20 ms 開始超出。範圍一樣時，單一筆仍可能換到另一拍。8 ms 是本組離散假設的觀察值，不能當成實體系統的時限。
+The [372-set summary of 18,600 calculations](observer/delivery.csv) covers 600 transitions and 31 host times. With the host spending an extra 0 to 8 ms, the tick ranges stay within those of section 2. From 9 ms, B and late-lock C each have 4 entries outside the original range, and fixed-lock C goes outside from 20 ms. Even when the range is unchanged, a single entry may still move to another tick. 8 ms is an observed value under this set's discrete assumptions and cannot be used as a deadline for a physical system.
 
-[延遲擴充測試](../../../model/src/bench/session/compat/delivery.rs)用固定鎖定的 C 第 2–5 拍、鎖定晚到的 C 第 7–9 拍、B 第 1–3 拍，獨立組合兩端等待。每個時序有 144 加 81 種組合。兩種協定各八種有鎖定回報的情境，雙向各 12 個時間。只在車端等待 B 仍可能早於樁端自己的回報，故這個擴充模型也讓樁端收到當地 B 後才回答診斷。模擬斷開仍和處理停止回覆同拍。
+The [delay extension test](../../../model/src/bench/session/compat/delivery.rs) uses fixed-lock C at ticks 2-5, late-lock C at ticks 7-9 and B at ticks 1-3, combining the waits of both sides independently. Each timing has 144 plus 81 combinations. Each of the two protocols has eight scenarios with lock reports, with 12 times in each direction. If only the EV side waits for B, it may still be ahead of the charger side's own report, so this extended model also makes the charger side answer diagnostics only after receiving its local B. The simulated disconnect is still in the same tick as handling the stop reply.
 
-[完整矩陣](observer/host-summary.csv)每列代表一個協定、情境、鎖定模式、車端到樁端及回程時間。[按情境彙整](observer/host-by-case.csv)將 4,608 列合成 32 列。兩種方式核對所有組合，先由 [Rust 檢查程式](../../../model/tools/observer-summary.rs)對照逐組紀錄和原始時間，再用各個回報節拍的所有排列推算各欄。每個方向的時間均從 30 到 360 ms，包含端點，步進 30 ms。
+Each row of the [full matrix](observer/host-summary.csv) represents one protocol, scenario, lock mode, EV-to-charger time and return time. The [per-scenario summary](observer/host-by-case.csv) combines 4,608 rows into 32. All combinations are checked in two ways: first the [Rust check program](../../../model/tools/observer-summary.rs) compares per-set records with raw times, then every column is derived from all permutations of the report ticks. Each direction's time runs from 30 to 360 ms inclusive, in 30 ms steps.
 
-| 主機等待範圍 | 配對數 | 正常 | 預期保護 | 樁端等 C | 樁端等 B |
+| Host wait range | Pairs | Normal | Expected protective | Charger waits for C | Charger waits for B |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 固定鎖定 | 331,776 | 171,936 | 159,840 | 6,912 | 1,536 |
-| 鎖定晚到 | 186,624 | 96,714 | 89,910 | 1,728 | 864 |
-| 合計 | 518,400 | 268,650 | 249,750 | 8,640 | 2,400 |
+| Fixed lock | 331,776 | 171,936 | 159,840 | 6,912 | 1,536 |
+| Late lock | 186,624 | 96,714 | 89,910 | 1,728 | 864 |
+| Total | 518,400 | 268,650 | 249,750 | 8,640 | 2,400 |
 
-- **等 C 的結果。** 6,912 組多等 30 ms，1,728 組多等 60 ms。都在模型原有線纜檢查的等待期間內。
-- **等 B 的結果。** 只等車端時，有 2,400 組對照在樁端仍未收到 B 前要求診斷而被拒絕。樁端另等自己的 B 回報後，這 2,400 組各多等 30 ms，恢復與原案相同的收尾類型。這裡沒有讓樁端延後停止。
-- **集合重疊。** 384 組同時等過 C 和 B。共處理 35,601,750 輪、71,235,900 份模型文件。18,960 組邊界測試是這套參數的子集。[逐筆輸出摘要](observer/host-proof.txt)保留數量、範例及雜湊。批次間的重疊、控制組及兩支測試工具的重跑均未另外加總。大量覆蓋不保證模擬以外的延遲、PLC、配對或安全性。
+- **Waiting for C.** 6,912 sets wait an extra 30 ms and 1,728 sets an extra 60 ms, all within the model's existing cable check wait period.
+- **Waiting for B.** When only the EV side waits, 2,400 control sets request diagnostics before the charger side has received B and are rejected. When the charger side also waits for its own B report, these 2,400 sets each wait an extra 30 ms and recover the same wrap-up type as the original case. The charger side is not made to delay stopping here.
+- **Overlapping sets.** 384 sets wait for both C and B. In total 35,601,750 rounds and 71,235,900 model documents are processed. The 18,960 boundary test sets are a subset of these parameters. The [per-item output summary](observer/host-proof.txt) keeps counts, examples and hashes. Overlaps between batches, control sets and reruns of the two test tools are not added up separately. Broad coverage does not guarantee delay, PLC, pairing or safety behavior outside the simulation.
 
-## 四　把整輪感測時間帶回通訊流程
+## 4. Bringing full-round sensing time back into the communication flow
 
-短測試將 B、C 兩次變化分開看。為了檢查長時間取樣的影響，另外讓同一份觀測程式從重設開始一直跑到應用時間結束之後。兩條正常案例各有 CCS1、CCS2 兩組輸入，每組分別跑車端與樁端，合計八條不中斷的時間序列。每一條的時間軸從開機算起。通訊起點相對各自開機的偏移分別設定如下，沒有按接頭種類推估真實延遲。
+The short tests look at the B and C changes separately. To check the effect of long-duration sampling, the same observer program is also run from reset until after the application time ends. Two normal cases each have CCS1 and CCS2 inputs, each run for the EV side and the charger side, for eight uninterrupted time series in total. Each timeline is counted from boot. The communication start offsets relative to each boot are set as below; real delays were not estimated per connector type.
 
-| 情境 | 輸入 | 車端、樁端起點偏移 | C 回報節拍，車／樁 | 回到 B 的節拍，車／樁 | 模型結束 |
+| Scenario | Input | EV-side, charger-side start offset | C report tick, EV/charger | Return-to-B tick, EV/charger | Model end |
 | --- | --- | --- | --- | --- | ---: |
-| Demo | CCS1 | 0、15 ms | 7／8 | 1／2 | 14.760 秒 |
-| Demo | CCS2 | 5、25 ms | 8／7 | 1／2 | 14.790 秒 |
-| DriverStop | CCS1 | 35、5 ms | 7／8 | 1／2 | 10.920 秒 |
-| DriverStop | CCS2 | 15、40 ms | 8／7 | 2／1 | 10.980 秒 |
+| Demo | CCS1 | 0, 15 ms | 7/8 | 1/2 | 14.760 s |
+| Demo | CCS2 | 5, 25 ms | 8/7 | 1/2 | 14.790 s |
+| DriverStop | CCS1 | 35, 5 ms | 7/8 | 1/2 | 10.920 s |
+| DriverStop | CCS2 | 15, 40 ms | 8/7 | 2/1 | 10.980 s |
 
-表中節拍用模擬器最後一次位元組回呼計算。每個 Demo 308 份回報，每個 DriverStop 230 份。合計 [2,152 份連續記錄](observer/duration-window.csv)、[7,423,446,554 條模擬指令與 33,205,326 次 ADC 取樣呼叫](observer/duration-passive.csv)。末筆的取樣窗起始標籤，分別比固定 50 ms 等差排列晚 12 和 9 ms。這是模擬迴圈的累積時差，沒有測量實體振盪器誤差。
+Ticks in the table are computed from the emulator's last byte callback. Each Demo has 308 reports and each DriverStop 230. In total there are [2,152 continuous records](observer/duration-window.csv), [7,423,446,554 simulated instructions and 33,205,326 ADC sampling calls](observer/duration-passive.csv). The sampling window start tags of the last reports are 12 and 9 ms later than a fixed 50 ms arithmetic sequence. This is accumulated drift of the simulation loop; no physical oscillator error was measured.
 
-**最容易漏掉的差別在 B。** 以短測試的相同名義相位預測，八個 C 均維持原來的節拍。八個 B 有兩個提早一拍、兩個晚一拍、四個相同。第一列原來估車端第 2 拍、樁端第 1 拍，連續觀察則在 1.758856 ms 和 36.784976 ms 收到，即第 1、2 拍。[逐筆比較](observer/duration-edges.csv)保留預測與觀察的時間。兩種線束選了不同的起始相位，因此表格無法比較它們誰比較快。
+**The difference most easily missed is in B.** Predicted from the same nominal phase as the short tests, all eight C keep their original ticks. Of the eight B, two are one tick earlier, two one tick later and four the same. The first row was originally estimated at tick 2 for the EV side and tick 1 for the charger side, while continuous observation received them at 1.758856 ms and 36.784976 ms, i.e. ticks 1 and 2. The [per-item comparison](observer/duration-edges.csv) keeps the predicted and observed times. The two harnesses use different start phases, so the table cannot compare which is faster.
 
-- **先預測，再驗證**　用原案例在 2,940 ms 進入 C 的事件和晚 30 ms 的合成鎖定訊號。依預先選定的車端 C 節拍推算模擬 B 的發生時間。生成每端的完整時間序列後，用 Rust 檢查實際首次有效 C 符合預測，通訊程式回算的 B 時刻也須與刺激相同。不符就不能沿用該條後半段。鎖定訊號在 B 之後維持不變。尚未驗證實體鎖具釋放。
-- **再看兩端能否接受**　各用兩個協定跑三種到達時間，分別為模擬回呼、理想串列時間、理想串列時間另加 8 ms。兩端的線纜檢查及焊死偵測時刻都核對當時最新收到的觀察，另查車端會話結束與模擬釋放時的最新 B。兩個協定使用同一批合成輸入。[24 組配對](observer/duration-pairs.csv)均與對應的短測時間組合一致，共 1,464 輪。所有結果保留 `NOT_VERIFIED`。加入串列時間後，Demo 的 CCS2 樁端看見 C 從第 7 拍變為第 8 拍，這組的車端發問時間未改變。
-- **查核範圍**　[連續模擬差異](observer/duration.patch)只用於觀測腳本的暫存副本。[Rust 判讀器](observer/check-duration.rs)使用原本的感測函式庫。[通訊覆核](observer/duration-replay.rs)只加在工程包的測試副本，重跑正式配對邏輯，正式程式沒有增加外部資料輸入。[查核結果](observer/duration-proof.txt)記錄方法。這仍是預排的類比波形加事後的時間一致性驗證，沒有閉迴路實體控制，也沒有用一條固定波形驗收不同的機械動作。
+- **Predict first, then verify**: use the original case's event of entering C at 2,940 ms and a synthetic lock signal 30 ms later. From the preselected EV-side C tick, derive when simulated B occurs. After generating each side's full time series, Rust checks that the actual first valid C matches the prediction, and the B time back-calculated by the communication program must also equal the stimulus. If not, the second half of that series cannot be reused. The lock signal stays unchanged after B. Physical lock release is not yet verified.
+- **Then check whether both sides accept it**: each runs three arrival times with both protocols: simulated callback, ideal serial time, and ideal serial time plus 8 ms. The cable check and welding detection times on both sides are checked against the latest observation received at that moment, and the latest B at EV-side session end and simulated release is also checked. Both protocols use the same batch of synthetic inputs. All [24 pairs](observer/duration-pairs.csv) agree with the corresponding short-test time combinations, 1,464 rounds in total. All results keep `NOT_VERIFIED`. After adding serial time, the Demo CCS2 charger side sees C at tick 8 instead of 7; the EV-side request time of this set does not change.
+- **Review scope**: the [continuous simulation diff](observer/duration.patch) applies only to a temporary copy of the observation script. The [Rust interpreter](observer/check-duration.rs) uses the original sensing library. The [communication review](observer/duration-replay.rs) is added only to a test copy of the project package and reruns the production pairing logic; the production program gains no external data input. The [review results](observer/duration-proof.txt) record the method. This is still a pre-scheduled analog waveform plus after-the-fact timing consistency verification, with no closed-loop physical control, and one fixed waveform is not used to accept different mechanical actions.
 
-## 五　如何重跑與覆核
+## 5. How to rerun and re-check
 
-解壓原始碼包後依包內 README 使用新目錄。使用 Rust 1.100.1 測試，首次取用套件需先備妥相依快取。兩次重跑要比較通訊內容時，請將每次產生的清單放在對應輸出目錄核對。[原始基準](../SHA256SUMS)和[感測等待](observer/sampling.sha256)使用不同目錄。感測等待報告的檔名同時列在[跨平台檔案表](observer/platforms.csv)。
+After extracting the source package, use a new directory as described in the package README. Test with Rust 1.100.1; the first use of the crates requires a prepared dependency cache. When comparing communication content between two reruns, check each generated list in its corresponding output directory. The [original baseline](../SHA256SUMS) and [sensing wait](observer/sampling.sha256) use different directories. The file names of the sensing wait report are also listed in the [cross-platform file table](observer/platforms.csv).
 
 ```sh
 cargo run --release --locked --offline -p pilot-b1-model --bin parity-check -- --full baseline-01
 cargo run --release --locked --offline -p pilot-b1-model --bin sampling-check -- timing-01
 ```
 
-四個延伸矩陣測試依原始碼包「進階回歸」逐項執行。[固定及晚到組的小表檢查](observer/timing-proof.txt)和[完整測試紀錄](observer/extended-tests.txt)分開統計。Windows 工程包內的兩支程式均未簽章，僅用於本機重算，不接觸裝置或將應用程式寫入板上。兩份報告的感測時序已取自固定資料，不需要再安裝微控制器模擬器。這些命令也不會重跑虛擬機開機。
+The four extended matrix tests are run one by one according to the source package's "Advanced regression" section. The [small-table check of the fixed and late sets](observer/timing-proof.txt) and the [full test log](observer/extended-tests.txt) are counted separately. Neither program in the Windows project package is signed; they are only for local recalculation and do not touch devices or write applications onto the board. The sensing timing in both reports is taken from fixed data, so the microcontroller emulator does not need to be installed again. These commands also do not rerun the VM boots.
 
-[取樣來源指紋](timing-inputs.sha256)從 pilot-b1 起算。若要重查時序結論，應一起核對當時的映像、兩板波形、原始動作、量測判讀、短測矩陣與連續序列。硬體版本、線束、串列設定、主機軟體或判讀視窗更動後都需要重新確認。
+The [sampling source fingerprints](timing-inputs.sha256) are relative to pilot-b1. To re-check the timing conclusions, check together the image, both boards' waveforms, original actions, measurement interpretation, short-test matrix and continuous series of that time. Any change to hardware revision, harness, serial settings, host software or interpretation window requires reconfirmation.
 
-## 六　斷點後重新開機與讀回
+## 6. Reboot and readback after cut points
 
-[原來十次快照開機](guest-boot.csv)使用只有記憶體的系統。另一次試驗使用兩個獨立的 64 MiB 虛擬 ext4 磁碟檔。每個角色沿用各自的同一份磁碟連續開機六次。每次都是新的 ARM64 虛擬機，使用 QEMU 8.2.2、兩個虛擬 Cortex-A72 核心、768 MiB、Debian Linux 6.12.117+deb13-arm64。只有本機迴路。兩個客體各自在記憶體內模擬一對車樁，沒有互連或透過 PLC 對話。
+The [original ten snapshot boots](guest-boot.csv) used a memory-only system. Another trial uses two independent 64 MiB virtual ext4 disk images. Each role boots six times in a row from its own single disk. Each boot is a new ARM64 VM using QEMU 8.2.2, two virtual Cortex-A72 cores, 768 MiB and Debian Linux 6.12.117+deb13-arm64, with only the local loopback. The two guests each simulate an EV-charger pair in memory; they are not interconnected and do not talk over PLC.
 
-這批用 A 代表已核對的 `parity-check` 快速模式，B 代表剛加入的 `sampling-check`。兩個是不同的離線自測應用，代號僅適用本組。每次中斷都是在程式寫入、同步檔案和目錄並留下指定標記後，主機強制終止該次虛擬機。第一次測試環境缺少 CRC32C 模組，尚未執行程式就停止。補入與核心配套的模組後，另建兩份新磁碟，以下僅統計重建後的試驗。
+In this batch, A stands for the checked `parity-check` quick mode and B for the newly added `sampling-check`. They are two different offline self-test applications, and these labels apply only to this set. Each interruption happens after the program writes, syncs files and directories and leaves the specified marker, when the host forcibly kills that VM. The first test environment lacked the CRC32C module and stopped before running the program. After adding the module matching the kernel, two new disks were created; only the trials after the rebuild are counted below.
 
-| 每個角色的次序 | 實際做了什麼 | 已確認的結果 |
+| Order per role | What was actually done | Confirmed result |
 | ---: | --- | --- |
-| 1 | 寫入候選檔的一半並中斷 | 保留 799,980 位元組，沒有把半份檔案當成 B |
-| 2 | 讀回並執行 A，存妥完整候選 | 驗證 8 份結果和清單，留下待試狀態 |
-| 3 | 寫入 B 試用狀態後中斷 | 尚無自測成功確認 |
-| 4 | 依未確認狀態回到 A | 再次驗證 A 的 9 份檔案 |
-| 5 | 明確提出新一輪試用，執行 B，確認後中斷 | 每個客體跑完 1,048 組。3 份結果和清單一致 |
-| 6 | 冷啟動，讀回 B 與上一輪結果 | 版本狀態、程式、結果與清單一致。這一輪只讀回，未再次執行 B |
+| 1 | Write half of the candidate file and interrupt | 799,980 bytes kept; the half file is not taken as B |
+| 2 | Read back and run A, store the complete candidate | 8 results and the list verified; pending trial state left |
+| 3 | Write the B trial state, then interrupt | No self-test success confirmation yet |
+| 4 | Return to A based on the unconfirmed state | A's 9 files verified again |
+| 5 | Explicitly start a new trial, run B, interrupt after confirmation | Each guest completes 1,048 sets. 3 results match the list |
+| 6 | Cold start, read back B and the previous round's results | Version state, program, results and list match. This round only reads back; B is not run again |
 
-[12 次開機](observer/reboots.csv)均符合預期。離線另以唯讀方式比對[每個角色 26 份檔案](observer/reboot-files.csv)，核對兩份半成品與磁碟完整性。兩次檔案系統檢查的結束碼均為 0。[紀錄摘要](observer/reboot-log.txt)和[受測物指紋](observer/reboot-objects.csv)保留證據。[Rust 測試夾具](observer/guest-trial.rs)的每次開機階段由測試器指定，用斷言確認前一次留下的內容。這不具備正式啟動程式的功能。
+All [12 boots](observer/reboots.csv) match expectations. Offline, [26 files per role](observer/reboot-files.csv) are also compared read-only, checking the two partial files and disk integrity. Both file system checks exit with code 0. The [log summary](observer/reboot-log.txt) and [object fingerprints](observer/reboot-objects.csv) keep the evidence. In the [Rust test fixture](observer/guest-trial.rs), each boot phase is specified by the tester, and assertions confirm what the previous boot left behind. It does not have the functionality of a production boot program.
 
-**仍然沒有板上更新器。** 此試驗只涵蓋指定同步點的檔案一致性。沒有驗證寫入中的斷電、eMMC 快取、磨耗、CM4 專用開機流程、正式簽章、版本管理、健康監測或自動回復。SHA-256 僅用於比對內容。測試用系統、磁碟和核心均未附在交付包。
+**There is still no on-board updater.** This trial covers only file consistency at the specified sync points. Power loss during writes, eMMC cache, wear, the CM4-specific boot flow, production signing, version management, health monitoring or automatic recovery are not verified. SHA-256 is used only to compare contents. The test system, disks and kernel are not included in the delivery package.

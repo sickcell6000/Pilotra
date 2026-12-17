@@ -1,47 +1,47 @@
-﻿# Pilot B1　主機連接器的供電與溫升資料確認
+﻿# Pilot B1 host connector power and temperature rise data confirmation
 
-台廣電子及主機載板工程窗口　｜　2026-12-15　｜　低壓原型可行性審查
+Taiwan Hirose and host carrier board engineering contact | 2026-12-15 | Low-voltage prototype feasibility review
 
-請依 CM4 與指定插座的實際配對條件，確認可承受的負載和需要驗證的情形。
+Based on the actual mating conditions of the CM4 and the specified socket, please confirm the load it can carry and the situations that need verification.
 
-## 比對資料
+## Reference data
 
-| 項目 | 本次依據 |
+| Item | Basis for this request |
 | --- | --- |
-| 插座 | Hirose DF40C-100DS-0.4V(51)　｜　每片載板裝兩座 |
-| 5 V 輸入 | 共六個並聯接點。模型涵蓋 1.15 A、2.35 A 及 2.70 A。 |
-| 3.3 V 輸出 | 共兩個並聯接點。CM4 列每個 300 mA、合計 600 mA 上限。 |
+| Socket | Hirose DF40C-100DS-0.4V(51), two per carrier board |
+| 5 V input | Six contacts in parallel. The model covers 1.15 A, 2.35 A and 2.70 A. |
+| 3.3 V output | Two contacts in parallel. The CM4 lists 300 mA each, 600 mA total limit. |
 
-以每點 0.3 A 初篩，2.35 A 即使六點均分也達每點約 0.392 A。這是模型負載，尚無實板量測或特殊條件的書面額定。
+Screening at 0.3 A per contact, 2.35 A reaches about 0.392 A per contact even if shared evenly across all six. This is a model load; there is no physical board measurement or written rating for special conditions yet.
 
-## 請分項回覆
+## Please reply item by item
 
-### C01　配對與額定條件
+### C01 Mating and rating conditions
 
-請確認此座與 CM4002016 的配對、堆疊高度、淨空及適用版次。公開的 0.3 A 額定是依哪些接點組合、環溫與溫升條件訂定？
+Please confirm this socket's mating with the CM4002016, stack height, clearance and applicable revision. Under which contact combinations, ambient temperature and temperature rise conditions is the public 0.3 A rating defined?
 
-請附適用料號、配對圖、額定試驗條件及降額曲線。
+Please attach the applicable part numbers, mating drawing, rating test conditions and derating curve.
 
-### C02　六個 5 V 接點的承載
+### C02 Load on the six 5 V contacts
 
-若主機總電流分別為 1.15、2.35、2.70 A，請說明可適用的連續電流、短時峰值、占空比及同時使用其他電源接點的限制。
+If the total host current is 1.15, 2.35 or 2.70 A, please state the applicable continuous current, short-term peak, duty cycle and the limits when other power contacts are used at the same time.
 
-請附指定用途的允許值及限制，無適用資料請明示。
+Please attach the allowed values and limits for this specific use, or state explicitly if no applicable data exists.
 
-### C03　電阻差異與不均流
+### C03 Resistance variation and uneven current sharing
 
-請提供同組接點的初始、插拔及使用後電阻範圍與差異資料。請說明 90 mΩ 公開上限的測法，能否用於實際直流分流評估。
+Please provide the initial, post-mating-cycle and post-use resistance ranges and the variation between contacts in the same group. Please explain how the public 90 mΩ upper limit is measured and whether it can be used to assess actual DC current sharing.
 
-請附量測端點、測試電流、樣本範圍及接點間差異。
+Please attach the measurement points, test current, sample range and contact-to-contact variation.
 
-### C04　首件如何量測
+### C04 How to measure the first article
 
-請說明六個 5 V、兩個 3.3 V 及回流接點的逐點電流、電壓降和溫升要如何驗收。若需主機原廠參與，請註明由哪一方確認。
+Please explain how to accept the per-contact current, voltage drop and temperature rise of the six 5 V, two 3.3 V and return contacts. If the host manufacturer needs to be involved, please state which party confirms what.
 
-請附量測與允收方法、必要治具及適用溫度範圍。
+Please attach the measurement and acceptance method, required fixtures and applicable temperature range.
 
-## 公開參考資料
+## Public references
 
-[廣瀨產品頁](https://www.hirose.com/en/product/p/CL0684-4033-4-51)　·　[規格文件](https://www.hirose.com/product/download/?distributor=digikey&lang=en&num=DF40C-100DS-0.4V%2851%29&type=specSheet)　·　[CM4 資料表](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf#page=19)　·　[台灣廣瀨](https://www.hirose.com/tw/about/)
+[Hirose product page](https://www.hirose.com/en/product/p/CL0684-4033-4-51) · [Specification document](https://www.hirose.com/product/download/?distributor=digikey&lang=en&num=DF40C-100DS-0.4V%2851%29&type=specSheet) · [CM4 datasheet](https://pip-assets.raspberrypi.com/categories/634-raspberry-pi-compute-module-4/documents/RP-008168-DS-4-cm4-datasheet.pdf#page=19) · [Hirose Taiwan](https://www.hirose.com/tw/about/)
 
-請標示產品版本、適用條件、文件日期及回覆窗口。無資料者請註明。本次只確認可行性，未授權下單、投產、改圖或代料。
+Please state the product version, applicable conditions, document date and reply contact. Where no data is available, please say so. This request only confirms feasibility and does not authorize ordering, production, design changes or part substitution.

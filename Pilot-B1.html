@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
-<title>Pilot B1｜論文與原型的驗證對照</title>
+<title>Pilot B1 | Paper vs. prototype verification</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#112e34;--muted:#49636a;--accent:#006859;--line:#c7d4d3;--base:#f1f4f2;--cream:#ffefcc;--note:#814512;--light:#e1f2ea;--error:#a43928;--mono:"Cascadia Mono",Consolas,monospace}
 html{scroll-padding-top:100px;scroll-behavior:smooth;color-scheme:light}
@@ -176,103 +176,103 @@ tr>*:first-child{padding-left:10px}
 <body>
 <header>
 <div class="top"><div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 15h6l4-11 6 22 4-11h6" stroke="#006859" stroke-width="3" stroke-linejoin="round" fill="none"/><circle cx="2" cy="15" r="2"/><circle cx="28" cy="15" r="2"/></svg>PILOT &nbsp;B1</div>
-<nav aria-label="本文件"><a class="on" href="#scope">論文對照</a><a href="#results">已做的檢查</a><a href="#evidence">證據審查</a></nav>
-<button onclick="print()">列印 / PDF</button></div>
+<nav aria-label="This document"><a class="on" href="#scope">Paper comparison</a><a href="#results">Checks done</a><a href="#evidence">Evidence review</a></nav>
+<button onclick="print()">Print / PDF</button></div>
 </header>
 <main>
 <section class="page" id="scope">
 <div class="bar"><span>PILOT B1 &nbsp; / &nbsp; 01<span class="hidden-xs"> &nbsp; RESEARCH SCOPE</span></span><span class="date">2026.12.15</span></div>
-<div class="intro"><h1>兩張板能驗證到哪裡？</h1><span class="hold">HOLD &nbsp;·&nbsp; 工程審查</span></div>
-<p class="lead">EVCC 代表車端，SECC 代表樁端。B1 已有兩張板的設計稿和離線模擬結果。兩個程式走完通訊流程，仍不能證明扣款獲得本人同意，也不能證明電池的實際能量流向。</p>
-<p class="normal-link">台灣打樣窗口與詢問稿　·　<a href="reports/parity/Pilot-Parity.html">pyPLC 與 Rust 逐輪通訊</a>　·　<a href="output/Pilot-Sampling.html">取樣與回報延遲</a>　·　<a href="output/Pilot-Power.html">供電與冷啟動</a>　·　<a href="output/pdf/Pilot-Vendors.pdf">廠商詢證單</a>　·　<a href="reports/normal/Pilot-Normal.html">歷史模擬</a></p>
-<div class="note"><b>目前沒有實板或實車驗證結果</b>本版暫停送製，禁止接車、接充電樁或接高壓。兩路低壓訊號僅預留，不接負載。B1 未整合 HotWire，未執行論文中的攻擊實驗。</div>
+<div class="intro"><h1>How far can two boards be verified?</h1><span class="hold">HOLD &nbsp;·&nbsp; ENGINEERING REVIEW</span></div>
+<p class="lead">EVCC is the EV side and SECC is the charger side. B1 has design drafts for both boards and offline simulation results. Even when the two programs complete the communication flow, that cannot prove the account holder consented to the charge, nor show where the battery's energy actually flowed.</p>
+<p class="normal-link"><a href="reports/parity/Pilot-Parity.html">pyPLC vs. Rust per-round communication</a> · <a href="output/Pilot-Sampling.html">Sampling and report delay</a> · <a href="output/Pilot-Power.html">Power supply and cold start</a> · <a href="reports/normal/Pilot-Normal.html">Historical simulation</a></p>
+<div class="note"><b>No physical board or vehicle verification results yet</b>This version is on hold for manufacturing; do not connect it to a vehicle, a charger or high voltage. The two low-voltage signals are reserved only and drive no load. B1 is not integrated with HotWire and has not run the paper's attack experiments.</div>
 <div class="split">
 <div class="case">
-<div class="eyebrow">A1 &nbsp; / &nbsp; ACCOUNT</div><h3>誰同意這次扣款？</h3>
-<p>論文關注 Autocharge 將車輛辨識結果當作帳務授權的風險。辨識到車輛，仍須有可追溯的付款授權依據。</p>
-<b>B1 缺少的證據</b><p>營運端獨立核准、授權範圍，以及實際帳單能否互相核對。目前只有模型中的決策。</p>
+<div class="eyebrow">A1 &nbsp; / &nbsp; ACCOUNT</div><h3>Who consented to this charge?</h3>
+<p>The paper examines the risk of Autocharge treating a vehicle identification result as billing authorization. Identifying the vehicle still requires a traceable basis for payment authorization.</p>
+<b>Evidence B1 lacks</b><p>Independent operator approval, the authorization scope, and whether these can be reconciled against the actual bill. Currently there are only decisions inside the model.</p>
 </div>
 <div class="case">
-<div class="eyebrow">A2 &nbsp; / &nbsp; ENERGY</div><h3>實測狀態支持通訊結果嗎？</h3>
-<p>論文關注車端電池管理系統是否依靠獨立量測作安全判斷。通訊報告的數值無法取代獨立的量測紀錄。</p>
-<b>B1 缺少的證據</b><p>獨立的實測結果、能量方向與授權的一致性，以及停止後的確認。低壓導引訊號無法回答這些問題。</p>
+<div class="eyebrow">A2 &nbsp; / &nbsp; ENERGY</div><h3>Does the measured state support the communication result?</h3>
+<p>The paper examines whether the vehicle's battery management system relies on independent measurement for safety decisions. Values reported over communication cannot replace independent measurement records.</p>
+<b>Evidence B1 lacks</b><p>Independent measurement results, consistency between energy direction and authorization, and confirmation after stopping. Low-voltage pilot signals cannot answer these questions.</p>
 </div>
 </div>
 <div class="summary">
-<p><b>原論文</b>作者以硬體在迴路平台進行研究，涵蓋 4 款量產電動車和 7 座充電站。研究發現不能直接套用到 B1。</p>
-<p><b>本專案</b>實車 0、實體充電站 0。沒有營運端實際帳務，也沒有電池端獨立量測資料。</p>
+<p><b>Original paper</b>The authors used a hardware-in-the-loop platform covering 4 production electric vehicles and 7 charging stations. The findings cannot be applied directly to B1.</p>
+<p><b>This project</b>0 real vehicles, 0 physical charging stations. No real operator billing and no independent battery-side measurement data.</p>
 </div>
-<div class="bound"><h3>對原始需求的判斷</h3>
-<p>兩片獨立板的設計稿都規劃了 Linux 主機與板上 PLC，目標是省去拆改數據機的步驟。USB-C 供電、可換線束與 Rust 更新流程仍待整機驗證。即使未來確認兩板能順利通訊，上述兩個研究問題仍需分別以獨立證據回答。</p></div>
-<div class="ref"><strong>來源</strong>　K. Y. Chen et al., <em>HotWire: Real-World Impersonation and Discharge Attacks on Electric Vehicle Charging Systems</em>, WOOT ’26, pp. 1–16. <br><a href="https://www.usenix.org/conference/woot26/presentation/chen">USENIX 發表頁</a>　<a href="https://www.usenix.org/system/files/woot26-chen.pdf#page=7">第 5、6 節的研究範圍</a>　<a href="https://www.usenix.org/system/files/woot26-chen.pdf#page=10">第 7 節的防護建議</a></div>
+<div class="bound"><h3>Assessment against the original requirements</h3>
+<p>The design drafts of both independent boards include a Linux host and an on-board PLC, with the aim of removing the step of taking apart and modifying a modem. USB-C power, swappable harnesses and the Rust update flow still await full-system verification. Even if the two boards are later confirmed to communicate properly, the two research questions above must each still be answered with independent evidence.</p></div>
+<div class="ref"><strong>Source</strong> K. Y. Chen et al., <em>HotWire: Real-World Impersonation and Discharge Attacks on Electric Vehicle Charging Systems</em>, WOOT ’26, pp. 1–16. <br><a href="https://www.usenix.org/conference/woot26/presentation/chen">USENIX presentation page</a> <a href="https://www.usenix.org/system/files/woot26-chen.pdf#page=7">Research scope in Sections 5 and 6</a> <a href="https://www.usenix.org/system/files/woot26-chen.pdf#page=10">Defense recommendations in Section 7</a></div>
 <footer><span>PILOT &nbsp; B1 &nbsp; / &nbsp; OFFLINE REVIEW</span><span>01 &nbsp; / &nbsp; 03</span></footer>
 </section>
 <section class="page" id="results">
 <div class="bar"><span>PILOT B1 &nbsp; / &nbsp; 02<span class="hidden-xs"> &nbsp; MODEL EVIDENCE</span></span><span class="date">2026.12.15</span></div>
-<h2>哪些結果已經可以核對？</h2>
-<p class="lead">這裡把板圖、低壓電路模型和通訊模型分開看。每一組數字的單位和判斷條件不同，沒有合併成一個通過率。</p>
+<h2>Which results can already be checked?</h2>
+<p class="lead">This page looks at the layout, the low-voltage circuit model and the communication model separately. Each set of numbers has its own units and criteria, and they are not merged into a single pass rate.</p>
 <div class="kv">
-<div><div class="num">2 <small>片</small></div><span>獨立板圖草案</span></div>
-<div><div class="num">0 <small>項</small></div><span>ERC／DRC 規則異常</span></div>
-<div><div class="num">0 <small>組</small></div><span>實體 PLC 配對紀錄</span></div>
+<div><div class="num">2 <small>boards</small></div><span>Independent layout drafts</span></div>
+<div><div class="num">0 <small>items</small></div><span>ERC/DRC rule violations</span></div>
+<div><div class="num">0 <small>sets</small></div><span>Physical PLC pairing records</span></div>
 </div>
-<div class="measure"><h3>CP 控制導引訊號的 24 組基準情境</h3>
-<div class="stack" role="img" aria-label="12 組在模型範圍內，7 組電容壓力超界，5 組故障超界"><div style="flex:12"></div><div style="flex:7"></div><div style="flex:5"></div></div>
-<div class="legend"><span style="--c:#77d4b0">12 組範圍內</span><span style="--c:#f4c867">7 組電容壓力超界</span><span style="--c:#f59c85">5 組故障超界</span></div>
-<p>另有 14,105 組波形試算。圖中界線來自專案假設，尚未驗證實體保護反應及 PLC 載波的影響。</p></div>
-<table class="detail"><thead><tr><th>檢查項目</th><th>可核對的結果</th><th>仍然無法確認</th></tr></thead><tbody>
-<tr><th>板圖和裝配</th><td>兩板共 748 個孔位與尺寸對得上。名目模型未見元件本體互撞。</td><td>EVCC 有 2 個端子、SECC 有 5 個端子待試插。焊接、機構公差與鋼網仍待審查。</td></tr>
-<tr><th>電源</th><td><a href="output/Pilot-Power.html">12,096 個直流條件</a>有 9,800 個在預算內。另有 26／432 組電壓餘裕為負。</td><td>USB-C 協商、冷啟動、瞬時負載與溫升。尚無插電即用的整機證據。</td></tr>
-<tr><th>線束與感測</th><td>PP 原治具 30 組符合預期。若充電孔另有編碼，15 組中有 9 組判為無效。</td><td>CCS1／CCS2 線束、機構與接頭尚未實配。低壓接點不承擔高壓安全功能。</td></tr>
-<tr><th>Rust 通訊</th><td><a href="reports/parity/Pilot-Parity.html">pyPLC 雙端對照</a>共 22 組，8 組正常、14 組預期保護。另有 <a href="output/Pilot-Sampling.html">1,048 組取樣時序</a>。</td><td>未驗證完整 pyPLC 功能、實板互通或標準符合性。模擬的電量變化沒有實際能量傳輸。</td></tr>
+<div class="measure"><h3>24 baseline scenarios for the CP Control Pilot signal</h3>
+<div class="stack" role="img" aria-label="12 within model range, 7 out of bounds under capacitive stress, 5 out of bounds under fault"><div style="flex:12"></div><div style="flex:7"></div><div style="flex:5"></div></div>
+<div class="legend"><span style="--c:#77d4b0">12 within range</span><span style="--c:#f4c867">7 out of bounds, capacitive stress</span><span style="--c:#f59c85">5 out of bounds, fault</span></div>
+<p>Another 14,105 waveform calculations. The limits in the chart come from project assumptions; the effects of the real protection response and the PLC carrier have not been verified.</p></div>
+<table class="detail"><thead><tr><th>Check item</th><th>Results that can be checked</th><th>Still cannot be confirmed</th></tr></thead><tbody>
+<tr><th>Layout and assembly</th><td>748 hole positions and dimensions across both boards line up. No part body collisions in the nominal model.</td><td>2 terminals on the EVCC and 5 on the SECC await trial insertion. Soldering, mechanical tolerances and stencil still await review.</td></tr>
+<tr><th>Power</th><td><a href="output/Pilot-Power.html">12,096 DC conditions</a>, 9,800 within budget. Another 26/432 sets have negative voltage margin.</td><td>USB-C negotiation, cold start, transient load and temperature rise. No full-system plug-and-play evidence yet.</td></tr>
+<tr><th>Harness and sensing</th><td>All 30 sets of the original PP fixture match expectations. If the vehicle inlet has its own coding resistor, 9 of 15 sets are judged invalid.</td><td>CCS1/CCS2 harnesses, mechanics and connectors have not been physically fitted. The low-voltage contacts carry no high-voltage safety function.</td></tr>
+<tr><th>Rust communication</th><td><a href="reports/parity/Pilot-Parity.html">pyPLC two-end comparison</a>: 22 sets, 8 normal, 14 expected protection. Plus <a href="output/Pilot-Sampling.html">1,048 sampling timing sets</a>.</td><td>Full pyPLC functionality, physical board interoperability and standards compliance are not verified. The simulated energy change involves no real energy transfer.</td></tr>
 </tbody></table>
-<div class="summary"><p><b>量測誤差</b>在所選的元件與參考電壓偏差假設下，負半波離判斷界線的最小餘量由固定參考的 11 mV，增加到分別校正至 ±5 mV 時的 340 mV。這是估算，不能視為已校正的實機性能。</p></div>
-<p class="ref"><strong>資料依據</strong>　KiCad 規則檢查、三維模型、試輸出的孔位比對、ngspice 電路掃描及 Rust 測試紀錄。各紀錄分別對應當時受測的版本，尚未完成同一版本的整機驗證。</p>
+<div class="summary"><p><b>Measurement error</b>Under the selected component and reference voltage tolerance assumptions, the minimum margin of the negative half-wave from the decision threshold rises from 11 mV with a fixed reference to 340 mV when each is calibrated to ±5 mV. This is an estimate and must not be taken as calibrated real-hardware performance.</p></div>
+<p class="ref"><strong>Data sources</strong> KiCad rule checks, 3D models, hole position comparison of trial outputs, ngspice circuit sweeps and Rust test records. Each record corresponds to the version tested at the time; full-system verification of one single version is not complete.</p>
 <footer><span>PILOT &nbsp; B1 &nbsp; / &nbsp; SIMULATION ONLY</span><span>02 &nbsp; / &nbsp; 03</span></footer>
 </section>
 <section class="page" id="evidence">
 <div class="bar"><span>PILOT B1 &nbsp; / &nbsp; 03<span class="hidden-xs"> &nbsp; EVIDENCE REVIEW</span></span><span class="date">2026.12.15</span></div>
-<h2>資料不足，結論就保留</h2>
-<p class="lead">依論文第 7 節的防護方向，這裡提出三個審查主題。每個主題各看四份證據。這套獨立的 Rust 範例只分類文件，不讀取設備、不送出命令，也不核發操作許可。</p>
+<h2>Insufficient data means no conclusion</h2>
+<p class="lead">Following the defense directions in Section 7 of the paper, this page proposes three review topics, each looking at four pieces of evidence. This standalone Rust example only classifies documents: it does not read devices, send commands or grant operating permission.</p>
 <div class="webonly">
-<div class="tabs" id="tabs" aria-label="審查主題"></div>
+<div class="tabs" id="tabs" aria-label="Review topics"></div>
 <div class="review">
-<div><div class="map" id="map" role="group" aria-label="合成紀錄，每格代表一個組合"></div>
-<div class="kmap"><span><i class="m1"></i>65 有矛盾</span><span><i class="m0"></i>15 證據不足</span><span><i class="m2"></i>1 一致</span></div>
+<div><div class="map" id="map" role="group" aria-label="Synthetic records, one cell per combination"></div>
+<div class="kmap"><span><i class="m1"></i>65 conflict</span><span><i class="m0"></i>15 insufficient evidence</span><span><i class="m2"></i>1 consistent</span></div>
 </div>
 <div><div class="proof" aria-live="polite"><div class="notehead"><span class="eyebrow" id="topic"></span><span id="number" class="seq"></span></div>
 <h3 id="verdict"></h3><dl id="items"></dl><p class="interp" id="reason"></p></div>
-<div class="tools"><button type="button" id="prev">上一筆</button><button type="button" id="next">下一筆</button><button type="button" id="start">還原範例</button></div>
-<p class="small" style="margin-top:8px">選一格查看合成資料，也能用鍵盤方向鍵移動。</p></div>
+<div class="tools"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="start">Reset example</button></div>
+<p class="small" style="margin-top:8px">Select a cell to view its synthetic data, or move with the keyboard arrow keys.</p></div>
 </div>
 </div>
 <div class="paperonly">
 <table>
-<thead><tr><th>審查主題</th><th>四項證據</th><th>本案現況</th></tr></thead>
+<thead><tr><th>Review topic</th><th>Four items of evidence</th><th>Status in this project</th></tr></thead>
 <tbody>
-<tr><th>帳務授權</th><td>帳戶本人核准、授權範圍仍有效、帳務歸屬相符、稽核紀錄完整。</td><td>沒有獨立的核准與扣款紀錄。</td></tr>
-<tr><th>實測一致性</th><td>量測來源獨立、紀錄有效、實測與聲明一致、能量方向符合授權。</td><td>模型內的數值沒有獨立實物佐證。</td></tr>
-<tr><th>停止確認</th><td>事件有紀錄、停止已回報、結束狀態有獨立佐證、最終紀錄一致。</td><td>軟體狀態無法證明設備完成停止。</td></tr>
+<tr><th>Billing authorization</th><td>Account holder approved, authorization scope still valid, billing attribution matches, audit trail complete.</td><td>No independent approval or charge record.</td></tr>
+<tr><th>Measurement consistency</th><td>Measurement source independent, records valid, measurement matches the claim, energy direction matches the authorization.</td><td>Values inside the model have no independent physical evidence.</td></tr>
+<tr><th>Stop confirmation</th><td>Event recorded, stop reported, end state independently evidenced, final records consistent.</td><td>Software state cannot prove that the equipment has stopped.</td></tr>
 </tbody></table>
-<h3>三種結果怎麼解讀</h3>
-<table><thead><tr><th>分類</th><th>本專案的審查規則</th><th>各主題的組合數</th></tr></thead>
+<h3>How to read the three outcomes</h3>
+<table><thead><tr><th>Classification</th><th>This project's review rule</th><th>Combinations per topic</th></tr></thead>
 <tbody>
-<tr><th>有矛盾</th><td>至少一項與主張相反。即使同時缺資料，也先標出矛盾。</td><td>65</td></tr>
-<tr><th>證據不足</th><td>沒有相反紀錄，但至少有一項沒有佐證。</td><td>15</td></tr>
-<tr><th>紀錄一致</th><td>四項皆有支持紀錄。此結論只描述提供的文件。</td><td>1</td></tr>
+<tr><th>Conflict</th><td>At least one item contradicts the claim. Even if data is also missing, the conflict is flagged first.</td><td>65</td></tr>
+<tr><th>Insufficient evidence</th><td>No contradicting record, but at least one item lacks support.</td><td>15</td></tr>
+<tr><th>Consistent records</th><td>All four items have supporting records. This conclusion only describes the documents provided.</td><td>1</td></tr>
 </tbody></table>
-<div class="plabel"><b>一個例子</b>　系統已回報停止，卻缺少獨立的結束紀錄。此時可以寫「軟體已回報停止」，結論仍屬「證據不足」，不能寫「設備已確認安全」。</div>
+<div class="plabel"><b>An example</b> The system has reported a stop, but there is no independent end record. You may write "software reported a stop", but the conclusion is still "insufficient evidence"; you cannot write "equipment confirmed safe".</div>
 </div>
-<div class="summary"><p><b>243 組的由來</b>每份紀錄有「支持、缺少、相反」三個選項。每個主題共 3⁴ ＝ 81 種組合，三個主題共 243 組。這是窮舉範例，組合數不代表現場發生率。</p>
-<p><b>重現檢查</b>8 項單元測試通過。一般版和最佳化版全數輸出相同，另以獨立程式核對 243 筆分類。</p></div>
-<p class="ref">本分類是專案內部的文件審查方法。原論文沒有報告這 243 筆資料，亦未以此作為認證標準。三個主題在 B1 上都仍缺實體證據。</p>
+<div class="summary"><p><b>Where the 243 come from</b>Each record has three options: "supported, missing, contradicted". Each topic has 3⁴ = 81 combinations, 243 across the three topics. This is an exhaustive example; the combination counts do not represent field occurrence rates.</p>
+<p><b>Reproducibility check</b>8 unit tests pass. Debug and optimized builds produce identical output, and a separate program checks all 243 classifications.</p></div>
+<p class="ref">This classification is the project's internal document review method. The original paper does not report these 243 records and does not use them as a certification standard. All three topics still lack physical evidence on B1.</p>
 <footer><span>PILOT &nbsp; B1 &nbsp; / &nbsp; SYNTHETIC RECORDS</span><span>03 &nbsp; / &nbsp; 03</span></footer>
 </section>
 </main>
 <script>"use strict";
 const data={"AUTH":[{"r":0,"q":[0,0,0,0]},{"r":0,"q":[1,0,0,0]},{"r":1,"q":[2,0,0,0]},{"r":0,"q":[0,1,0,0]},{"r":0,"q":[1,1,0,0]},{"r":1,"q":[2,1,0,0]},{"r":1,"q":[0,2,0,0]},{"r":1,"q":[1,2,0,0]},{"r":1,"q":[2,2,0,0]},{"r":0,"q":[0,0,1,0]},{"r":0,"q":[1,0,1,0]},{"r":1,"q":[2,0,1,0]},{"r":0,"q":[0,1,1,0]},{"r":0,"q":[1,1,1,0]},{"r":1,"q":[2,1,1,0]},{"r":1,"q":[0,2,1,0]},{"r":1,"q":[1,2,1,0]},{"r":1,"q":[2,2,1,0]},{"r":1,"q":[0,0,2,0]},{"r":1,"q":[1,0,2,0]},{"r":1,"q":[2,0,2,0]},{"r":1,"q":[0,1,2,0]},{"r":1,"q":[1,1,2,0]},{"r":1,"q":[2,1,2,0]},{"r":1,"q":[0,2,2,0]},{"r":1,"q":[1,2,2,0]},{"r":1,"q":[2,2,2,0]},{"r":0,"q":[0,0,0,1]},{"r":0,"q":[1,0,0,1]},{"r":1,"q":[2,0,0,1]},{"r":0,"q":[0,1,0,1]},{"r":0,"q":[1,1,0,1]},{"r":1,"q":[2,1,0,1]},{"r":1,"q":[0,2,0,1]},{"r":1,"q":[1,2,0,1]},{"r":1,"q":[2,2,0,1]},{"r":0,"q":[0,0,1,1]},{"r":0,"q":[1,0,1,1]},{"r":1,"q":[2,0,1,1]},{"r":0,"q":[0,1,1,1]},{"r":2,"q":[1,1,1,1]},{"r":1,"q":[2,1,1,1]},{"r":1,"q":[0,2,1,1]},{"r":1,"q":[1,2,1,1]},{"r":1,"q":[2,2,1,1]},{"r":1,"q":[0,0,2,1]},{"r":1,"q":[1,0,2,1]},{"r":1,"q":[2,0,2,1]},{"r":1,"q":[0,1,2,1]},{"r":1,"q":[1,1,2,1]},{"r":1,"q":[2,1,2,1]},{"r":1,"q":[0,2,2,1]},{"r":1,"q":[1,2,2,1]},{"r":1,"q":[2,2,2,1]},{"r":1,"q":[0,0,0,2]},{"r":1,"q":[1,0,0,2]},{"r":1,"q":[2,0,0,2]},{"r":1,"q":[0,1,0,2]},{"r":1,"q":[1,1,0,2]},{"r":1,"q":[2,1,0,2]},{"r":1,"q":[0,2,0,2]},{"r":1,"q":[1,2,0,2]},{"r":1,"q":[2,2,0,2]},{"r":1,"q":[0,0,1,2]},{"r":1,"q":[1,0,1,2]},{"r":1,"q":[2,0,1,2]},{"r":1,"q":[0,1,1,2]},{"r":1,"q":[1,1,1,2]},{"r":1,"q":[2,1,1,2]},{"r":1,"q":[0,2,1,2]},{"r":1,"q":[1,2,1,2]},{"r":1,"q":[2,2,1,2]},{"r":1,"q":[0,0,2,2]},{"r":1,"q":[1,0,2,2]},{"r":1,"q":[2,0,2,2]},{"r":1,"q":[0,1,2,2]},{"r":1,"q":[1,1,2,2]},{"r":1,"q":[2,1,2,2]},{"r":1,"q":[0,2,2,2]},{"r":1,"q":[1,2,2,2]},{"r":1,"q":[2,2,2,2]}],"PHYSICAL":[{"r":0,"q":[0,0,0,0]},{"r":0,"q":[1,0,0,0]},{"r":1,"q":[2,0,0,0]},{"r":0,"q":[0,1,0,0]},{"r":0,"q":[1,1,0,0]},{"r":1,"q":[2,1,0,0]},{"r":1,"q":[0,2,0,0]},{"r":1,"q":[1,2,0,0]},{"r":1,"q":[2,2,0,0]},{"r":0,"q":[0,0,1,0]},{"r":0,"q":[1,0,1,0]},{"r":1,"q":[2,0,1,0]},{"r":0,"q":[0,1,1,0]},{"r":0,"q":[1,1,1,0]},{"r":1,"q":[2,1,1,0]},{"r":1,"q":[0,2,1,0]},{"r":1,"q":[1,2,1,0]},{"r":1,"q":[2,2,1,0]},{"r":1,"q":[0,0,2,0]},{"r":1,"q":[1,0,2,0]},{"r":1,"q":[2,0,2,0]},{"r":1,"q":[0,1,2,0]},{"r":1,"q":[1,1,2,0]},{"r":1,"q":[2,1,2,0]},{"r":1,"q":[0,2,2,0]},{"r":1,"q":[1,2,2,0]},{"r":1,"q":[2,2,2,0]},{"r":0,"q":[0,0,0,1]},{"r":0,"q":[1,0,0,1]},{"r":1,"q":[2,0,0,1]},{"r":0,"q":[0,1,0,1]},{"r":0,"q":[1,1,0,1]},{"r":1,"q":[2,1,0,1]},{"r":1,"q":[0,2,0,1]},{"r":1,"q":[1,2,0,1]},{"r":1,"q":[2,2,0,1]},{"r":0,"q":[0,0,1,1]},{"r":0,"q":[1,0,1,1]},{"r":1,"q":[2,0,1,1]},{"r":0,"q":[0,1,1,1]},{"r":2,"q":[1,1,1,1]},{"r":1,"q":[2,1,1,1]},{"r":1,"q":[0,2,1,1]},{"r":1,"q":[1,2,1,1]},{"r":1,"q":[2,2,1,1]},{"r":1,"q":[0,0,2,1]},{"r":1,"q":[1,0,2,1]},{"r":1,"q":[2,0,2,1]},{"r":1,"q":[0,1,2,1]},{"r":1,"q":[1,1,2,1]},{"r":1,"q":[2,1,2,1]},{"r":1,"q":[0,2,2,1]},{"r":1,"q":[1,2,2,1]},{"r":1,"q":[2,2,2,1]},{"r":1,"q":[0,0,0,2]},{"r":1,"q":[1,0,0,2]},{"r":1,"q":[2,0,0,2]},{"r":1,"q":[0,1,0,2]},{"r":1,"q":[1,1,0,2]},{"r":1,"q":[2,1,0,2]},{"r":1,"q":[0,2,0,2]},{"r":1,"q":[1,2,0,2]},{"r":1,"q":[2,2,0,2]},{"r":1,"q":[0,0,1,2]},{"r":1,"q":[1,0,1,2]},{"r":1,"q":[2,0,1,2]},{"r":1,"q":[0,1,1,2]},{"r":1,"q":[1,1,1,2]},{"r":1,"q":[2,1,1,2]},{"r":1,"q":[0,2,1,2]},{"r":1,"q":[1,2,1,2]},{"r":1,"q":[2,2,1,2]},{"r":1,"q":[0,0,2,2]},{"r":1,"q":[1,0,2,2]},{"r":1,"q":[2,0,2,2]},{"r":1,"q":[0,1,2,2]},{"r":1,"q":[1,1,2,2]},{"r":1,"q":[2,1,2,2]},{"r":1,"q":[0,2,2,2]},{"r":1,"q":[1,2,2,2]},{"r":1,"q":[2,2,2,2]}],"STOP":[{"r":0,"q":[0,0,0,0]},{"r":0,"q":[1,0,0,0]},{"r":1,"q":[2,0,0,0]},{"r":0,"q":[0,1,0,0]},{"r":0,"q":[1,1,0,0]},{"r":1,"q":[2,1,0,0]},{"r":1,"q":[0,2,0,0]},{"r":1,"q":[1,2,0,0]},{"r":1,"q":[2,2,0,0]},{"r":0,"q":[0,0,1,0]},{"r":0,"q":[1,0,1,0]},{"r":1,"q":[2,0,1,0]},{"r":0,"q":[0,1,1,0]},{"r":0,"q":[1,1,1,0]},{"r":1,"q":[2,1,1,0]},{"r":1,"q":[0,2,1,0]},{"r":1,"q":[1,2,1,0]},{"r":1,"q":[2,2,1,0]},{"r":1,"q":[0,0,2,0]},{"r":1,"q":[1,0,2,0]},{"r":1,"q":[2,0,2,0]},{"r":1,"q":[0,1,2,0]},{"r":1,"q":[1,1,2,0]},{"r":1,"q":[2,1,2,0]},{"r":1,"q":[0,2,2,0]},{"r":1,"q":[1,2,2,0]},{"r":1,"q":[2,2,2,0]},{"r":0,"q":[0,0,0,1]},{"r":0,"q":[1,0,0,1]},{"r":1,"q":[2,0,0,1]},{"r":0,"q":[0,1,0,1]},{"r":0,"q":[1,1,0,1]},{"r":1,"q":[2,1,0,1]},{"r":1,"q":[0,2,0,1]},{"r":1,"q":[1,2,0,1]},{"r":1,"q":[2,2,0,1]},{"r":0,"q":[0,0,1,1]},{"r":0,"q":[1,0,1,1]},{"r":1,"q":[2,0,1,1]},{"r":0,"q":[0,1,1,1]},{"r":2,"q":[1,1,1,1]},{"r":1,"q":[2,1,1,1]},{"r":1,"q":[0,2,1,1]},{"r":1,"q":[1,2,1,1]},{"r":1,"q":[2,2,1,1]},{"r":1,"q":[0,0,2,1]},{"r":1,"q":[1,0,2,1]},{"r":1,"q":[2,0,2,1]},{"r":1,"q":[0,1,2,1]},{"r":1,"q":[1,1,2,1]},{"r":1,"q":[2,1,2,1]},{"r":1,"q":[0,2,2,1]},{"r":1,"q":[1,2,2,1]},{"r":1,"q":[2,2,2,1]},{"r":1,"q":[0,0,0,2]},{"r":1,"q":[1,0,0,2]},{"r":1,"q":[2,0,0,2]},{"r":1,"q":[0,1,0,2]},{"r":1,"q":[1,1,0,2]},{"r":1,"q":[2,1,0,2]},{"r":1,"q":[0,2,0,2]},{"r":1,"q":[1,2,0,2]},{"r":1,"q":[2,2,0,2]},{"r":1,"q":[0,0,1,2]},{"r":1,"q":[1,0,1,2]},{"r":1,"q":[2,0,1,2]},{"r":1,"q":[0,1,1,2]},{"r":1,"q":[1,1,1,2]},{"r":1,"q":[2,1,1,2]},{"r":1,"q":[0,2,1,2]},{"r":1,"q":[1,2,1,2]},{"r":1,"q":[2,2,1,2]},{"r":1,"q":[0,0,2,2]},{"r":1,"q":[1,0,2,2]},{"r":1,"q":[2,0,2,2]},{"r":1,"q":[0,1,2,2]},{"r":1,"q":[1,1,2,2]},{"r":1,"q":[2,1,2,2]},{"r":1,"q":[0,2,2,2]},{"r":1,"q":[1,2,2,2]},{"r":1,"q":[2,2,2,2]}]};
-const topics=[["AUTH","帳務授權","帳戶本人核准","授權範圍仍有效","帳務歸屬相符","稽核紀錄完整"],["PHYSICAL","實測一致性","量測來源獨立","量測紀錄有效","實測與聲明一致","能量方向符合授權"],["STOP","停止確認","事件有紀錄","停止已回報","結束狀態有獨立佐證","最終紀錄一致"]];
-const labels=["證據不足","有矛盾","紀錄一致"], tag=["缺少","支持","相反"], def=[39,49,4];
+const topics=[["AUTH","Billing authorization","Account holder approved","Authorization scope still valid","Billing attribution matches","Audit trail complete"],["PHYSICAL","Measurement consistency","Measurement source independent","Measurement records valid","Measurement matches claim","Energy direction matches authorization"],["STOP","Stop confirmation","Event recorded","Stop reported","End state independently evidenced","Final records consistent"]];
+const labels=["Insufficient evidence","Conflict","Consistent records"], tag=["Missing","Supported","Contradicted"], def=[39,49,4];
 const $=id=>document.getElementById(id);
 let tab=0,idx=def[0];
 const pad=x=>String(x).padStart(2,"0"),btn=(l,cb)=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=cb;return b};
@@ -287,13 +287,13 @@ function render(focus=false){
  const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
  box.className="step";dt.textContent=list[i];dd.textContent=tag[q];dd.dataset.state=q;box.append(dt,dd);$("items").appendChild(box);
  });
- const why=d.r===2?"四項皆有支持紀錄。這只說明紙本或模型資料一致，不能據此操作設備。":d.r===1?"「"+list[d.q.indexOf(2)]+"」存在相反紀錄，須保留這個矛盾。":"「"+list[d.q.indexOf(0)]+"」缺乏支持紀錄，無法下結論。";
+ const why=d.r===2?"All four items have supporting records. This only shows that the paper or model data is consistent; equipment must not be operated on this basis.":d.r===1?"\""+list[d.q.indexOf(2)]+"\" has a contradicting record; this conflict must be kept.":"\""+list[d.q.indexOf(0)]+"\" lacks a supporting record; no conclusion can be drawn.";
  $("reason").textContent=why;
  const board=$("map");
  for(const [k,b] of [...board.children].entries()){
     const current=idx===k;
     b.className="sq m"+arr[k].r;b.tabIndex=current?0:-1;
-    b.setAttribute("aria-label",lab+"，第 "+(k+1)+" 筆，"+labels[arr[k].r]);b.title=b.getAttribute("aria-label");
+    b.setAttribute("aria-label",lab+", record "+(k+1)+", "+labels[arr[k].r]);b.title=b.getAttribute("aria-label");
     b.setAttribute("aria-pressed",String(current));
  }
  if(focus)board.children[idx].focus();

@@ -77,11 +77,11 @@ for(const name of new Set(records.timing.map(x=>x.case))){
    const q=samples[index],s=el.timingSample.innerHTML;
    assert.equal(b['aria-pressed'],'true');
    assert.equal(box.filter(v=>v['aria-pressed']==="true").length,1);
-   assert.ok(s.includes('請求 '+q.go*30+' ms')&&s.includes('回覆 '+q.back*30+' ms'));
+   assert.ok(s.includes('Request '+q.go*30+' ms')&&s.includes('Reply '+q.back*30+' ms'));
    assert.ok(s.includes((q.energy_mwh/1000).toFixed(3)+' Wh'));
-   assert.equal(s.includes('最後一份回覆'),!!q.late);
-   assert.equal(s.includes('多等'),!!q.extra);
-   assert.equal(s.includes("電量目標先成立"),q.reason==="AccuFull"&&["StationStop","DriverStop"].includes(name));
+   assert.equal(s.includes('The last reply'),!!q.late);
+   assert.equal(s.includes('waited an extra'),!!q.extra);
+   assert.equal(s.includes("The charge target was reached first"),q.reason==="AccuFull"&&["StationStop","DriverStop"].includes(name));
    clicks++;
  }
  box[13].onkeydown({key:'ArrowUp',preventDefault(){}});

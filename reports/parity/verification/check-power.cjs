@@ -53,15 +53,15 @@ for(const item of cold){
   set('scale',scale);
   waveform('bootPlot',scale==='zoom'?60:1020);
   contains('coldRead',Number(item.at_5100us_V).toFixed(3));
-  if(item.id==='coldA'){contains('coldRead','無法判定');}
-  else{contains('coldRead','回落 '+q.intervals+' 次');contains('coldRead',Number(q.longest_dip_us).toFixed(2));}
+  if(item.id==='coldA'){contains('coldRead','Undetermined');}
+  else{contains('coldRead','Dropped back '+q.intervals+' times');contains('coldRead',Number(q.longest_dip_us).toFixed(2));}
  }
 }
 let count=0;const cases=records('regulator/cases.csv');const budgets=records('regulator/cross.csv');
 for(const c of cases){
  set('amps',c.hi_A);set('cap',c.output_uF);set('esr',c.output_ESR_mohm);
  let reference=view('loadPlot');waveform('loadPlot',360);
- assert.ok(get('loadHint').textContent.startsWith(c.id+'　'));
+ assert.ok(get('loadHint').textContent.startsWith(c.id+' · '));
  for(const board of get('board').allowed){
   set('board',board);
   for(const r of get('res').allowed){
@@ -87,7 +87,7 @@ for(const k of get('pinBoard').allowed)for(const r of get('pinR').allowed){
  const z=host.filter(x=>x.board===k&&x.load_mA==='1150'&&x.R83===r&&[77,79,81,85,87].every(p=>x['R'+p]==='20'));
  assert.equal(z.length,1);
  for(const pin of [77,79,81,83,85,87])contains('pinPlot',Number(z[0]['I'+pin+'_mA']).toFixed(1));
- contains('pinRead',z[0].peak_pin+' 號');
+ contains('pinRead','contact '+z[0].peak_pin+' carries the most current');
 }
 let bands=0;
 const all={...content.cold,...Object.fromEntries(Object.values(content.loads).map(o=>[o.id,o]))};
