@@ -1,0 +1,3 @@
+role,models_excluding_pcb,component_pairs,exact_distance_evaluations,terminal_overlaps_with_board,minimum_model_gap_mm,unresolved_at_100um_each,unresolved_at_200um_each,unresolved_at_250um_each,unresolved_at_300um_each,unresolved_at_400um_each,unresolved_at_500um_each,unresolved_at_750um_each,step_sha256
+EVCC,137,9316,112,2,0.8,0,0,0,0,3,26,59,377220a20ac08dfaad29c5a424b553a1688568d46267998a6dbda8fb99fdcf94
+SECC,171,14535,143,5,0.8,0,0,0,0,3,28,66,f77baecfd7127b88fd37bd15de93fa11270431892787f7965e470d171c22c75d

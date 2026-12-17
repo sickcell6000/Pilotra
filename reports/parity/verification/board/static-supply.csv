@@ -1,0 +1,3 @@
+role,PD_min_9V,PD_max_9V,PD_coarse_3A,PD_fine_0A,CM4_3V3_outputs,CM4_5V_contacts
+EVCC,matched,matched,matched,matched,matched,6
+SECC,matched,matched,matched,matched,matched,6

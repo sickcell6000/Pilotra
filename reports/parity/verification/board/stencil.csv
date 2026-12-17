@@ -1,0 +1,7 @@
+role,ref,windows,stencil_um,area_ratio_min,relative_to_0p66
+EVCC,U1,28,120,0.8224,within_screen
+EVCC,U2,200,100,0.7778,within_screen
+EVCC,U2,200,120,0.6481,review
+SECC,U1,28,120,0.8224,within_screen
+SECC,U2,200,100,0.7778,within_screen
+SECC,U2,200,120,0.6481,review

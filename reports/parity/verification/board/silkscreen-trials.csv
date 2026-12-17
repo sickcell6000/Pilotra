@@ -1,0 +1,7 @@
+role,comparison,public_width_mm,project_silk_clearance_mm,text_below_and_DRC,graphic_below_nominal,other_original_violations,original_unconnected,text_changed_in_disposable_copy,graphic_changed_in_disposable_copy,below_after,violations_after,unconnected_after
+EVCC,native,default,0.12,0,0,0,0,,,,,
+EVCC,standard,0.1524,0.1524,155,403,0,0,155,403,0,0,0
+EVCC,advanced,0.127,0.12,0,388,0,0,0,388,0,0,0
+SECC,native,default,0.12,0,0,0,0,,,,,
+SECC,standard,0.1524,0.1524,197,528,0,0,197,528,0,0,0
+SECC,advanced,0.127,0.12,0,507,0,0,0,507,0,0,0

@@ -1,0 +1,8 @@
+
+running 3 tests
+test tests::equal_series_and_one_lower_contact_differ ... ok
+test tests::combinations_are_unique ... ok
+test tests::even_split_and_parallel_total ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

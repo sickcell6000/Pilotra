@@ -1,0 +1,15 @@
+Recorded on the final extracted Pilot-Parity-Rust.zip, 4 extended tests.
+Offline WSL x86-64 musl, Rust 1.100.1. LF-normalized numeric result lines compared by digest.
+delivery_full: 518400 HOST, rows, SHA-256 04d68efd76828be3ed197724121e00cda800bb654327599bb762436589107e60
+test bench::session::compat::sampled::delivery::delivery_full ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 3224.82s
+delivery_edges: 18960 HOST, rows, SHA-256 4c19c2157adc46fed7988be236faebb28e9f929f6b6dea34941427dd5fd16dc1
+test bench::session::compat::sampled::delivery::delivery_edges ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 114.60s
+sampled_grid: 9504 SUMMARY, rows, SHA-256 fc2f01334824be671a99e2bab7ffb1bc5126349c4e9b5bacf34f8696872cb5f3
+test bench::session::compat::sampled::sampled_grid ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 783.60s
+qualified_grid: 3072 SUMMARY, rows, SHA-256 477798bce687612d7b4446ee1d7335e0dbf7cd453eb3be093e280c0ccfc32e5e
+test bench::session::compat::sampled::qualified_grid ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 255.50s
+All output rows reproduce the independent earlier harnesses. The boundary tests form a subset of the larger matrix.

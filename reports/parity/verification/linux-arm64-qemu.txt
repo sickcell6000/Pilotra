@@ -1,0 +1,112 @@
+Rust 1.100.1. Offline release. WSL QEMU user mode aarch64-unknown-linux-musl.
+Source from Pilot-Parity-Rust.zip. 89 passed.
+Filter: --include-ignored --skip sampled_grid --skip qualified_grid --skip delivery_edges --skip delivery_full
+Order: bench, model, normal-check, parity-check, sampling-check, sense, doctests.
+running 8 tests
+test deviations::tests::minmax ... ok
+test deviations::tests::readings_out_of_window_are_invalid ... ok
+test extended::study_grid_includes_both_original_rail_controls ... ok
+test power::reserve::public_capacitance_samples_have_the_expected_scale ... ok
+test power::study::tests::old_stress_controls_still_block ... ok
+test power::study::tests::separate_input_estimates_and_symmetric_charge ... ok
+test power::study::tests::load_line_has_a_checked_fixed_point_or_no_stable_root ... ok
+test pp_study::reference_pp_grid_reproduces_ngspice ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+running 64 tests
+test bench::boot::tests::invalid_recovery_metadata_holds ... ok
+test bench::boot::tests::each_role_and_bank_has_a_recovery_path ... ok
+test bench::cadence::tests::all_short_runs_are_invariant_in_outcome_across_processing_schedules ... ok
+test bench::cadence::tests::intermediate_voltage_is_not_the_final_sample ... ok
+test bench::connection::tests::each_report_expires_on_the_original_worker_tick ... ok
+test bench::connection::tests::lower_status_indications_cannot_retrigger_a_busy_worker ... ok
+test bench::connection::tests::precharge_hold_observed_once_per_visit ... ok
+test bench::evidence::tests::only_validated_profiles ... ok
+test bench::negotiation::tests::schema_selection_is_independent_of_the_offered_list_order ... ok
+test bench::normal_tests::actual_limits_are_sent_received_and_followed ... ok
+test bench::normal_tests::demo_has_a_separate_clock_and_ledger ... ok
+test bench::normal_tests::integral_does_not_borrow_the_final_total_or_formatted_status ... ok
+test bench::normal_tests::presence_and_pilot_cross_product ... ok
+test bench::normal_tests::separate_project_power_budgets_for_both_sides ... ok
+test bench::normal_tests::terminal_descriptions_remain_one_csv_column ... ok
+test bench::normal_tests::verify_every_paired_spice_checkpoint ... ok
+test bench::normal_tests::waiting_for_external_feedback_and_discharge ... ok
+test bench::normal_tests::waits_are_distinct_and_end_at_the_first_ready_poll ... ok
+test bench::session::compat::decoded_pair_parity ... ok
+test bench::session::compat::readings::variation_preserves_decisions_and_virtual_energy ... ok
+test bench::session::compat::regressions::alternating_sessions_reset_both_worker_clocks ... ok
+test bench::session::compat::regressions::full_budgets_and_all_wait_failures_leave_no_output ... ok
+test bench::session::compat::regressions::independent_delay_edges_do_not_change_integral ... ok
+test bench::session::compat::regressions::independent_half_tick_integrals_and_staged_closure ... ok
+test bench::session::compat::regressions::protected_stop_never_invents_a_weld_or_termination ... ok
+test bench::session::compat::regressions::uneven_delivery_keeps_virtual_readback_pending ... ok
+test bench::cadence::tests::full_charge_under_each_host_schedule has been running for over 60 seconds
+test bench::session::compat::regressions::varied_delivery_times_match_the_independent_projection has been running for over 60 seconds
+test bench::session::compat::regressions::varied_delivery_times_match_the_independent_projection ... ok
+test bench::session::compat::sampled::qualified_nominal ... ok
+test bench::cadence::tests::full_charge_under_each_host_schedule ... ok
+test bench::tests::audit_rejects_incomplete_or_inconsistent_observations ... ok
+test bench::tests::both_dc_profiles_use_their_own_payment_and_authorization ... ok
+test bench::tests::browser_descriptions_cover_every_scenario_and_escape_detail ... ok
+test bench::tests::check_transmitted_precharge_against_voltage_and_time ... ok
+test bench::tests::complete_energy_run_both_standards ... ok
+test bench::tests::custom_settings_must_be_in_model_range ... ok
+test bench::tests::deadline_rearm_replaces_the_previous_value ... ok
+test bench::tests::equipment_matrix_both_profiles ... ok
+test bench::tests::first_sample_reaching_energy_target_drives_shutdown ... ok
+test bench::tests::half_mwh_rounds_up_once_at_readout ... ok
+test bench::tests::invalid_bounds_are_rejected_before_starting ... ok
+test bench::tests::lost_pilot_and_lost_link_are_distinct ... ok
+test bench::tests::no_cross_run_state_after_a_failure ... ok
+test bench::tests::normal_and_limited_have_different_negotiated_current ... ok
+test bench::tests::outcomes_are_independent_of_decoder_chunk_boundaries ... ok
+test bench::tests::response_stall_records_energy_without_inventing_a_reply ... ok
+test bench::tests::sdp_retry_uses_virtual_timer_and_only_opens_once ... ok
+test bench::tests::snapshots_record_the_state_before_the_peer_processes_the_message ... ok
+test bench::tests::stop_requested_by_the_correct_peer_even_on_first_cycle ... ok
+test bench::tests::unfinished_physical_conditions_never_allow_virtual_power ... ok
+test bench::upstream::tests::every_mode_restarts_with_its_own_clock_and_battery ... ok
+test bench::upstream::tests::full_demo_uses_observations_and_waits_for_the_stop_ack ... ok
+test bench::upstream::tests::independent_worker_stages_compared_with_both_encoded_streams ... ok
+test bench::upstream::tests::last_permitted_poll_and_expiration_are_separate ... ok
+test bench::upstream::tests::pinned_connection_levels_and_first_expired_ticks ... ok
+test bench::upstream::tests::pinned_normal_control_flow_matches_every_consumed_turn ... ok
+test bench::upstream::tests::pinned_upstream_samples_match_each_scalar_rule ... ok
+test bench::upstream::tests::user_and_station_stop_are_distinguishable ... ok
+test cp::tests::before_diode ... ok
+test cp::tests::corners ... ok
+test cp::tests::settled ... ok
+test cp::tests::spice_reference ... ok
+test cp::tests::starts_low ... ok
+test cp::tests::stress_detected ... ok
+test bench::session::compat::sampled::sampled_nominal has been running for over 60 seconds
+test bench::session::compat::sampled::sampled_nominal ... ok
+test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 243.54s
+running 2 tests
+test readback::tests::power_step_moment_handles_rise_derating_and_cutoff ... ok
+test readback::tests::quoted_terminal_text_does_not_shift_the_trailing_fields ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+running 2 tests
+test tests::omit_no_decision_and_no_spurious_completions ... ok
+test tests::round_trip_and_no_overwrite ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.57s
+running 3 tests
+test tests::refuse_existing_directory ... ok
+test tests::fixture_and_viewer ... ok
+test tests::reject_mismatched_delay_and_physical_claim ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+running 10 tests
+test observation::tests::crc_reference ... ok
+test observation::tests::decoder_recovers ... ok
+test observation::tests::invalid_status_holds ... ok
+test observation::tests::no_reporting_without_calibration ... ok
+test observation::tests::qualification_and_dropout ... ok
+test observation::tests::wrap_is_not_a_gap ... ok
+test tests::conversion_does_not_saturate ... ok
+test tests::pilot_invalid_regions ... ok
+test tests::role_is_independent_of_harness ... ok
+test tests::station_has_no_pp_bias ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,2 @@
+PASS 8 startup cases x 2 chart scales, 18 load waveforms, 432 budget rows, 4 contact choices, 14640 displayed bands and both comparison buttons.
+Static data and JS using DOM test doubles. No visual browser, device or external service test.

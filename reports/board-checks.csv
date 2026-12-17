@@ -1,0 +1,3 @@
+role,physical_parts,pads_checked,named_nets,via_count,vippo_count,nearest_other_hole_to_smd_mm,USB_N_mm,USB_P_mm,skew_mm,host_pilot_gap_mm
+EVCC,137,645,85,312,11,0.2322,46.15319,46.15279,0.0004,3.35
+SECC,171,740,103,343,11,0.2322,46.15319,46.15279,0.0004,3.35

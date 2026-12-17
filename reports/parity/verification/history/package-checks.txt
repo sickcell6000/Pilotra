@@ -1,0 +1,45 @@
+Rust source archive. Isolated build tree, WSL Linux x86-64 musl, local dependency cache.
+SHA-256  36f66db9b8a0dd58e569785aaae00219752d29d3c59c6ab796236b59d9816a18  Pilot-Parity-Rust.zip
+Archive entries compared to extracted source tree: 83 of 83.
+Component manifest entries checked before and after run: 82 of 82.
+cargo fmt --all -- --check: PASS
+cargo clippy --locked --offline --workspace --all-targets -- -D warnings: PASS
+Offline release tests (including ignored) on these sources, 84 passes:
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+Rebuilt full parity suite, original controls and extended bench from extracted archive:
+[cli]
+TIMING PASS. 214966 handled exchanges, 72 late, 30 extended feedback waits.
+READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+LOCAL ONLY. No device or physical release verified.
+MANIFEST 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+[base]
+DC rail model: 10 checks including four out-of-budget controls
+ngspice PP: 30 fixture points matched; two LV signal contacts: 5 combinations each. Model only.
+ngspice paired CP: 24 cases, 12 within full screen, 12 block or stress
+[power]
+Power sensitivity and reference pulse checks complete
+[sense]
+PP nominal equivalents verified against 30 SPICE fixtures
+[cp]
+Extended CP screen: 2015 paired waveforms
+[distribution]
+Extended CP screen: 12090 paired waveforms
+[impedance]
+Complete 108 sections
+[impedance-tests]
+running 1 test
+test vacuum_equivalence_and_partially_loaded_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+Byte comparisons versus workspace: 42/42 identical. See package-source.csv.
+The Rust source bundle excludes the device firmware and external dependencies.
+The impedance unit test is separate from the 84 workspace tests.

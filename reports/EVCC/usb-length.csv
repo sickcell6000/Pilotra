@@ -1,0 +1,3 @@
+net,length_mm,no_reference_mm,gap_geometry,min_reference_margin_mm
+USB_N,46.15319,0.0,LINESTRING EMPTY,2.8945
+USB_P,46.15279,0.0,LINESTRING EMPTY,3.2945

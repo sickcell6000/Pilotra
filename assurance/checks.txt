@@ -1,0 +1,13 @@
+
+running 8 tests
+test tests::a_conflict_takes_precedence ... ok
+test tests::distinct_tuples ... ok
+test tests::identity_does_not_supply_consent ... ok
+test tests::missing_everything_is_not_evidence ... ok
+test tests::no_physical_record_from_the_protocol ... ok
+test tests::one_missing_item_is_not_enough ... ok
+test tests::sign_off_is_not_in_the_vocabulary ... ok
+test tests::stop_acknowledgement_alone_is_insufficient ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

@@ -1,0 +1,13 @@
+fixture,progress,setting,outcome,pause_ms,model_ticks,where
+DIN-flag,Start,absent,selected,0,0,configmodule.py:11-19 and fsmEvse.py:210-242
+DIN-flag,Stop,absent,exit_requested,,,configmodule.py:11-19 and fsmEvse.py:210-242
+DIN-flag,Stop,0,selected,0,0,configmodule.py:11-19 and fsmEvse.py:210-242
+DIN-flag,Stop,1.0,selected,1000,34,configmodule.py:11-19 and fsmEvse.py:210-242
+DIN-flag,Stop,empty,selected,1000,34,configmodule.py:11-19 and fsmEvse.py:210-242
+DIN-flag,Stop,0.25,selected,250,9,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Start,absent,selected,0,0,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Stop,absent,exit_requested,,,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Stop,0,selected,0,0,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Stop,1.0,selected,1000,34,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Stop,empty,selected,1000,34,configmodule.py:11-19 and fsmEvse.py:210-242
+ISO-progress,Stop,0.25,selected,250,9,configmodule.py:11-19 and fsmEvse.py:210-242

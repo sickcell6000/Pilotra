@@ -1,0 +1,10 @@
+{
+  "sha256": "136c8429890fe4373ba2284bb34aa95e4a67e75a0689817dcdb91151e782cc23",
+  "model": "rp2040js 1.4.3",
+  "startup": "Reset vector. No ROM or USB boot verification.",
+  "sys": "125 MHz virtual instruction clock",
+  "scope": "4 x 50 ms reports per test. InputPullDown at reset then Low before first report. Observed on simulator notifications and after each instruction.",
+  "warnings": [
+    "UART0 Unimplemented peripheral write to 0x48: 0x3"
+  ]
+}

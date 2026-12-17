@@ -1,0 +1,8 @@
+role,ref,part,model_notes,poles,pitch_mm,hole_mm,reference_min_or_nom_mm,reference_max_or_nom_mm,drawing,manufactured_fit
+EVCC,J3,1757242,square reference,2,5.08,1.4,1.4,1.4,matches_nominal,open
+EVCC,J4,B8B-XH-A(LF)(SN),formed retention,8,2.5,0.95,0.9,1.0,matches_nominal,open
+SECC,J3,1757242,square reference,2,5.08,1.4,1.4,1.4,matches_nominal,open
+SECC,J4,B8B-XH-A(LF)(SN),formed retention,8,2.5,0.95,0.9,1.0,matches_nominal,open
+SECC,J5,1757268,square reference,4,5.08,1.4,1.4,1.4,matches_nominal,open
+SECC,J6,B3B-XH-A(LF)(SN),formed retention,3,2.5,0.95,0.9,1.0,matches_nominal,open
+SECC,J7,B2B-XH-A(LF)(SN),formed retention,2,2.5,1.0,0.95,1.05,matches_nominal,open

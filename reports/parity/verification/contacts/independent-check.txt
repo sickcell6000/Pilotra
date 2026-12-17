@@ -1,0 +1,3 @@
+Independent constrained nodal solution with a dense linear solve and the Rust-reported upstream bus and source current.
+Endpoints: 72. Max discrepancies, host voltage 4.909495033e-11 V, positive peak current 4.959077842e-07 mA, ground peak current 4.986260649e-07 mA. All peak pin IDs agreed.
+Screen: 432 rows. Recomputed from four waveform statistics and endpoint voltages. Maximum discrepancy 9.439999986e-05 mV, classifications agree.

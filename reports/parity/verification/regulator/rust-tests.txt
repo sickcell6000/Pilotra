@@ -1,0 +1,17 @@
+
+running 2 tests
+test tests::nested_param_groups_keep_their_outer_delimiters ... ok
+test tests::prebiased_and_startup_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test settle::tests::crossing_after_window_ignored ... ok
+test settle::tests::recovered_duration_and_boundary ... ok
+test tests::crossing_and_boundaries_use_interpolation ... ok
+test tests::an_interrupted_interval_is_never_accepted - should panic ... ok
+test tests::time_weighting_is_not_an_arithmetic_mean ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

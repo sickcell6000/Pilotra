@@ -1,0 +1,13 @@
+role,boot,stage,host_elapsed_s,exit_code,exit,observation,result_manifest_sha256,serial_log_sha256,verdict,physical_board
+EVCC,1,cut-copy,4.634,-9,forced VM stop after sync,"half image stored, no B installed",,2d81c85f9e73646de9f3980f2ee63945a7eeb283ce0c8a709ba7315e53cddf75,PASS,NOT_VERIFIED
+EVCC,2,recover,52.511,0,clean unmount,"verified half and ran A, recorded pending B",34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,f7f2758fa571f6b48f69ccbac0804157f36578fc821a18fd2853dccb477a1800,PASS,NOT_VERIFIED
+EVCC,3,cut-trial,3.66,-9,forced VM stop after sync,"B trial marker, no health result",,c37f8ed3828927361a24c83c4dacb21fd742429dc34fa429058a0cc87316792a,PASS,NOT_VERIFIED
+EVCC,4,fallback,42.084,0,clean unmount,selected A and verified its self-test,34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,133a379dfddf13b5321ada24ffef7d92f326baf183eb1439774b4b29c7547fd2,PASS,NOT_VERIFIED
+EVCC,5,test-again,679.064,-9,forced VM stop after sync,"fresh request, ran B, sync, confirmed",19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6,347733dbfce2569bf52cc82b9fc44c71375cd68c1cb0a032fb2b9a4ee3be25b3,PASS,NOT_VERIFIED
+EVCC,6,cold,3.681,0,clean unmount,"verified B and existing results, no app launch",19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6,2b8c15b3574e589a5c5c32e5f71be15e9479f05da9ee28f450373c62144f9709,PASS,NOT_VERIFIED
+SECC,1,cut-copy,4.614,-9,forced VM stop after sync,"half image stored, no B installed",,e546b21f049741e6ee5f2ef67c52559963be566aa3c7a46af1e2ae58a78466cc,PASS,NOT_VERIFIED
+SECC,2,recover,53.816,0,clean unmount,"verified half and ran A, recorded pending B",34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,25ce5c21dd54fe3dcd73eb2c68204927274b57bac61740fc46f20ae74fcb48f2,PASS,NOT_VERIFIED
+SECC,3,cut-trial,4.036,-9,forced VM stop after sync,"B trial marker, no health result",,986b54bea0d3f5e515a79882a9cd1b479076d6f3378059c9d2a14c477a7c6cdd,PASS,NOT_VERIFIED
+SECC,4,fallback,41.804,0,clean unmount,selected A and verified its self-test,34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,3ff312b4e195e82feb7fdc74185040b54dd930a120e0eb97482a005e69095c1a,PASS,NOT_VERIFIED
+SECC,5,test-again,678.614,-9,forced VM stop after sync,"fresh request, ran B, sync, confirmed",19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6,dae154ca1cbef35d7ea5b35b2c210e67f664f5e51027eda733135e2d550fb052,PASS,NOT_VERIFIED
+SECC,6,cold,3.828,0,clean unmount,"verified B and existing results, no app launch",19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6,3c74cb25525bbfb59bc8dd7e91672a6fa7643d1cca496ccbb111496bc6fac1ea,PASS,NOT_VERIFIED

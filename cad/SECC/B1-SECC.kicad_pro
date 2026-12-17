@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "filename": "B1-SECC.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_connection": 0,
+        "min_copper_edge_clearance": 0.5,
+        "min_hole_clearance": 0.23,
+        "min_hole_to_hole": 0.3,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1,
+        "min_resolved_spokes": 2,
+        "min_silk_clearance": 0.12,
+        "min_silk_text_height": 0.8,
+        "min_silk_text_thickness": 0.12,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.15,
+        "min_via_annular_width": 0.15,
+        "min_via_diameter": 0.5,
+        "solder_mask_to_copper_clearance": 0,
+        "use_height_for_length_calcs": true
+      },
+      "track_widths": [
+        0,
+        0.15,
+        0.162,
+        0.18,
+        0.2,
+        0.25,
+        0.32,
+        0.5,
+        0.65,
+        0.8,
+        1.2,
+        1.5
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.5,
+          "drill": 0.2
+        },
+        {
+          "diameter": 0,
+          "drill": 0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        }
+      ],
+      "zones_allow_external_fillets": false
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0
+      },
+      {
+        "name": "USB2",
+        "clearance": 0.15,
+        "track_width": 0.162,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_gap": 0.238,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.162,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0
+      }
+    ],
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "USB2",
+        "pattern": "/USB_N"
+      },
+      {
+        "netclass": "USB2",
+        "pattern": "/USB_P"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "2be5959c-3cd1-5435-b062-c0664c2a484b",
+      "Root"
+    ]
+  ],
+  "pcbnew": {},
+  "schematic": {},
+  "erc": {}
+}

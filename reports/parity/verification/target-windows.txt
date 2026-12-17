@@ -1,0 +1,20 @@
+Windows native x64, new extraction with CJK characters and spaces. SHA-256 fc2545b8024b41589ea36b0ceac95a162d2509720b252fab33334bb65bffbc68
+Default full report folder, reuse refusal, extra argument, unknown switch, absent parent.
+Rechecking all 3168 paired timing cases ...
+TIMING PASS. 214966 handled exchanges, 72 late, 30 extended feedback waits.
+READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+LOCAL ONLY. No device or physical release verified.
+MANIFEST 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+Open pilot-parity-1797296740907\Pilot-Parity.html
+Error: refusing to reuse an existing path
+Error: usage: parity-check [--full] [NEW_FOLDER]
+Error: unknown option
+TIMING SNAPSHOT. Use --full to recompute the 3168 timing cases.
+READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+Error: Expected a new folder: absent/inner
+
+Caused by:
+    系統找不到指定的路徑。 (os error 3)
+All 9 files still match the supplied example. No other output files appeared.

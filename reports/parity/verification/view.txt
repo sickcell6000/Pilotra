@@ -1,0 +1,4 @@
+v24.18.0 on Windows x64.
+PASS 1584 timing cells for both profiles / 144 timing combinations / keys, detail and notices.
+PASS 155 combinations / 1085 CP bars / 31 loads x 5 screening modes.
+PASS 22 cases / 1860 selected rows / first-last + group navigation / four plot widths / five report pages. JS-only test double, no browser rendering.

@@ -1,0 +1,20 @@
+{
+  "positive_intersections_including_pth": 5,
+  "review_pth": [
+    "J3",
+    "J4",
+    "J5",
+    "J6",
+    "J7"
+  ],
+  "models_checked": 31,
+  "brep_invalid": [],
+  "refs": 171,
+  "bodies": 172,
+  "pair_count": 14706,
+  "close_body_pairs": 10,
+  "bbox_intersections": 10,
+  "other_positive_intersections": 0,
+  "body_tolerance_mm3": 1e-05,
+  "limit": "PTH fit checks still open. Nominal STEP only. Envelopes, solder, tolerances, harnesses and plug clearances require separate review."
+}

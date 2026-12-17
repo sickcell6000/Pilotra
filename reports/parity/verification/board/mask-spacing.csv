@@ -1,0 +1,5 @@
+role,side,mask_pads,compared_boxes,smallest_box_gap_mm,boxes_below_4mil,candidates_checked_as_polygons,closest_outside_mm,closest_inside_mm,observed_below_4mil,observed_below_3mil
+EVCC,Front,670,224115,0.05,4,239,0.175011,0.175109,0,0
+EVCC,Back,35,595,0.605,0,2,0.605,0.605098,0,0
+SECC,Front,765,292230,0.05,4,239,0.175011,0.175109,0,0
+SECC,Back,58,1653,0.605,0,2,0.605,0.605098,0,0

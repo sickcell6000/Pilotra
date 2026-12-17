@@ -1,0 +1,19 @@
+role,net,points_coarse,points_fine,worst_self_delta_percent,max_current_residual_A,terminals
+EVCC,DGND,70399,187836,1.0014,4.6425e-12,R1.2:s | U1.19:sense | PS1.15:buck | U2.1:cm4 | U2.2:cm4 | U2.7:cm4 | U2.8:cm4 | U2.13:cm4 | U2.14:cm4 | U2.22:cm4 | U2.23:cm4 | U2.32:cm4 | U2.33:cm4 | U2.42:cm4 | U2.43:cm4 | U2.52:cm4 | U2.53:cm4 | U2.59:cm4 | U2.60:cm4 | U2.65:cm4 | U2.66:cm4 | U2.71:cm4 | U2.74:cm4 | U2.98:cm4 | U2.107:cm4 | U2.108:cm4 | U2.113:cm4 | U2.114:cm4 | U2.119:cm4 | U2.120:cm4 | U2.125:cm4 | U2.126:cm4 | U2.131:cm4 | U2.132:cm4 | U2.137:cm4 | U2.138:cm4 | U2.144:cm4 | U2.150:cm4 | U2.155:cm4 | U2.156:cm4 | U2.161:cm4 | U2.162:cm4 | U2.167:cm4 | U2.168:cm4 | U2.173:cm4 | U2.174:cm4 | U2.179:cm4 | U2.180:cm4 | U2.185:cm4 | U2.186:cm4 | U2.191:cm4 | U2.192:cm4 | U2.197:cm4 | U2.198:cm4 | U3.11:plc | U3.18:plc | U3.19:plc | U3.20:plc | U3.21:plc | U3.22:plc | U3.23:plc | U3.24:plc | U3.25:plc | PS2.1:aux | U5.4:iso
+EVCC,PD_9V,11488,31037,1.2199,3.4639e-14,Q2.5:s | Q2.6:s | Q2.7:s | Q2.8:s | PS1.1:buck | PS1.14:buck | PS2.2:aux
+EVCC,PE_REF,58360,178985,1.808,1.6120e-13,PS2.7:s | U6.8:pico | U6.13:pico | U6.18:pico | U6.23:pico | U6.28:pico | U6.33:pico | U6.38:pico | R80.2:idle | U5.5:iso | U8.4:sensor
+EVCC,PF_SRC,691,847,2.5143,7.9936e-15,Q1.1:s | Q1.2:s | Q1.3:s | Q2.1:pass2 | Q2.2:pass2 | Q2.3:pass2
+EVCC,USB_RET,11340,21864,1.1439,1.9895e-13,J1.A1:s | J1.A12:s | R1.1:shunt | U1.22:sense | U1.25:sense
+EVCC,V3_SYS,20436,64199,0.5228,1.0658e-13,U2.84:s | U2.86:s | U3.12:plc | U5.1:iso
+EVCC,V5_HOST,6204,12572,0.7405,1.2434e-13,PS1.7:s | PS1.8:s | U2.77:cm4 | U2.79:cm4 | U2.81:cm4 | U2.83:cm4 | U2.85:cm4 | U2.87:cm4
+EVCC,V5_PILOT,12101,37510,0.5243,2.9843e-13,PS2.6:s | U6.39:pico | R80.1:idle
+EVCC,VUSB,5664,10055,0.4999,2.4869e-13,J1.A4:s | J1.A9:s | Q1.5:dr | Q1.6:dr | Q1.7:dr | Q1.8:dr
+SECC,DGND,72876,189704,0.9947,5.5005e-12,R1.2:s | U1.19:sense | PS1.15:buck | U2.1:cm4 | U2.2:cm4 | U2.7:cm4 | U2.8:cm4 | U2.13:cm4 | U2.14:cm4 | U2.22:cm4 | U2.23:cm4 | U2.32:cm4 | U2.33:cm4 | U2.42:cm4 | U2.43:cm4 | U2.52:cm4 | U2.53:cm4 | U2.59:cm4 | U2.60:cm4 | U2.65:cm4 | U2.66:cm4 | U2.71:cm4 | U2.74:cm4 | U2.98:cm4 | U2.107:cm4 | U2.108:cm4 | U2.113:cm4 | U2.114:cm4 | U2.119:cm4 | U2.120:cm4 | U2.125:cm4 | U2.126:cm4 | U2.131:cm4 | U2.132:cm4 | U2.137:cm4 | U2.138:cm4 | U2.144:cm4 | U2.150:cm4 | U2.155:cm4 | U2.156:cm4 | U2.161:cm4 | U2.162:cm4 | U2.167:cm4 | U2.168:cm4 | U2.173:cm4 | U2.174:cm4 | U2.179:cm4 | U2.180:cm4 | U2.185:cm4 | U2.186:cm4 | U2.191:cm4 | U2.192:cm4 | U2.197:cm4 | U2.198:cm4 | U3.11:plc | U3.18:plc | U3.19:plc | U3.20:plc | U3.21:plc | U3.22:plc | U3.23:plc | U3.24:plc | U3.25:plc | PS2.1:aux | U5.4:iso | PS3.1:plus | PS4.1:minus
+SECC,PD_9V,12717,31895,1.1809,7.1054e-14,Q2.5:s | Q2.6:s | Q2.7:s | Q2.8:s | PS1.1:buck | PS1.14:buck | PS2.2:aux | PS3.2:plus | PS4.2:minus
+SECC,PE_REF,59156,168469,0.8175,2.2471e-13,PS2.7:s | U6.8:pico | U6.13:pico | U6.18:pico | U6.23:pico | U6.28:pico | U6.33:pico | U6.38:pico | R80.2:idle | U5.5:iso | U8.4:sensor | PS3.7:plus | PS4.6:minus
+SECC,PF_SRC,691,847,2.5143,7.9936e-15,Q1.1:s | Q1.2:s | Q1.3:s | Q2.1:pass2 | Q2.2:pass2 | Q2.3:pass2
+SECC,USB_RET,11342,21859,1.149,1.8119e-13,J1.A1:s | J1.A12:s | R1.1:shunt | U1.22:sense | U1.25:sense
+SECC,V3_SYS,21151,64613,0.5035,7.1054e-14,U2.84:s | U2.86:s | U3.12:plc | U5.1:iso
+SECC,V5_HOST,6205,12574,0.7399,1.7408e-13,PS1.7:s | PS1.8:s | U2.77:cm4 | U2.79:cm4 | U2.81:cm4 | U2.83:cm4 | U2.85:cm4 | U2.87:cm4
+SECC,V5_PILOT,9274,28337,0.5469,4.5475e-13,PS2.6:s | U6.39:pico | R80.1:idle
+SECC,VUSB,5664,10055,0.4999,2.4869e-13,J1.A4:s | J1.A9:s | Q1.5:dr | Q1.6:dr | Q1.7:dr | Q1.8:dr

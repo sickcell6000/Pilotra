@@ -1,0 +1,2 @@
+PASS 12 vendor choices / 8 unique inquiry drafts / 12 user-initiated copy, selection fallback and UTF-8 text export checks each.
+DOM test double only. No browser rendering, real clipboard, navigation or transmission.

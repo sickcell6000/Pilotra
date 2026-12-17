@@ -1,0 +1,9 @@
+case,role,instructions,adc_reads,observed_pins,first_low_instruction,last_low_instruction,initial_pulldowns,validated_reports
+Ccs1,EVCC,15086130,61720,4,2333,2378,4,4
+Ccs1,SECC,15086178,61720,4,2333,2378,4,4
+Ccs2,EVCC,15086208,61720,4,2333,2378,4,4
+Ccs2,SECC,15086356,61720,4,2333,2378,4,4
+Open,EVCC,15147586,61746,4,2333,2378,4,4
+Open,SECC,15147592,61746,4,2333,2378,4,4
+Straps,EVCC,15086006,61720,4,2333,2378,4,4
+Straps,SECC,15086050,61720,4,2333,2378,4,4

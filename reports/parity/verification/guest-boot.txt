@@ -1,0 +1,61 @@
+QEMU virt, Cortex-A72 x2, 768 MiB RAM. No NIC, no disk.
+One local synthetic pair within each successful guest. A and B are test executables.
+Only application, interface and result lines retained. Per-boot durations are host wall time.
+
+B1 BOOT EVCC-normal aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION B EVCC
+B1 RESULT 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e  SHA256SUMS
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+B1 GUEST EVCC-normal PASS
+
+B1 BOOT EVCC-interrupted aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION A EVCC
+B1 RESULT 8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496  SHA256SUMS
+SUMMARY {"all_exi":588474,"all_readings":283066,"budget_within":36,"completed":28,"controlled_ends":26,"different_stages":2,"equipment":486,"exi":126678,"fresh_after":52,"peer_decodes":63389,"rail_held":64,"same_stages":18,"source_held":525,"source_turns":930}
+B1 GUEST EVCC-interrupted PASS
+
+B1 BOOT EVCC-unconfirmed aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION A EVCC
+B1 RESULT 8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496  SHA256SUMS
+SUMMARY {"all_exi":588474,"all_readings":283066,"budget_within":36,"completed":28,"controlled_ends":26,"different_stages":2,"equipment":486,"exi":126678,"fresh_after":52,"peer_decodes":63389,"rail_held":64,"same_stages":18,"source_held":525,"source_turns":930}
+B1 GUEST EVCC-unconfirmed PASS
+
+B1 BOOT EVCC-invalid-previous aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 GUEST EVCC-invalid-previous BAD_A
+
+B1 BOOT EVCC-role-mismatch aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 GUEST EVCC-role-mismatch HOLD
+
+B1 BOOT SECC-normal aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION B SECC
+B1 RESULT 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e  SHA256SUMS
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+B1 GUEST SECC-normal PASS
+
+B1 BOOT SECC-interrupted aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION A SECC
+B1 RESULT 8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496  SHA256SUMS
+SUMMARY {"all_exi":588474,"all_readings":283066,"budget_within":36,"completed":28,"controlled_ends":26,"different_stages":2,"equipment":486,"exi":126678,"fresh_after":52,"peer_decodes":63389,"rail_held":64,"same_stages":18,"source_held":525,"source_turns":930}
+B1 GUEST SECC-interrupted PASS
+
+B1 BOOT SECC-unconfirmed aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 APPLICATION A SECC
+B1 RESULT 8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496  SHA256SUMS
+SUMMARY {"all_exi":588474,"all_readings":283066,"budget_within":36,"completed":28,"controlled_ends":26,"different_stages":2,"equipment":486,"exi":126678,"fresh_after":52,"peer_decodes":63389,"rail_held":64,"same_stages":18,"source_held":525,"source_turns":930}
+B1 GUEST SECC-unconfirmed PASS
+
+B1 BOOT SECC-invalid-previous aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 GUEST SECC-invalid-previous BAD_A
+
+B1 BOOT SECC-role-mismatch aarch64 6.12.117+deb13-arm64
+B1 DEVICES lo
+B1 GUEST SECC-role-mismatch HOLD

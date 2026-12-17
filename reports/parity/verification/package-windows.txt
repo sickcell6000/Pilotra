@@ -1,0 +1,28 @@
+Native Windows x64. SHA-256 of parity-check.exe fc2545b8024b41589ea36b0ceac95a162d2509720b252fab33334bb65bffbc68
+All bundle entries verified. Run inside a newly extracted directory with CJK and spaces.
+full
+Rechecking all 3168 paired timing cases ...
+TIMING PASS. 214966 handled exchanges, 72 late, 30 extended feedback waits.
+READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+LOCAL ONLY. No device or physical release verified.
+MANIFEST 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+Open 本次結果 01\Pilot-Parity.html
+9 output files matched the release example byte for byte.
+quick
+TIMING SNAPSHOT. Use --full to recompute the 3168 timing cases.
+READINGS PASS. 88 deterministic variations, 7440 exchanges, 2366 changed voltages.
+SUMMARY {"actions":168,"demand":464,"documents":3720,"meter":22,"normal":8,"power_cuts":1552,"protected":14,"residual_unverified":8,"turns":1860}
+LOCAL ONLY. No device or physical release verified.
+MANIFEST 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+Open 快速結果 02\Pilot-Parity.html
+9 output files matched the release example byte for byte.
+SHA-256 of sampling-check.exe 5476dfa121b278a893e81a75940aacd289f2b07d3e6d65771d04809c7dc7fca9
+Running 792 offline FIXED cases ...
+PASS FIXED  288 ordinary / 504 protective / 144 premature diagnostic rejections in controls
+Running 256 offline NEW LOCK cases ...
+PASS NEW LOCK  128 ordinary / 128 protective / 64 premature diagnostic rejections in controls
+MANIFEST 19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6
+Local simulation only. No physical release verified.
+Open 時序報告 01\Pilot-Sampling.html
+Refused reuse and two invalid invocations. Existing contents unchanged. Three report files and manifest verified.

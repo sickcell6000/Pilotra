@@ -1,0 +1,2 @@
+PASS 400 edge observations plus 200 changing lock observations. (792+256) short paired results x 2 harnesses: 2096 rendering-state comparisons. Two presets in each lock mode.
+HTML5 + CSS parsed separately. DOM double only. No live browser rendering or external device.

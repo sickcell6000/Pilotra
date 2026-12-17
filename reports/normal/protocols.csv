@@ -1,0 +1,13 @@
+offer,available,decision
+din,din,din
+din,iso2,no-common
+din,din+iso2,din
+iso2,din,no-common
+iso2,iso2,iso2
+iso2,din+iso2,iso2
+din+iso2,din,din
+din+iso2,iso2,iso2
+din+iso2,din+iso2,din
+iso2+din,din,din
+iso2+din,iso2,iso2
+iso2+din,din+iso2,din

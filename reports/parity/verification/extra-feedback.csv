@@ -1,0 +1,16 @@
+case,request_ticks,response_ticks,consumed,ideal_consumed,elapsed_ms,ideal_ms,actual_virtual_mWh,end_reason
+Demo,10,1,33,33,16500,16470,2722,AccuFull
+DriverStop,10,1,28,28,14850,14820,1668,UserRequested
+StationStop,10,1,25,25,15870,15840,1476,StationRequested
+WaitForReady,10,1,39,39,21900,21870,2722,AccuFull
+LastReady,10,1,268,268,228000,227970,2722,AccuFull
+Demo,11,1,31,32,16440,16770,2511,AccuFull
+DriverStop,11,1,28,28,15360,15330,1821,UserRequested
+StationStop,11,1,25,25,16290,16260,1610,StationRequested
+WaitForReady,11,1,37,38,21840,22170,2511,AccuFull
+LastReady,11,1,266,267,227940,228270,2511,AccuFull
+Demo,12,1,31,31,17040,17010,2722,AccuFull
+DriverStop,12,1,28,28,15870,15840,1974,UserRequested
+StationStop,12,1,25,25,16710,16680,1744,StationRequested
+WaitForReady,12,1,37,37,22440,22410,2722,AccuFull
+LastReady,12,1,266,266,228540,228510,2722,AccuFull

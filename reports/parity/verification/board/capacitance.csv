@@ -1,0 +1,9 @@
+role,rail,nominal_total_uF
+EVCC,USB connector,2.0
+EVCC,switched input,118.7
+EVCC,host output,163.2
+EVCC,aux output,14.7
+SECC,USB connector,2.0
+SECC,switched input,128.1
+SECC,host output,163.2
+SECC,aux output,14.7

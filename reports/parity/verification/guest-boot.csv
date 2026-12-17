@@ -1,0 +1,11 @@
+role,fixture,result,selected,manifest_sha256,host_elapsed_s,guest_arch,kernel,interfaces,initramfs_sha256,expected
+EVCC,normal,PASS,B,34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,58.4,aarch64,6.12.117+deb13-arm64,lo,725499cb16308d9f922848e6e0ee712bc7c4c4dbc9dacac0ce22b3340fbd0c16,matched
+EVCC,interrupted,PASS,A,8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496,1174.75,aarch64,6.12.117+deb13-arm64,lo,ed1f0317ee05ae598f82b15fd62a92c91f4ec3251ac310b3cddeea3c0b451f3e,matched
+EVCC,unconfirmed,PASS,A,8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496,1095.77,aarch64,6.12.117+deb13-arm64,lo,f5deff8620391b123fbcbb66e38604fbc3308eaf0917ffe8a58a4afdf0ec93fc,matched
+EVCC,invalid-previous,BAD_A,none,,3.43,aarch64,6.12.117+deb13-arm64,lo,e24fd5259802bcd149466bd7ef41743c50868ce59650e35cf54f65521784ac4c,matched
+EVCC,role-mismatch,HOLD,none,,3.07,aarch64,6.12.117+deb13-arm64,lo,8b8b9c8b12dad79f2ce73d9b490b5fc2ca49f9d80c78820e9a3fe87e16a0b340,matched
+SECC,normal,PASS,B,34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e,56.39,aarch64,6.12.117+deb13-arm64,lo,f009a890de4c7c8651001d49c2cce73fdb0fd3bfe692a2c61a7e0d8f4544bfdd,matched
+SECC,interrupted,PASS,A,8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496,1181.19,aarch64,6.12.117+deb13-arm64,lo,135b98588b80e3c96418499135bfff3e71de15474357cff0da19f913a46edc61,matched
+SECC,unconfirmed,PASS,A,8d930a6ac0d538cc0e2562a6db0c199e3894135b59ce8333a3aeb1e966eae496,1130.81,aarch64,6.12.117+deb13-arm64,lo,15f48fe01bc6a53fadc4551a0857083ab8bcf762e460f40ada119a60492ddb72,matched
+SECC,invalid-previous,BAD_A,none,,3.42,aarch64,6.12.117+deb13-arm64,lo,779d9d069c58e64e56497a3dd590c1300e02ebbb1cbd27eeb2979d24b4fba1ca,matched
+SECC,role-mismatch,HOLD,none,,2.97,aarch64,6.12.117+deb13-arm64,lo,84bd7a5ddc02a7a19538d30272aa858e693ca23af64ca47ae055e45e988e1a73,matched

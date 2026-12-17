@@ -1,0 +1,21 @@
+{
+  "review": "HOLD",
+  "copper_layers": 4,
+  "plotted_layers": 10,
+  "origin": "lower left, looking down at top",
+  "all_hole_centers_and_sizes_match": true,
+  "width_mm": 164,
+  "height_mm": 114,
+  "profile_edges": 8,
+  "drill_count": 401,
+  "plated": 391,
+  "unplated": 10,
+  "slots": 6,
+  "stencil_apertures": 689,
+  "min_area_ratio_100um": 0.77778,
+  "below_0p66_at_120um": 200,
+  "limiting_ref": "U2",
+  "assembled_items": 173,
+  "fiducials": 3,
+  "notes": "Geometry only. Stencil process, pin-in-paste on J2, solder volumes, hole fit and stack-up still open."
+}

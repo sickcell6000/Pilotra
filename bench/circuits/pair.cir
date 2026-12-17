@@ -1,0 +1,86 @@
+Pilot B1 EVCC + SECC / low frequency CP only / isolated bench
+* The first three .param lines are replaced by the Rust sweep.
+.param CEXT=2n POS=12 NEG=12 RDRV=18 LOAD=1
+.param V3E=3.3 V3S=3.3 TC=25 TR=1
+.param RDIODE=10G RFAULT=10G
+.temp {TC}
+.options method=gear reltol=0.0002 vntol=1u abstol=10p
+* Reference is the local PE signal return. No power conductor model.
+VREFSE S3 0 {V3S}
+VREFEV E3 0 {V3E}
+VPLUS VP12 0 {POS}
+VMINUS VN12 0 {-NEG}
+* Compressed stimulus. DC A/B; 1kHz, 5% B/C/B; DC A after removal.
+Vinit init 0 PWL(0 3.3 1.4999m 3.3 1.5m 0 8.1999m 0 8.2m 3.3)
+Vclk clk 0 PULSE(0 3.3 2m 0.08u 0.08u 49.92u 1m)
+Bpin SE_PWM 0 V=max(V(init),V(clk))
+R44 SE_PWM PILOT_PWM 1k
+R45 PILOT_PWM 0 10k
+R46 VP12 PILOT_TH 68k
+R47 PILOT_TH 0 10k
+C30 PILOT_TH 0 10n
+* U7 surrogate. Linear output resistance and one-pole delay.
+Bdrv target 0 V=V(PILOT_PWM)>V(PILOT_TH)?V(VP12):V(VN12)
+Rdelay target drv 1k
+Cdelay drv 0 {320p*TR}
+Ebuf drive 0 drv 0 1
+Rout drive CP_DRIVE {RDRV}
+R43 CP_DRIVE CP_RMID 499
+R42 CP_RMID S_CP 499
+C9S S_CP 0 3.8p
+Rshort S_CP 0 {RFAULT}
+Cwire1 S_CP 0 {CEXT*0.5}
+Rwire S_CP link 0.4
+Vplug plug 0 PWL(0 0 0.3499m 0 0.35m 3.3 8.3999m 3.3 8.4m 0)
+Splug link E_CP plug 0 plugmodel
+.model plugmodel SW(Ron=0.1 Roff=1e10 Vt=1.5 Vh=0.05)
+Cwire2 E_CP 0 {CEXT*0.5}
+C9E E_CP 0 3.8p
+R81 E_CP 0 330k
+* D10 surrogate with representative silicon parameters, not a vendor macro-model.
+D10 E_CP EV_RECT PILOT_D
+.model PILOT_D D(Is=2.5n N=1.78 Rs=0.6 Cjo=3p Tt=4n BV=75)
+Rdamage E_CP EV_RECT {RDIODE}
+R42E EV_RECT EV_B_D {2740*LOAD}
+R43E EV_RECT EV_C_D {1300*LOAD}
+Vb EV_B 0 PWL(0 0 0.3999m 0 0.40m 3.3 8.3499m 3.3 8.35m 0)
+Vc EV_C 0 PWL(0 0 3.4999m 0 3.5m 3.3 6.4999m 3.3 6.5m 0)
+R44E EV_B EV_B_G 1k
+R46E EV_B_G 0 10k
+R45E EV_C EV_C_G 1k
+R47E EV_C_G 0 10k
+Cg1 EV_B_G 0 700p
+Cg2 EV_C_G 0 700p
+SQ4 EV_B_D 0 EV_B_G 0 qmodel
+SQ5 EV_C_D 0 EV_C_G 0 qmodel
+.model qmodel SW(Ron=0.08 Roff=1e10 Vt=1.3 Vh=0.05)
+* Two real divider networks, each followed by an idealised U8 buffer and U9 threshold.
+.subckt sense cp ref out edge
+R48 cp raw 150k
+R49 ref raw 33k
+R50 raw 0 39k
+C31 raw 0 68p
+Cin raw 0 8p
+Bamp buf 0 V=min(max(V(raw),0.015),V(ref)-0.015)
+Roa buf CP_BUF 100
+Coa CP_BUF 0 400p
+R53 CP_BUF out 100
+C34 out 0 1n
+R55 ref V_MID 10k
+R56 V_MID 0 12.4k
+C37 V_MID 0 10n
+Bedg e 0 V=V(CP_BUF)>V(V_MID)?V(ref):0
+R9 e edge 1k
+C9 edge 0 40p
+.ends sense
+XS S_CP S3 S_ADC S_EDGE sense
+XE E_CP E3 E_ADC E_EDGE sense
+.tran 0.25u 9.6m 0 0.25u
+.control
+set wr_singlescale
+set numdgt=15
+run
+wrdata traces.dat v(S_CP) v(E_CP) v(S_ADC) v(E_ADC) v(S_EDGE) v(E_EDGE) v(CP_DRIVE) v(SE_PWM) v(EV_B_G) v(EV_C_G)
+quit
+.endc
+.end

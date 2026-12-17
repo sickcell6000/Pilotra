@@ -1,0 +1,8 @@
+
+running 3 tests
+test tests::margins_have_opposite_polarity ... ok
+test tests::repeated_key_rejected - should panic ... ok
+test tests::joins_require_exactly_one_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

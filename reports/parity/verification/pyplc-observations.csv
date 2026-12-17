@@ -1,0 +1,7 @@
+fixtures,feedback,trials,consumed,events,expired_pending,attempt_same_tick,matching_digests
+Cycle,measured,11,930,84,0,1,11
+Half,measured,11,930,84,0,1,11
+Quarter,measured,11,930,84,0,1,11
+Upper,measured,11,930,84,0,1,11
+sweep,ideal,1584,107486,12117,36,108,1584
+sweep,measured,1584,107483,12117,36,108,1584

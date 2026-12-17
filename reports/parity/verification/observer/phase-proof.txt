@@ -1,0 +1,19 @@
+RP2040js 1.4.3, Boot ROM table SHA-256 pinned in the fixture, observer UF2 SHA-256 136c8429890fe4373ba2284bb34aa95e4a67e75a0689817dcdb91151e782cc23.
+Offline simulation only. No attached devices or external I/O. Reset vector entry, nominal 125 MHz.
+50 offsets x 2 fixtures x 2 roles. 10 reports per run. Four passive watches per instruction and GPIO event.
+200 recordings; 7150902900 instructions; 30860000 ADC calls; 2000 reports.
+Each offset had only the known warning: UART0 Unimplemented peripheral write to 0x48: 0x3.
+The last simulator callback is 3944 ns after the first, not an emulated UART wire time.
+The 20 recordings at offsets 0/10/20/30/40 ms and their callback timestamps matched the pilot run byte for byte.
+The Rust verifier matched all 2000 rows with the source traces and the simulated receive monitor.
+400 Starting, 1600 Observed; 196 retained B at callback while synthetic input already C. Every fixture observed B,C,B.
+Separately cross-checked decoded peak labels using the fixed nominal code clusters, fixture identity, order, start labels, callbacks and event times.
+Compared the same 50 delays separately with the eight ordinary baseline sessions. Do not interpret row counts as independent samples or probabilities.
+No raw byte streams exported. No external network, physical UART, host driver, live PLC or release acceptance.
+rustfmt, clippy-driver -D warnings, rustc -D warnings.
+running 3 tests
+test tests::completion_is_the_last_callback_and_not_the_start_label ... ok
+test tests::reject_mixed_up_timestamps - should panic ... ok
+test tests::transition_edges_are_half_open ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

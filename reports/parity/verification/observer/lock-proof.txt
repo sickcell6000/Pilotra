@@ -1,0 +1,14 @@
+Offline rp2040js 1.4.3 observer. Synthetic C plateau, synthetic lock +30 ms. The B measurement is a separate fixture.
+Same UF2 as the phase run. Firmware and pinned simulator dependencies are unchanged.
+lock: 50 offsets, 2 fixtures, 2 roles, 10 reports per trace.
+Instructions 7150920246, ADC calls 30860000, 4 passive pins per step and pin event, 2000 reports.
+All 50 runs showed only UART0 Unimplemented peripheral write to 0x48: 0x3.
+Files fingerprint (including simulator-only raw traces, not distributed) d8701e1892dcea4ad5619c795b4ae6548a3437c0515c364d562499b1cacb0453.
+Start label to completion (ns): (50082032, 50444816)
+Last minus first callback (ns): 3944. Timing from simulation callbacks only.
+Outcomes: {'InputFault': 200, 'NoLock': 356, 'Observed': 644, 'Starting': 800}
+B_to_C callback offset (ns): 180323792..229364208. 30 ms ticks: {'7': 120, '8': 80}.
+The current fixture reproduced all 200 previous steady-lock traces, callback timings, passive watches, warnings and summaries byte for byte.
+First observed C with accepted lock state was checked independently against every callback series.
+An input change during a measurement window and a missing indication are separate observations. A synthetic flag does not imply a physical error.
+No serial or GPIO equipment connected. No host time estimated here.

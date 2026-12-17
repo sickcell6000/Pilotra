@@ -1,0 +1,3 @@
+board,matched_land_centers,matched_NPTH,matched_land_sizes,expected_mask_only,expected_paste_only,nearest_other_ref,nominal_box_gap_mm,foreign_mask_gap_bound_mm,foreign_paste_gap_bound_mm,via_land_boxes_in_projection,via_boxes_under_lower_solids,via_boxes_overlap_mask_aperture,legend_strokes_in_projection,legend_boxes_under_lower_solids,legend_beyond_0p10_mm
+EVCC,200,4,200,204,200,R22,0.795,1.075,1.075,65,1,0,8,0,4
+SECC,200,4,200,204,200,R22,0.795,1.075,1.075,66,1,0,8,0,4

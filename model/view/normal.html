@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Pilot B1｜車樁通訊模擬</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f7f3;--sheet:#fff;--ink:#132f31;--watch:#123536;--muted:#526b6b;--minor:#617673;--rule:#ccd8d3;--light:#e6eee9;--green:#006952;--bright:#5ce3bc;--amber:#ffbe70;--rust:#91421d;--sand:#fff0db;--num:Consolas,"SFMono-Regular","Liberation Mono",monospace;--body:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif}
+[hidden],#paper{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{width:min(1260px,calc(100% - 104px));margin:0 auto}
+button,select,input{color:inherit;font:inherit}button,select{cursor:pointer}button{background:none;border:0;font-weight:700}button[disabled]{cursor:default}button,a,select,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #1d8a7e;outline-offset:4px}a{color:var(--green);text-underline-offset:3px}
+::selection{background:#c6ecdf;color:#132f31}
+header{background:var(--sheet);border-bottom:1px solid var(--rule)}
+.bar,.brand,.tools,nav,.print,.hold,.overline,.lead,.selectors,.shortcuts,.seg,.plot-head,.key,.plot-tabs,.readout,#values,.result-head,.safety,.section-head,.foot,.holdbox{display:flex;align-items:center}
+.bar{height:70px;gap:52px}
+.brand{gap:8px;font:700 23px/1 Arial,sans-serif;letter-spacing:-.7px}.brand svg{width:39px;color:var(--green)}.brand span{font:700 13px/1 var(--num);padding:4px 5px;background:var(--ink);color:white;border-radius:3px;letter-spacing:.05em}
+nav{height:100%;gap:32px;white-space:nowrap}nav a{position:relative;display:grid;place-items:center;text-decoration:none;color:var(--muted);height:100%;font-size:15px;font-weight:700}nav a[aria-current],nav a:hover{color:var(--green)}nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--green)}
+.tools{margin-left:auto;gap:22px}.print{gap:8px;font-size:14px;padding:7px 12px;border:1px solid var(--rule);border-radius:6px}.print:hover{background:var(--light)}.hold{gap:8px;color:var(--rust);font-weight:700;font-size:14px}.hold i{width:12px;height:13px;border:2px solid currentColor;border-width:0 4px}
+.lead{justify-content:space-between;margin:36px 0 22px;gap:22px;align-items:flex-end}.overline{font:700 13px/1.4 var(--num),var(--body);color:var(--green);letter-spacing:.055em;gap:9px}.tiny-led{display:inline-block;background:var(--green);width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #daebe3;margin-left:4px}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(31px,3.3vw,44px);line-height:1.3;letter-spacing:-.03em;margin:7px 0 5px}h2{font-size:21px;line-height:1.4}h3{font-size:17px;line-height:1.5}.lead p,p{color:var(--muted);line-height:1.77}.lead p{font-size:15px;max-width:790px}
+.selectors{gap:17px;align-items:flex-end;margin-bottom:4px;flex-shrink:0}.control-label{color:var(--muted);display:block;font-size:13px;font-weight:bold;margin-bottom:6px}.control-label small{display:inline-block;font:700 13px var(--num);color:var(--green);padding-left:4px}
+.seg,select{background:var(--sheet);border:1px solid #b5c8c1;border-radius:6px;height:44px}
+select{padding:0 26px 0 12px;font-size:15px;max-width:100%;font-weight:700}select:hover{border-color:var(--green)}#pick{width:274px}.seg{padding:3px;gap:2px}.seg button{flex:auto;height:100%;padding-inline:15px;font:bold 14px Arial,sans-serif;border-radius:4px;white-space:nowrap}.seg button[aria-pressed=true]{color:white;background:var(--green)}
+.shortcuts{gap:8px;flex-wrap:wrap;margin:0 0 20px}.shortcuts button{font-size:14px;color:#405d5a;background:#eff2ed;border:1px solid #dce4df;border-radius:5px;padding:6px 13px;font-weight:600}.shortcuts button[aria-pressed=true]{color:#00523f;background:#def1e8;border-color:#92c9b8}.shortcuts button:hover,.seg button:not([aria-pressed=true]):hover{background:#dfeae3}
+.mainpair,.bottompair,.comparegrid{display:grid;grid-template-columns:minmax(0,2.06fr) minmax(324px,1fr);align-items:stretch;gap:20px}
+.plot{background:var(--watch);color:white;min-width:0;padding:22px 26px 18px;border-radius:10px}
+.plot-head,.key,.plot-tabs,.result-head,.safety,.section-head,.foot{justify-content:space-between}.plot-head{gap:8px;min-height:35px}.plot-tabs{background:#09292b;padding:3px;border-radius:6px}.plot-tabs button{padding:4px 12px;color:#c4d6d3;font:600 13px/1.55 var(--body);border-radius:4px}.plot-tabs button[aria-pressed=true]{background:#315353;color:#fff}
+.plot :focus-visible{outline-color:#9cf1d8}.key{justify-content:flex-start;flex-wrap:wrap;color:#cadcd7;font-size:13px;gap:6px 19px;margin:11px 0 4px}.key span{display:flex;align-items:center;gap:7px}.key i{width:23px;height:0;border-top:2px solid var(--bright)}.key .want{border-color:var(--amber);border-top-style:dashed}.key .limit{border-top:2px dotted #a9c1bb}
+.graph{height:215px;cursor:crosshair;position:relative;touch-action:pan-y;user-select:none}.graph svg{display:block;overflow:visible}.graph text{font:12px var(--num);fill:#bbd2cd}.graph .tick{stroke:#668780;stroke-opacity:.35;stroke-dasharray:3 3}
+.readout{gap:22px;min-height:61px;padding-top:10px;margin-top:5px;border-top:1px solid #365859;font-size:13px}.sliderbox{min-width:170px;flex:1;display:grid;align-items:center;gap:3px}
+#cursor{accent-color:#6bf2c7;cursor:pointer;height:12px;margin:4px 0 2px;width:100%;display:block}
+#round{color:#d1e0db;font:13px/1.5 var(--num),var(--body)}
+#values{gap:18px;flex-wrap:wrap;justify-content:flex-end}#values span{display:block;font-size:12px;color:#bfd5d0}#values strong{font:700 18px/1.45 var(--num);color:#fff;white-space:nowrap}
+.empty{min-height:295px;display:grid;align-items:center;padding:20px 5%}.empty svg{color:var(--amber)}.empty h3{margin:8px 0;color:#fff;font-size:25px}.empty p{color:#d4e1de;max-width:480px}
+.verdict,.sequence,.aside-table,.block,.comparegrid>section{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:22px 25px;min-width:0}
+.verdict{display:flex;flex-direction:column}
+#done{font-size:13px;font-weight:700;border-radius:4px;background:#dff3eb;color:var(--green);padding:4px 8px}#done.control{color:#894617;background:var(--sand)}
+.result-body{padding:22px 0 19px}#stopreason{font-size:15px;font-weight:700}#energy{font:700 clamp(30px,3.05vw,42px)/1.3 var(--num);letter-spacing:-.04em;display:block;color:var(--green);margin:3px 0}#energy em{font:400 20px var(--num);letter-spacing:0}#method,.fine{font-size:13px;line-height:1.7;color:var(--muted)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px}.verdict dl{border-top:1px solid var(--rule);padding:15px 0 18px;flex:1}dt{font-size:14px;color:var(--muted)}dd{text-align:right;font:600 15px/1.66 var(--num),var(--body);overflow-wrap:anywhere}.safety{border-top:1px solid var(--rule);padding-top:12px;font-size:14px}.safety span{color:var(--muted)}
+.annotation{font-size:14px;padding:14px 0 0;line-height:1.7;color:var(--muted)}.annotation:empty{display:none}
+.bottompair,.comparegrid{grid-template-columns:1.18fr 1fr;margin-top:22px}.comparegrid{grid-template-columns:1fr 1fr}.section-head span{font-size:13px;color:var(--muted)}.section-head{gap:9px;margin-bottom:16px;flex-wrap:wrap}
+
+.routehead,.route{display:grid;grid-template-columns:minmax(114px,1.6fr) 64px minmax(24px,.54fr) 64px minmax(108px,1.4fr);align-items:center;font-size:14px;padding:0 11px;text-align:center;width:100%;column-gap:4px}.routehead{text-transform:uppercase;color:var(--muted);font-size:12px;background:#ebf0ec;padding-block:9px}.routehead>:first-child,.route>:first-child{text-align:left}.routehead>:last-child,.route>:last-child{text-align:right}
+.route{padding-block:8px;min-height:38px;border-bottom:1px solid #e7eeea;font-weight:500;border-radius:0}.route small{font:14px var(--num);color:#3b5f5e}.route .time{font:13px/1.2 var(--num);letter-spacing:-.02em}.route i{border-top:1px solid #799e96;height:1px;width:80%;margin:auto;position:relative}.route i:after,.route i:before{content:"";position:absolute;top:-3px;width:5px;height:5px;border-radius:50%;background:#087965}.route i:before{left:0}.route i:after{right:0}.route .local{border:0}.route .local:before,.route .local:after{display:none}
+.route[aria-pressed=true],.route:hover{background:#e4f5ee;color:#005e49}.route[aria-pressed=true]{font-weight:700;box-shadow:inset 3px 0 var(--green)}
+.route:focus-visible{outline-offset:-3px}.stream{height:304px;overflow:auto;scrollbar-width:thin;overscroll-behavior:auto}
+#pointdata,#contract,.subnote{padding:15px 17px;background:#eff4f1;border-radius:6px;margin-top:16px;font-size:14px;overflow-wrap:anywhere}#pointdata b{display:block;margin-bottom:4px}#pointdata code{font:13px var(--num);color:#235350}#contract dl,#refdetails dl{gap:5px 10px}#contract h3,#refdetails h3,#refpeer h3,.subnote h3{font-size:16px;margin-bottom:10px}#contract dd,#refdetails dd{font-size:14px}#refdetails,#refpeer{margin-top:20px}#refdetails dl{padding:10px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:10px 7px;border-bottom:1px solid #dce5df}th:first-child,td:first-child{text-align:left}td{font:14px/1.43 var(--num),var(--body)}td:first-child,td:last-child{font-weight:600}th{font-size:13px;color:var(--muted)}tr.chosen td{color:var(--green);background:#edf7f2;font-weight:700}.aside-table p,.comparegrid p{font-size:15px;margin-bottom:12px}.comparegrid .fine,.aside-table .fine{font-size:13px;margin:12px 0 2px}
+.block{margin:22px 0 0}.block h2{margin-bottom:12px}.listlines>div{display:grid;grid-template-columns:200px 1fr;align-items:baseline;gap:28px;border-top:1px solid var(--rule);padding:17px 0}.listlines>div:last-child{padding-bottom:1px}.listlines p{font-size:15px;max-width:90ch}.listlines b{color:var(--ink)}.gates h3{display:flex;gap:14px;align-items:baseline}.gates small{font:600 14px var(--num);color:var(--green)}
+.holdbox{padding:20px 24px;border-left:4px solid var(--rust);gap:25px;background:var(--sand);color:var(--rust)}.holdbox b{font-size:20px;flex:none}.holdbox p{color:#703513;font-size:15px}
+.summary-band{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:white;border-radius:10px;padding:24px 0}.summary-band>div{padding:0 26px;border-right:1px solid var(--rule)}.summary-band>div:last-child{border-right:0}.summary-band small{font-weight:700;color:var(--muted)}.summary-band strong{display:block;font-size:28px;color:var(--green);margin:3px 0 6px}.summary-band em{font-size:16px;font-style:normal}.summary-band p{line-height:1.65;font-size:14px}
+.caution,.summary-band .caution{color:var(--rust)}#refselect{width:100%}#refchecks{font-size:14px;border-top:1px solid var(--rule);padding-top:10px}#refpeer button{margin:12px 0 5px;padding:8px 14px;background:var(--green);color:#fff;border-radius:5px}
+.foot{margin-top:35px;color:#60736e;font-size:13px;gap:12px;flex-wrap:wrap;padding:22px 0 38px;border-top:1px solid var(--rule)}
+@media(max-width:1170px){.wrap{width:calc(100% - 56px)}.lead{align-items:flex-start;flex-direction:column;gap:14px}.lead p{max-width:none}.selectors{margin-bottom:0;flex-wrap:wrap}.mainpair{grid-template-columns:minmax(0,1.87fr) minmax(308px,1fr)}.plot,.verdict,.sequence,.aside-table,.comparegrid>section{padding:19px}.bar{gap:34px}#values{gap:14px}#values strong{font-size:16px}.routehead,.route{grid-template-columns:minmax(92px,1.5fr) 42px 30px 42px minmax(102px,1.35fr);padding-inline:6px}.bottompair{grid-template-columns:1.05fr 1fr}.readout{flex-wrap:wrap;gap:12px}.sliderbox{min-width:138px}}
+@media(max-width:940px){.wrap{width:calc(100% - 44px)}.bar{gap:22px}nav{gap:19px}.tools{gap:10px}.print span{display:none}.print{padding:8px}.brand{font-size:21px}.mainpair,.bottompair,.comparegrid{grid-template-columns:minmax(0,1fr)}.verdict{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.result-head{grid-column:1/-1}.verdict dl{border-top:0}.safety{grid-column:1/-1}.listlines>div{grid-template-columns:153px 1fr;gap:18px}.lead{margin-top:25px}.summary-band>div{padding:0 18px}.graph{height:215px}.readout{gap:20px}#values{gap:20px}}
+@media(max-width:670px){.wrap{width:calc(100% - 32px)}.bar{flex-wrap:wrap;height:auto;justify-content:space-between;gap:0}.brand,.tools{height:57px}.tools{gap:19px}nav{order:3;width:100%;height:46px;justify-content:space-around;gap:0}nav a{font-size:14px}.lead{margin:23px 0 14px}.lead p{font-size:14px;line-height:1.65}.lead>div{min-width:0}.selectors{width:100%;align-items:stretch;flex-direction:column;gap:11px}.seg,#pick{width:100%}
+.shortcuts{gap:5px;margin-bottom:13px}.shortcuts button{font-size:13px;padding:5px 9px}.plot,.verdict,.sequence,.aside-table,.block,.comparegrid>section{padding:16px}.graph{height:176px}.readout{gap:9px}.readout .sliderbox{width:100%;flex:auto}#values{gap:0;justify-content:space-between;width:100%}#values strong{font-size:15px}#values span{font-size:11px}.mainpair,.bottompair,.comparegrid{gap:14px}.plot-head{gap:7px}.plot-tabs button{padding:4px 8px;font-size:12px}h2{font-size:18px}
+.key{font-size:12px;gap:3px 15px}.key span{gap:5px}.key i{width:15px}.verdict{display:flex}.result-body{padding:14px 0}.verdict dl{border-top:1px solid var(--rule);padding:10px 0}.annotation{font-size:13px}.bottompair,.comparegrid,.block{margin-top:14px}.routehead,.route{grid-template-columns:minmax(87px,1fr) 39px 14px 39px minmax(73px,1fr);padding-inline:5px;column-gap:2px;font-size:13px}.routehead,.route small,.route .time{font-size:11px}
+.route i{width:100%}.route .time{overflow-wrap:anywhere}.routehead small{display:none}th,td{padding:9px 4px;font-size:12px}.listlines>div{grid-template-columns:1fr;gap:5px;padding:14px 0}.listlines p,.comparegrid p,.aside-table p{font-size:14px}.holdbox{display:block;padding:16px}.holdbox p{font-size:14px;margin-top:5px}.summary-band{grid-template-columns:1fr;padding:0 16px}.summary-band>div{border:0;border-bottom:1px solid var(--rule);padding:14px 0}.summary-band>div:last-child{border:0}.summary-band strong{font-size:23px;margin:0}.foot{gap:4px;font-size:12px}.empty{min-height:224px;padding:16px 4px}.empty p{font-size:14px}}
+@media(max-width:370px){.wrap{width:calc(100% - 24px)}.plot,.verdict,.sequence,.aside-table{padding:12px}#values strong{font-size:13px}.key{gap:4px 9px}.routehead,.route{grid-template-columns:minmax(70px,1fr) 37px 10px 37px minmax(69px,1fr);padding-inline:3px}.brand{gap:6px}.plot-tabs button{padding-inline:6px}h2{font-size:17px}.seg button{padding-inline:5px}}
+
+.pager{display:flex;gap:5px;align-items:center}.pager button{display:grid;place-items:center;font-size:12px;border:1px solid #d5e1db;border-radius:5px;min-width:31px;height:32px;padding:0 7px}.pager button:disabled{opacity:.45}.pager button:hover{background:#edf4ee}.pager #prevStage,.pager #nextStage{font:21px/1 Arial}.pager #stepIndex{font:13px var(--num);padding-inline:4px}.stream{height:312px}.route{min-height:39px}.routehead{text-transform:none} .route small{white-space:nowrap}.plot .key span{white-space:nowrap}
+@media(max-width:670px){.pager button{height:34px;min-width:27px;padding:0 6px}.pager{gap:3px}.section-head .pager #stepIndex{font-size:12px;padding-inline:3px}}
+
+.roundcontrol{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.1}
+.roundcontrol input,.roundcontrol button{height:30px;border-radius:5px;border:1px solid #567d74;background:#1f4645;color:white;font:14px var(--num)}
+.roundcontrol button{width:30px;display:grid;place-items:center;padding:0}.roundcontrol button:disabled{opacity:.48}
+.roundcontrol label{color:#bfd4d0;font-size:11px;margin-left:2px}
+.roundcontrol input{width:65px;text-align:center;padding:0 2px;appearance:textfield}
+.roundcontrol input::-webkit-inner-spin-button,.roundcontrol input::-webkit-outer-spin-button{appearance:none;margin:0}
+.roundcontrol button:not(:disabled):hover{background:#2c6359}.sliderbox:has(.roundcontrol:not([hidden])){min-width:181px}
+@media(max-width:670px){.roundcontrol input,.roundcontrol button{height:34px}.roundcontrol input{width:78px;font-size:16px}.roundcontrol button{width:36px}}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:white;color:var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .screen{display:none!important}#paper{display:block!important}
+  .sheet{width:210mm;height:296.5mm;padding:14mm 16mm 11.5mm;break-after:page;display:flex;flex-direction:column;line-height:1.6;font-size:14.4px}
+  .sheet:last-of-type{break-after:auto}.sheet>*{flex:none}
+  .sheet p{color:#314c4d;line-height:1.66}.sheet .ph,.sheet .pf,.sheet .stats,.sheet .pcols{display:flex;align-items:center;justify-content:space-between}
+  .sheet .ph{padding:0 0 11px;border-bottom:2px solid #21504a;color:var(--green);font-size:13px;font-weight:bold}
+  .sheet .brand{font-size:20px}.sheet .brand svg{width:35px;height:25px}.sheet .pf{margin-top:auto;border-top:1px solid var(--rule);font-size:12px;padding-top:12px;color:var(--muted)}
+  .sheet h1{font-size:31px;letter-spacing:-.015em;margin:18px 0 8px;line-height:1.36}.sheet .subtitle{font-size:15.3px;margin-bottom:13px}
+  .sheet h2{font-size:19px;margin:16px 0 7px}.sheet h3{font-size:15px;margin:0 0 6px}.sheet small{font-size:12px}
+  .sheet .stats{align-items:flex-start;padding:12px 0;border:1px solid #b9cec5;border-width:1px 0}
+  .sheet .stats>div{flex:1;padding-left:19px;border-left:1px solid var(--rule)}.sheet .stats>div:first-child{padding:0;border:0}
+  .sheet .stats strong{display:block;font:700 29px/1.23 var(--num);letter-spacing:-.04em;color:var(--green)}.sheet .stats span{display:block;font-weight:700;font-size:13px}
+  .sheet .cover-fig{background:var(--watch);color:white;padding:15px 19px 12px;border-radius:6px;display:grid;grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);gap:18px;align-items:center;margin:10px 0 0}
+  .sheet .cover-fig svg{width:100%;display:block}.sheet .cover-fig .num{font:700 25px/1.3 var(--num);white-space:nowrap;color:#64ebbe;display:block;margin:2px 0}
+  .sheet .cover-fig small{color:#dbede6;display:block}.sheet .cover-fig .tiny{margin-top:11px}.sheet .pnote,.sheet .psource{font-size:12.7px;line-height:1.56;color:#455f60;margin-top:8px}
+  .sheet table{font-size:13px}.sheet th{background:#e9efeb;color:#34504b;font-weight:700}
+  .sheet td,.sheet th{font-size:13px;padding:7px 9px;line-height:1.45;border-color:#d5e1dd}
+  .sheet .twins{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:12px 0 0;padding-top:11px;border-top:1px solid var(--rule)}.sheet .twins p{font-size:13.6px;line-height:1.62}
+  .sheet .banner{padding:13px 16px;background:#e5f4ed;border-left:4px solid var(--green);color:#183f39;margin:17px 0 0;font-size:14px;line-height:1.65}.sheet .banner.caution{border-color:#9c4419;color:#733913;background:#fff1dc}
+  .sheet .flow{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 13px;background:var(--watch);color:white;border-radius:5px}.flow>div{text-align:center;font-size:13px;border-left:1px solid #42625e}.flow>div:first-child{border:0}.flow b{font-size:15px;display:block;color:#81ebca;margin-bottom:2px}
+  .sheet .p2 td,.sheet .p2 th{padding:5px 8px}.sheet .p2 td:first-child{font-family:var(--body)}.sheet .p2 .diff{color:#8b3415;background:#fff3e1}
+  .sheet .gates>div{grid-template-columns:146px auto;gap:10px;border-color:#ccdbd7;padding:10px 0}.sheet .gates h3{font-size:15px;gap:10px;white-space:nowrap}.sheet .gates p{font-size:13.8px;line-height:1.62}
+  .sheet .links{font-size:12.4px;color:var(--muted);margin-top:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sheet a{color:var(--green)}
+  .sheet .footnote{color:var(--muted);font-size:12.5px;line-height:1.6;margin:11px 0 0}.sheet .stamps{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:8px 0;font-size:13px}.sheet .stamps b{font:700 15px var(--num);color:var(--green)}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+<header><div class="bar wrap">
+<div class="brand"><svg viewBox="0 0 46 32" width="47" height="32" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 16H12L15 6L20 26L25 6L30 26L34 16H41"/><circle r="3" cx="4" cy="16"/><circle r="3" cx="42" cy="16"/></g></svg><b>Pilot</b><span>B1</span></div>
+<nav aria-label="主要頁面"><a href="#session">車樁通訊</a><a href="#reference">pyPLC 比對</a><a href="#readiness">打樣檢查</a></nav>
+<div class="tools"><span class="hold"><i></i>暫緩打樣</span><button class="print" type="button" aria-label="列印三頁驗證摘要" title="列印驗證摘要"><svg width="19" height="19" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M5 7V2h12v5M6 16H2V7h18v9h-4m-11-3h12v7H5zM15 10h2"/></svg><span>列印摘要</span></button></div>
+</div></header>
+<main class="wrap">
+<noscript>此頁需開啟本機 JavaScript 才能顯示模擬結果。文字版資料保存在 sessions.csv、schedules.csv 和 meter.csv。</noscript>
+<section id="session" class="view">
+<div class="lead"><div><div class="overline"><span class="tiny-led"></span>離線模擬 &nbsp; / &nbsp; EVCC + SECC</div><h1>車樁通訊紀錄</h1>
+<p>兩端在記憶體內交換直流充電訊息。電壓、電流和電量都來自模型。</p></div>
+<div class="selectors">
+<div><div class="control-label">通訊協定</div><div role="group" aria-label="通訊協定" class="seg" id="profiles"><button data-p="din" aria-pressed="true">DIN 70121</button><button data-p="iso2" aria-pressed="false">ISO 15118-2</button></div></div>
+<label><span class="control-label">測試情境 <small>27</small></span><select id="pick" aria-label="選擇測試情境"></select></label>
+</div></div>
+<div class="shortcuts" id="shortcut" aria-label="常用情境">
+<button data-s="normal">車端停止</button><button data-s="full">40% 至 80%</button><button data-s="derating">樁端降流</button><button data-s="taper">接近目標降流</button><button data-s="station-stop">樁端停止</button><button data-s="pyplc-demo">示範電池</button><button data-s="timeout">等待逾時</button>
+</div>
+<div class="mainpair">
+<section class="plot"><div class="plot-head"><h2 id="graphTitle">電流變化</h2>
+<div class="plot-tabs" id="plotMode" role="group" aria-label="選擇圖表"><button data-mode="current" aria-pressed="true">電流</button><button data-mode="energy" aria-pressed="false">電量與 SOC</button></div></div>
+<div id="chartarea">
+<div class="key" id="legend"></div>
+<div class="graph" id="graph"></div>
+<div class="readout"><div class="sliderbox"><output id="round" for="cursor"></output><div class="roundcontrol" id="jumpTools"><button id="backRound" aria-label="上一輪">−</button><label for="jumpRound">前往</label><input id="jumpRound" type="number" inputmode="numeric" min="1" step="1" aria-label="輸入輪次"><button id="aheadRound" aria-label="下一輪">＋</button></div><input id="cursor" type="range" min="0" max="7" step="1" value="0" aria-label="查看充電輪次"></div><div id="values" aria-live="polite"></div></div></div>
+<div class="empty" id="empty" hidden><div><svg width="80" height="40" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 21h14l5-15 7 28 5-13h7m11 0h28" stroke-linejoin="round"/><path d="M43 12v18" stroke-dasharray="3 3"/></svg><h3 id="why"></h3><p id="halt"></p></div></div>
+</section>
+<aside class="verdict" aria-live="polite">
+<div class="result-head"><h2>本次會話</h2><span id="done"></span></div>
+<div class="result-body"><div id="stopreason"></div><strong id="energy"></strong><div id="method"></div></div>
+<dl id="metrics"></dl>
+<div class="safety"><span>結束時</span><b id="final"></b></div>
+</aside>
+</div>
+<div class="annotation" id="annotation"></div>
+<div class="bottompair">
+<section class="sequence"><div class="section-head"><h2>通訊順序</h2><div class="pager"><button id="firstStage">起點</button><button id="prevStage" aria-label="上一階段">‹</button><span id="stepIndex"></span><button id="nextStage" aria-label="下一階段">›</button><button id="lastStage">終點</button></div></div>
+<div class="routehead"><b>階段</b><b>EVCC</b><span></span><b>SECC</b><b>時間 <small>ms</small></b></div>
+<div class="stream" id="route" role="group" aria-label="各階段訊息與時間"></div>
+<div id="pointdata" aria-live="polite"></div>
+</section>
+<section class="aside-table">
+<div class="section-head"><h2>兩端處理時間</h2><span>同一情境重跑 5 次</span></div>
+<p>每次改變兩端處理一組請求與回覆的虛擬時間，觀察停充結果及電量。這些時間不代表實體 PLC 的延遲。</p>
+<table><thead><tr><th>來回時間</th><th>電流回覆</th><th>虛擬時間</th><th>電量 <small>Wh</small></th></tr></thead><tbody id="timing"></tbody></table>
+<p class="fine" id="timingnote"></p>
+<div id="contract"></div>
+</section>
+</div>
+</section>
+<section class="view" id="reference" hidden>
+<div class="lead"><div><div class="overline">pyPLC &nbsp; / &nbsp; b94eac9</div><h1>正常充電流程比對</h1><p>用兩種方法核對上游程式。先驗證計算與狀態轉移，再看實際編解碼的雙端流程。</p></div></div>
+<div class="summary-band">
+<div><small>上游行為模型</small><strong>11 <em>種情境</em></strong><p>含最後一次輪詢才完成、等候逾時、車端及樁端停止。</p></div>
+<div><small>對照相同階段</small><strong id="stages"></strong><p>每套協定各比 10 種情境。合併連續同類請求後核對先後順序。</p></div>
+<div><small>保留的差異</small><strong class="caution">樁端停止</strong><p>兩套協定各有一組收尾方式不同。兩端關閉輸出不等於完成正常結束。</p></div>
+</div>
+<div class="comparegrid">
+<section><h2>上游行為模型</h2>
+<p>依車端及樁端的 Python 狀態機，在 Rust 以固定時間步進重寫。只交換抽象動作和數值，沒有資料封包。</p>
+<label><span class="control-label">選擇上游情境</span><select id="refselect"></select></label>
+<div id="refdetails"></div>
+<div id="refchecks"></div>
+</section>
+<section><h2>實際編解碼的 Rust 配對</h2><p>兩端有各自的應用狀態機，透過記憶體中的 IPv6、UDP、TCP 傳送 V2GTP 與 EXI。電池、電表與時鐘共用同一個虛擬環境。</p>
+<div id="refpeer"></div>
+<div class="subnote"><h3>為何樁端停止要分開看</h3>
+<p>收到樁端停止通知時，上游車端轉入保護性收尾。另一套 Rust 通訊核心會完成停供、熔接檢查與會話結束。兩種行為都有測試，產品版仍需定案。</p></div>
+</section>
+</div>
+<section class="block"><h2>目前可核對的範圍</h2>
+<div class="listlines">
+<div><h3>訊息格式</h3><p><span id="externalCheck"></span></p></div>
+<div><h3>訊息選擇與連線</h3><p id="agreements"></p></div>
+<div><h3>讀取大小與重啟</h3><p>以兩種協定、三種電壓、車端與樁端各三種電流上限、三種初始 SOC、三種讀取大小組成 486 個案例。另有 52 組前序情境結束後，重新建立模擬器，核對新一輪結果是否與首次一致。</p></div>
+<div><h3>上游數值</h3><p>依據上游車端的判斷分支及模擬樁端讀值，逐輪核對 11 個情境的 930 次請求、回覆與處理時間。另核對 171 個數值時間點、連線層級和逾時。沒有直接執行整套 Python 車樁程式。</p></div>
+<div><h3>仍有差異</h3><p>上游模型採用 30 ms 步進，停充回覆等待設定為 1 秒並向上取整。上游先進入 CP C 再等待鎖定，配對模型先等虛擬鎖定再切換。示範電池的電壓設定、預充模型、輪詢間隔和逾時策略也不同。</p></div>
+<div><h3>適用邊界</h3><p>對照範圍限一般直流與模擬外部授權。ISO 15118-2 是擴充驗證。未驗證實體 PLC 訊號、憑證式即插即充、後台付款、整機安全或認證。不同軟體之間的互通仍需第三方設備驗證。</p></div>
+</div></section></section>
+
+<section id="readiness" class="view" hidden>
+<div class="lead"><div><div class="overline">B1 &nbsp; / &nbsp; 低壓工程樣板</div><h1>目前先做設計審查</h1><p>兩張板都規劃板上 Linux 與 PLC。還沒有證據證明只接 USB-C 就能獨立工作。</p></div></div>
+<div class="holdbox"><b>暫緩打樣</b><p>工程資料可供電路與製程審查。兩路低壓訊號保持未接負載。禁止將此版用於車輛、充電設備或高壓。</p></div>
+<section class="block"><div class="section-head"><h2>送樣前需要確認的五件事</h2><span>設計基準 2026-12-15</span></div>
+<div id="gate-list" class="listlines gates"></div>
+</section>
+<div class="comparegrid">
+<section><h2>CP 與 PP 交叉驗證</h2><p>24 組控制導引條件、30 組線束讀值和兩套協定。線束分類不代表線材額定電流或接頭相容。</p>
+<table><thead><tr><th>每套協定</th><th>PP 停止</th><th>CP 停止</th><th>正常結束</th></tr></thead><tbody id="cross"></tbody></table>
+<p class="fine">PP 條件未通過時，未啟動配對。CP 檢查另有 12 組在範圍內及 12 組超出範圍。這些離散點不代表連續波形或實測容差。</p></section>
+<section><h2>USB-C 與供電預算</h2><p>兩張板各取 5 種電源條件及 5 種負載條件。625 種組合只比對現有供電假設，不代表實際發生 625 次 USB-C 協商。</p>
+<table><thead><tr><th>分類</th><th>組合數</th></tr></thead><tbody id="power"></tbody></table>
+<p class="fine">36 是固定組合下同時符合預算的數量。這份試算沒有取樣機率，無法推論量產良率。</p></section>
+</div>
+<section class="block"><h2>首批低壓樣板回來後</h2><div class="listlines">
+<div><h3>兩端獨立開機</h3><p>驗證實際電源、冷啟動、重新啟動、模組辨識、斷電復原、更新與版本回復，記錄每一張板的測試結果。</p></div>
+<div><h3>通訊與線束實測</h3><p>用隔離的低壓測試治具檢查 CP、PP、鎖定回讀及實體 PLC 通道，核對兩套線束的接合、校準及穩定性。兩路保留訊號只列入低壓假負載驗證計畫。</p></div>
+<div><h3>進入產品驗證前</h3><p>獨立硬體安全審查、電磁相容、熱與長時間運轉、第三方互通及適用標準符合性，均需另行規劃。通訊紀錄不能證明實體接觸器、絕緣或保護設備正常。</p></div>
+</div></section></section>
+</main>
+<footer class="wrap foot"><span>Pilot B1 &nbsp; / &nbsp; 直流充電通訊模型</span><span>固定案例，在本機檢視 &nbsp; · &nbsp; 不連接實體設備</span></footer></div>
+<div id="paper"></div>
+<script id="data" type="application/json">__REPORT_DATA__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), all=s=>[...document.querySelectorAll(s)],data=JSON.parse($('data').textContent);
+const n=v=>v.toLocaleString('en-US'), dec=(x,d=3)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const set=(id,t)=>{$(id).textContent=t},put=(id,h)=>{$(id).innerHTML=h};
+const currentName=v=>v+' A', duration=t=>t<60000?dec(t/1000)+' s':Math.floor(t/60000)+' 分 '+dec((t%60000)/1000,2)+' 秒';
+const wh=e=>dec(e/1000), eu=e=>e>=1e6?dec(e/1e6,6)+' kWh':wh(e)+' Wh';
+const tr=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const dl=items=>items.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+const pick=(c,p='din')=>data.sessions.find(x=>x.case===c&&x.profile===p);
+const profiles={din:"DIN 70121",iso2:"ISO 15118-2"}, tempos={Fast:"2 ms",Regular:"6 ms",Moderate:"14 ms",Busy:"36 ms",Variable:"變動"};
+const externalNote=data.baseline_summary_match?
+ '基準版另用 EVerest libcbv2g 核對五種速度的 '+n(data.counts.all_exi)+' 份 EXI 文件，完整解碼並重新編碼，逐位元組相同。含重複輪詢。':
+ '本次各組摘要與基準版不同，須重新執行獨立編解碼檢查。';
+set('externalCheck','本次 270 組共送達 '+n(data.counts.all_exi)+' 份 EXI 文件。'+externalNote+(data.baseline_summary_match?' 本次的測次摘要和基準一致。':'')+' 獨立檢查是額外測試，未內建於模擬器。');
+const groups=[
+ ['正常與電量目標',['normal','full','pyplc-demo','target-soc','taper','station-stop']],
+ ['電流限制與等待',['limited','derating','custom','ready-now','wait-ready','slow-precharge','feedback','sdp-retry']],
+ ['未開始充電',['cp-load','no-link','no-common','denied','auth-timeout','offer-timeout','lock-timeout','cable-rejected','cable-timeout','precharge-timeout','contactor-timeout']],
+ ['充電中止',['timeout','unplug']]
+];
+for(const [name,ids] of groups){const g=document.createElement('optgroup');g.label=name;for(const id of ids){const s=pick(id);g.append(new Option(s.title,id))}$('pick').append(g)}
+const refLabels={Demo:'示範電池達標',DriverStop:'由車端停止',StationStop:'由樁端停止',WaitForReady:'多輪等待',LastReady:'最後一次輪詢才完成',WaitForUserExpired:'授權輪詢逾時',WaitForParamsExpired:'供電參數逾時',WaitForCableExpired:'電纜檢查逾時',WaitForLockExpired:'等不到鎖定',WaitForInletExpired:'等不到預充',WaitForClosureExpired:'等不到閉合回報'};
+for(const x of data.reference)$('refselect').append(new Option(refLabels[x.example],x.example));
+const gates=[
+ ['供電與溫升','兩張板各有 3 組穩態條件符合預算，重載與線材壓降兩組超出預算。','先界定允許的電源、線材與負載範圍，完成冷啟動、瞬態及熱預算審查。一般 5 V 電源不符合 B1 假設。'],
+ ['板上 PLC','兩端均規劃內建模組。直流環境下，SECC 的同步條件尚未確認。','請模組供應商確認角色、韌體版本、供貨及目標使用情境，再核對介面與隔離設計。'],
+ ['CP、PP 與線束','導引檢查在部分負載下無法按時回到待機。CCS1、CCS2 尚無完整對接件與實測。','確認線束料號、公差、回讀與校準計畫。兩路低壓介面仍屬預留，舊繼電器規格和用途尚未核定。'],
+ ['製程與組裝','KiCad 規則檢查無錯誤。USB 模型的 16 組公差條件有 4 組超出專案範圍，車端 2 個、樁端 5 個端子仍待試配。','需要板廠確認實際疊構和阻抗，組裝廠確認焊盤、填孔、鋼網、端子公差及用料。'],
+ ['軟體與驗收','目前驗證的是雙端離線模型，整機映像與開機流程尚無驗收。','定案樁端停充策略，備妥低壓治具、測項、失敗判準、版本追溯與回復計畫。由獨立硬體工程師完成安全審查。']
+];
+put('gate-list',gates.map(([a,b,c],i)=>'<div><h3><small>0'+(i+1)+'</small>'+a+'</h3><p><b>'+b+'</b> '+c+'</p></div>').join(''));
+put('cross',['Ccs1','Ccs2'].map(h=>tr([h.toUpperCase(),...data.inputs['din / '+h]])).join('')+tr(['兩套合計',720,360,360]));
+put('power',[['電源條件不符',data.counts.source_held],['負載條件不符',data.counts.rail_held],['同時符合預算',data.counts.budget_within]].map(tr).join(''));
+put('stages',data.counts.same_stages+' <em>/ '+data.comparison.length+' 組</em>');
+set('agreements','獨立檢查 '+data.choices.length+' 組協定組合，10 組選到共同協定、2 組無共同協定。每次端到端配對只提出一種協定。另以同一個連線管理模型測試兩次造訪，確認連線層級回落與重新啟動。');
+function showRef(){
+ const u=data.reference.find(x=>x.example===$('refselect').value);
+ const compared=data.comparison.filter(x=>x[0]===u.example), v=u.visits;
+ put('refdetails','<h3>'+refLabels[u.example]+'</h3><dl>'+dl([
+ ['虛擬時間',duration(u.duration)],['授權輪詢',v.Authorize||0],['供電參數',v.Parameters||0],['電纜檢查',v.Cable||0],['預充輪詢',v.Precharge||0],['電流交換',v.Demand||0],['決定停充時的示範 SOC',v.Demand?u.at_decision/2+'%':'未進入充電'],['SessionStop',u.session_stop?'已完成':'未執行'],['虛擬輸出',u.released?'已解除':'待檢查']])+'</dl>');
+ const same=compared.every(x=>x[3]==='SameStages');
+ set('refchecks',!compared.length?'僅檢查上游的輪詢上限。':same?'兩套協定的請求階段順序均相符。':'兩套協定都與上游的停止順序不同。');
+ if(!compared.length){
+   put('refpeer','<h3>這一組只測參考模型</h3><p>上游先檢查完成狀態，再判斷是否逾時。第 120 次授權、第 60 次供電參數、第 61 次電纜檢查若剛好完成，應繼續充電。配對核心採計時器，因此不把輪數當成相同。</p>');
+   return;
+ }
+ const items=compared.map(z=>pick(z[2],z[1]));
+ put('refpeer','<h3>'+items[0].title+'</h3><table><thead><tr><th>協定</th><th>應用訊息</th><th>電流回覆</th><th>會話結束</th></tr></thead><tbody>'+items.map(s=>tr([profiles[s.profile],n(s.messages),n(s.loops),s.session_stop?'完成':'未完成'])).join('')+'</tbody></table><button id="jump">檢視這組通訊紀錄 →</button>');
+ $('jump').onclick=()=>{choose(items[0].case);location.hash='session'};
+}
+$('refselect').onchange=showRef;showRef();
+
+let profile='din',mode='current',s,pt=0,layout=null;
+function selectRoute(){
+ const id=['session','reference','readiness'].includes(location.hash.slice(1))?location.hash.slice(1):'session';
+ for(const v of all('.view'))v.hidden=v.id!==id;
+ for(const a of all('nav a')) {if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ window.scrollTo(0,0);
+ if(id==='session')requestAnimationFrame(()=>{drawChart();drawTimeline()});
+}
+window.addEventListener('hashchange',selectRoute);
+document.querySelector('.print').onclick=()=>window.print();
+function active(box,attr,chosen){for(const b of all('#'+box+' button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===chosen))}
+for(const b of all('[data-p]'))b.onclick=()=>{profile=b.dataset.p;choose($('pick').value)};
+for(const b of all('[data-s]'))b.onclick=()=>choose(b.dataset.s);
+for(const b of all('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;drawChart()};
+$('pick').onchange=()=>choose($('pick').value);
+
+const explanation={
+ 'pyplc-demo':'示範 SOC 隨虛擬時間快速上升。車端在首次觀察到 98% 以上時要求停止，虛擬電表仍依每段電流積分。這個百分比不能換算成實際充入的電量。',
+ full:'40 kWh 電池從 40% 到 80%，目標增量為 16 kWh。可輸入輪次或移動滑桿查看每一筆讀值。曲線保留變化點，等速區段只取部分點繪圖。',
+ 'target-soc':'起始電量 31,990 Wh，距離目標 10 Wh。車端收到第一筆達標回覆時停止，因此最後一輪可能略超過目標。',
+ taper:'車端接近目標時分段降低電流需求，這是固定模型，未模擬電芯溫度或化學反應。',
+ derating:'第 3 輪由樁端降至 12 A。車端讀取新上限後，下一輪跟著調整需求。樁端恢復供應後，實際電流逐步回升。',
+ 'station-stop':'本次配對核心在收到樁端停止通知後，繼續完成會話結束。上游參考模型會進入保護收尾，詳見 pyPLC 比對。',
+ feedback:'等候鎖定和閉合回讀，再進入充電。停止後收到三次殘壓回報，最後一次通過後才結束會話。',
+ timeout:'第一筆電流回覆沒有送達車端。電量來自停等期間的虛擬電路積分，沒有補造車端量測值。',
+ unplug:'控制導引中斷後，停止交換並解除虛擬輸出。最後一筆讀值取自中斷前。',
+ 'cp-load':'配對前已被 CP 條件擋下，沒有進入應用層。',
+ 'no-link':'虛擬通道沒有完成配對。沒有執行服務探索、充電協商或電流交換。'
+};
+function choose(name){
+ s=pick(name,profile);$('pick').value=name;
+ active('shortcut','s',name);active('profiles','p',profile);
+ const ok=s.outcome==='Completed';
+ $('done').classList.toggle('control',!ok);
+ set('done',ok?'正常結束':'依預期停止');set('stopreason',s.reason);
+ put('energy',s.total>=1e6?dec(s.total/1e6,6)+' <em>kWh</em>':wh(s.total)+' <em>Wh</em>');
+ set('method',name==='timeout'?'等待期間的電路模型估算':'虛擬電表累計電量');
+ put('metrics',dl([['虛擬時間',duration(s.ms)],['應用訊息',n(s.messages)+' 份'],['電流回覆',n(s.loops)+' 輪'],['SessionStop',s.session_stop?'完成':'未完成']]));
+ set('final',(s.off?'輸出已關閉':'仍有輸出')+' · CP '+s.pilot);
+ set('annotation',explanation[name]||'');
+ const has=s.samples.length>0;
+ $('chartarea').hidden=!has;$('empty').hidden=has;$('plotMode').hidden=!has;
+ mode=['full','target-soc','pyplc-demo'].includes(name)?'energy':'current';
+ pt=Math.max(s.samples.length-1,0);
+ $('cursor').max=pt;$('cursor').value=pt;$('cursor').disabled=pt===0;
+ if(!has){
+    set('graphTitle','尚無電流回覆');set('why',s.reason);
+    set('halt',name==='timeout'?'車端等候第一筆回覆時逾時。只有模型電表累計值，沒有可繪圖的電流讀值。':'本次在電流迴圈開始前結束。可在下方通訊順序查看最後一個完成的階段。');
+ }
+ const perf=data.schedules.filter(q=>q[0]===profile&&q[1]===name);
+ put('timing',perf.map(q=>tr([tempos[q[2]],n(q[6]),duration(q[4]),wh(q[7])]).replace('<tr>',q[2]==='Regular'?'<tr class="chosen">':'<tr>')).join(''));
+ set('timingnote','標示列為上圖使用的 6 ms 條件。'+(perf.every(q=>q[3]===s.outcome)?'5 組都符合預期結束狀態。':'請複核各組差異。'));
+ let values=[['外部授權方式',s.selected?'已選擇 EIM':'未選擇']];
+ if(s.plan)values.push(['初始 SOC / 目標',s.plan.initial_soc+'% / '+s.plan.target_soc+'%'],['車端電流上限',s.plan.vehicle_max_ma/1000+' A'],['要求電量',n(s.plan.request_wh)+' Wh']);
+ if(s.offer!==null)values.push(['樁端初始上限',s.offer/1000+' A']);
+ if(s.residual.length)values.push(['殘壓回報',s.residual.map(v=>v/1000).join(' → ')+' V']);
+ put('contract','<h3>充電參數</h3><dl>'+dl(values)+'</dl>');
+ drawChart();drawTimeline();
+}
+function drawTimeline(){
+ const a=s.timeline, area=$('route'); let activeIndex=0;
+ put('route',a.map(([label,t0,t1,car,evse],i)=>'<button class="route" data-i="'+i+'" aria-pressed="false"><span>'+label+'</span><small>'+(car?n(car):'')+'</small><i class="'+(!car&&!evse?'local':'')+'"></i><small>'+(evse?n(evse):'')+'</small><span class="time">'+n(t0)+(t1===t0?'':' 至 '+n(t1))+'</span></button>').join(''));
+ function focus(i,scroll){
+   const [label,t0,t1,car,evse,k]=a[i],e=area.children[i];
+   activeIndex=i;set('stepIndex',(i+1)+' / '+a.length);
+   $('firstStage').disabled=$('prevStage').disabled=i===0;
+   $('lastStage').disabled=$('nextStage').disabled=i===a.length-1;
+   for(const q of area.children)q.setAttribute('aria-pressed',String(q===e));
+   const count=(car+evse)>0?'車端送出 '+n(car)+' 份，樁端送出 '+n(evse)+' 份。':'本機記錄的狀態變化。';
+   const snap=k!=null?'<br>當時的應用狀態<br><code>EVCC &nbsp;'+s.states[k].evcc+'<br>SECC &nbsp;'+s.states[k].secc+'</code>':'';
+   put('pointdata','<b>'+label+' &nbsp;·&nbsp; '+n(t0)+' ms</b>'+count+snap);
+   if(scroll)area.scrollTop=area.children[Math.max(0,i-3)].getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop;
+ }
+ Array.from(area.children).forEach((b,i)=>b.onclick=()=>focus(i,false));
+ $('prevStage').onclick=()=>focus(Math.max(0,activeIndex-1),true);
+ $('nextStage').onclick=()=>focus(Math.min(a.length-1,activeIndex+1),true);
+ $('firstStage').onclick=()=>focus(0,true);$('lastStage').onclick=()=>focus(a.length-1,true);
+ let i=a.findIndex(t=>t[0]==='電流需求');
+ if(i<0)i=Math.max(0,a.findLastIndex(t=>t[3]+t[4]>0));
+ focus(i,true);
+}
+
+
+// Keep all metered samples available to the inspector. Only the SVG is
+// decimated. Preserve both sides of each step in demand, current, limit or SOC.
+const reduced=new WeakMap();
+function linePoints(rows){
+ if(rows.length<550)return rows;
+ if(reduced.has(rows))return reduced.get(rows);
+ const keep=new Set([0,rows.length-1]);
+ const stride=Math.ceil(rows.length/460);
+ for(let i=0;i<rows.length;i+=stride)keep.add(i);
+ for(let i=1;i<rows.length;i++){
+   const a=rows[i-1],b=rows[i];
+   if(a[2]!==b[2]||a[3]!==b[3]||a[4]!==b[4]||a[6]!==b[6]){keep.add(i-1);keep.add(i)}
+ }
+ const points=Array.from(keep).sort((a,b)=>a-b).map(i=>rows[i]);
+ reduced.set(rows,points);
+ return points;
+}
+function selectRound(i){
+ pt=Math.max(0,Math.min(s.samples.length-1,i));
+ $('cursor').value=pt;drawChart();
+}
+$('jumpRound').onchange=e=>{
+ const input=e.currentTarget,d=input.valueAsNumber;
+ if(Number.isFinite(d))selectRound(Math.round(d)-1);
+ input.value=pt+1;
+};
+$('jumpRound').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}};
+$('backRound').onclick=()=>selectRound(pt-1);$('aheadRound').onclick=()=>selectRound(pt+1);
+
+function drawChart(){
+ if(!s||$('session').hidden||!s.samples.length)return;
+ active('plotMode','mode',mode);
+ const current=mode==='current',a=linePoints(s.samples);
+ set('graphTitle',current?'電流變化':'電量與 SOC');
+ put('legend',(current?['樁端回報','車端要求','樁端上限']:['累計電量','電池 SOC']).map((v,i)=>'<span><i class="'+['','want','limit'][i]+'"></i>'+v+'</span>').join(''));
+ const g=$('graph'),w=g.clientWidth,h=g.clientHeight;
+ if(w<100||h<70)return;
+ const l=current?36:58,r=w-(current?14:43),t=19,b=h-27,wide=(r-l)>450;
+ const first=a[0],last=a.at(-1),elapsed=Math.max(1,last[1]-first[1]);
+ const x=q=>a.length===1?(l+r)/2:l+(r-l)*(q[1]-first[1])/elapsed;
+ const factor=s.total>=1e6?1e6:s.total<100?1:1000;
+ const top=current?Math.ceil(Math.max(...a.map(v=>v[4]))/10000)*10:s.total/factor||1;
+ const y=v=>b-(b-t)*v/top,ys=v=>b-(b-t)*v/100;
+ const label=(x,y,v,anc='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'">'+v+'</text>';
+ let svg='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+(current?'各輪要求電流、回報電流和樁端上限':'各輪累計電量與電池 SOC')+'"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#67e4ba" stop-opacity=".22"/><stop offset="1" stop-color="#67e4ba" stop-opacity=".015"/></linearGradient></defs>';
+ for(let i=0;i<=4;i++){
+    const v=top*i/4,yy=y(v);
+    const unit=i===4?(current?'A':factor===1e6?'kWh':factor===1?'mWh':'Wh'):'';
+    svg+='<path class="tick" d="M'+l+' '+yy+' H'+r+'"/>';
+    svg+=label(l-7,yy+4,(+v.toFixed(current?1:2))+unit,'end');
+    if(!current)svg+=label(r+7,yy+4,(25*i)+'%','start');
+ }
+ const timeText=ms=>elapsed>120000?(ms/60000).toFixed(1)+' min':elapsed>9000?(ms/1000).toFixed(1)+'s':(ms/1000).toFixed(3)+'s';
+ const tickCount=Math.min(a.length,wide?6:w<336?2:w<450?3:4);
+ for(let i=0;i<tickCount;i++){
+    const q=a[Math.round(i*(a.length-1)/Math.max(1,tickCount-1))];
+    svg+=label(x(q),h-5,timeText(q[1]),tickCount===1?'middle':i===0?'start':i===tickCount-1?'end':'middle');
+ }
+ const main=q=>y(current?q[3]/1000:q[5]/factor),request=q=>current?y(q[2]/1000):ys(q[6]);
+ const path=(f,step)=>a.map((q,i)=>i===0?'M'+x(q)+' '+f(q):step?'H'+x(q)+'V'+f(q):'L'+x(q)+' '+f(q)).join(' ');
+ const stroke=(f,c,dash,step)=>'<path d="'+path(f,step)+'" stroke="'+c+'" fill="none" stroke-width="2.1" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>';
+ const dot=(q,v,color,rad)=>'<circle cx="'+x(q)+'" cy="'+v+'" r="'+rad+'" fill="'+color+'" stroke="#123536" stroke-width="1.5"/>';
+ if(a.length>1){
+    svg+='<path fill="url(#fill)" d="'+path(main,current)+' L'+x(last)+' '+b+' H'+x(first)+' Z"/>';
+    if(current)svg+=stroke(q=>y(q[4]/1000),'#96b4af','2 4',true);
+    svg+=stroke(main,'#62eac0','none',current)+stroke(request,'#ffbf73','6 5',true);
+ }
+ if(a.length<=20) for(const q of a)svg+=dot(q,main(q),'#5ce3bc',3);
+ const q=s.samples[pt];svg+='<path stroke="#ecfaf4" stroke-opacity=".64" d="M'+x(q)+' '+(t-5)+' V'+b+'"/>';
+ svg+=dot(q,request(q),'#ffbf73',5)+dot(q,main(q),'#5ce3bc',3.5);
+ g.innerHTML=svg+'</svg>';
+ layout={l,r,w,x};
+ let detail=current?[['車端要求',currentName(q[2]/1000)],['樁端回報',currentName(q[3]/1000)],['電壓',q[7]/1000+' V']]:[['累計電量',eu(q[5])],['電池 SOC',q[6]+'%']];
+ put('values',detail.map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join(''));
+ $('jumpTools').hidden=s.samples.length<120;
+ $('jumpRound').max=s.samples.length;
+ if(document.activeElement!==$('jumpRound'))$('jumpRound').value=pt+1;
+ $('backRound').disabled=pt===0;$('aheadRound').disabled=pt+1===s.samples.length;
+ set('round','第 '+n(q[0])+' 輪 · '+(q[1]>=120000?n(q[1])+' ms':timeText(q[1])));$('cursor').setAttribute('aria-valuetext',$('round').textContent);
+}
+$('cursor').oninput=e=>{pt=Number(e.target.value);drawChart()};
+function move(ev){
+ if(!layout||!s.samples.length)return;
+ const px=ev.clientX-$('graph').getBoundingClientRect().left;
+ let lo=0,hi=s.samples.length-1;
+ while(lo<hi){
+   const mid=(lo+hi)>>1;
+   if(layout.x(s.samples[mid])<px)lo=mid+1;else hi=mid;
+ }
+ const idx=lo>0&&Math.abs(layout.x(s.samples[lo-1])-px)<Math.abs(layout.x(s.samples[lo])-px)?lo-1:lo;
+ if(pt!==idx){pt=idx;$('cursor').value=pt;drawChart()}
+}
+$('graph').onpointerdown=move;$('graph').onpointermove=e=>{if(e.buttons===1)move(e)};
+window.addEventListener('resize',()=>requestAnimationFrame(drawChart));
+choose('full');selectRoute();
+
+// The print view is a fixed review of the full suite. It never hides an
+// exception when the reader happens to be looking at a successful session.
+function paper(){
+ const p=pick('full'),d=data.counts,cmp=data.comparison.filter(x=>x[1]==='din');
+ const start=(n,section)=>'<section class="sheet"><div class="ph">'+document.querySelector('.brand').outerHTML+'<span>0'+n+' &nbsp; / &nbsp; '+section+' &nbsp;&nbsp; · &nbsp;&nbsp; 2026-12-15</span></div>';
+ const foot=i=>'<div class="pf"><span>Pilot B1 &nbsp; / &nbsp; 僅限離線模擬 &nbsp; · &nbsp; 暫緩打樣</span><b>0'+i+' &nbsp; / &nbsp; 03</b></div></section>';
+ const points=linePoints(p.samples).map(a=>[37+341*a[1]/p.ms,128-108*a[5]/p.total]);
+ const line=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
+ const fig='<svg viewBox="0 0 403 155" aria-label="隨時間增加的累積電量" role="img">'+
+ [0,4,8,12,16].map(v=>'<path d="M37 '+(128-v*6.75)+' h341" stroke="#45655e" stroke-dasharray="3 3"/><text x="31" text-anchor="end" y="'+(132-v*6.75)+'" fill="#dbeee9" font-size="12">'+v+'</text>').join('')+
+ '<text x="3" y="10" font-size="11" fill="#cef0e5">kWh</text><path d="'+line+' L378 128H37Z" fill="#245950"/><path d="'+line+'" stroke="#66e9bd" stroke-width="2.4" fill="none"/><circle cx="378" cy="20" r="3.7" fill="#66e9bd"/><g fill="#dbeee9" font-size="12"><text x="37" y="147">0 分</text><text x="207" y="147" text-anchor="middle">26.7 分</text><text x="379" y="147" text-anchor="end">53.4 分</text></g></svg>';
+ const stats=arr=>'<div class="stats">'+arr.map(([a,b])=>'<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('')+'</div>';
+ const url='https://github.com/uhi22/pyPLC/blob/'+data.pyplc+'/';
+ const src=(file,label)=>'<a href="'+url+file+'">'+label+'</a>';
+ const sheet1=start(1,'雙端驗證')+
+ '<h1>車樁已完成離線充電通訊</h1><p class="subtitle">EVCC 車端與 SECC 樁端已在 Rust 模型中完成直流充電及正常停止。兩張板的供電、裝配與實體 PLC 仍待審查，現階段暫緩送廠。</p>'+
+ stats([[data.sessions.length,'配對情境'],[d.completed,'正常結束'],[d.controlled_ends,'按預期中止或阻擋'],[data.schedules.length,'含不同速度的總測次']])+
+ '<h2>40 kWh 虛擬電池，從 40% 到 80%</h2><p>以收到的電流、電壓和時間重算電量。兩套協定在標準速度下各交換 '+n(p.messages)+' 份應用層訊息，完成 '+n(p.loops)+' 輪電流回覆。</p>'+
+ '<div class="cover-fig">'+fig+'<div><small>電表積分結果</small><b class="num">'+dec(p.total/1e6,6)+'</b><small>kWh &nbsp; · &nbsp; 處理 6 ms</small><small class="tiny">最後一輪多計入</small><b class="num">'+dec((p.total-16000000)/1000)+' Wh</b></div></div>'+
+ '<h2>兩端處理時間改變後，何時停止？</h2><table><thead><tr><th>兩端處理</th><th>電流回覆</th><th>虛擬時間</th><th>累積電量 (Wh)</th><th>停充 SOC</th></tr></thead><tbody>'+
+ data.schedules.filter(x=>x[0]==='din'&&x[1]==='full').map(q=>tr([tempos[q[2]],n(q[6]),duration(q[4]),wh(q[7]),'80%']).replace('<tr>',q[2]==='Regular'?'<tr class="chosen">':'<tr>')).join('')+
+ '</tbody></table><p class="pnote">兩套協定在相同速度下的輪數、時間及電量一致。270 次已包含標準速度的 54 組，無需重複加總。</p>'+
+ '<div class="twins"><div><h3>格式與數值</h3><p>'+externalNote+'</p></div><div><h3>驗證邊界</h3><p>所有測次結束時，虛擬輸出都已關閉。通訊與外部授權僅在本機模擬。未實際付款、啟動實體設備或傳輸電能。</p></div></div>'+
+ ''+foot(1);
+
+ const sheet2=start(2,'移植範圍')+'<h1>pyPLC 的哪些行為已經重現？</h1>'+
+ '<p class="subtitle">基準為上游 uhi22/pyPLC 的 b94eac9 版本。先用 Rust 重寫正常狀態機，再和能實際編解碼的雙端模型比對。DIN 70121 為主，ISO 15118-2 直流流程另列為擴充。</p>'+
+ '<div class="flow"><div><b>01　連線</b>配對、探索與協商</div><div><b>02　準備</b>服務、授權與參數</div><div><b>03　充電</b>檢查、預充與電流</div><div><b>04　停充</b>停止、檢查與結束</div></div>'+
+ '<h2>每套協定各對照 10 組情境</h2><table class="p2"><thead><tr><th>情境</th><th>上游行為模型</th><th>DIN 配對</th><th>ISO 配對</th><th>請求階段</th></tr></thead><tbody>'+
+ cmp.map(([key,_,id,check])=>{
+  const u=data.reference.find(q=>q.example===key);
+  const end=z=>z.session_stop?'正常結束':'中止';
+  return tr([refLabels[key],u.session_stop?'正常結束':'保護收尾',end(pick(id)),end(pick(id,'iso2')),check==='SameStages'?'相同':'不同']).replace('<tr>',check==='SameStages'?'<tr>':'<tr class="diff">')
+ }).join('')+'</tbody></table>'+
+ '<p class="pnote">合併連續同類請求後比較應用階段，18 組相同。這個檢查不代表所有欄位、輪詢次數或計時相同。第 11 個上游案例單獨測試最後一次輪詢剛好完成。</p>'+
+ '<div class="banner caution"><b>樁端停止仍有兩種收尾</b>　上游車端把樁端停止通知視為保護收尾。Rust 編解碼配對會繼續完成停供、熔接檢查和 SessionStop。產品版需要先確認希望採用的行為。</div>'+
+ '<div class="twins"><div><h3>電量與時間基準</h3><p>上游示範電池以 30 ms 為一個週期，從 20% 開始，首次觀察到 98% 以上便停充。上游設定範本缺少停充回覆等待值，此處假設 1 秒並向上取整。</p></div><div><h3>獨立驗證</h3><p>逐輪核對 930 次判斷和 171 筆示範數值，另測連線與逾時、12 組協定選擇、486 組電池與讀取條件，及 52 組重建配對。</p></div></div>'+
+ '<p class="footnote">上游先進入 CP C 再等鎖定，配對模型先等虛擬鎖定。示範電池目標電壓、預充及逾時規則也有差異。尚未執行整套 Python 對打、實體 PLC、憑證式即插即充或第三方互通測試。</p>'+
+ '<div class="links">上游依據 '+src('fsmPev.py','車端狀態機')+src('fsmEvse.py','樁端狀態機')+src('hardwareInterface.py','示範電池')+src('cableChecker.py','電纜檢查')+src('doc/pyPlc.ini.template','設定範本')+'</div>'+foot(2);
+ const sheet3=start(3,'工程樣板')+
+ '<h1>打樣前還有五項待確認</h1><p class="subtitle">EVCC 與 SECC 各自規劃板上 Linux、PLC、USB-C 供電和可換線束。目標是裝配完成後能獨立啟動，現有資料尚無法證明插電即可使用。</p>'+
+ '<div class="stamps"><span>兩張板的 KiCad 9.0.9 檢查</span><b>ERC 0 &nbsp; / &nbsp; DRC 0 &nbsp; / &nbsp; 未連接 0</b></div>'+
+ '<div class="listlines gates">'+$('gate-list').innerHTML+'</div>'+
+ '<div class="twins"><div><h3>控制導引與線束</h3><p>24 組 CP 與 30 組 PP 條件各跑兩套協定。720 組因 PP 未啟動配對，360 組因 CP 被阻擋，另 360 組正常結束。只包含離散模型讀值。</p></div><div><h3>供電預算</h3><p>兩板各取 5 種電源、5 種負載。625 種組合中，525 組電源條件不符，64 組負載超出範圍，36 組同時符合。數量不代表合格率。</p></div></div>'+
+ '<h2>取得首批低壓樣板後才能確認</h2><p>實際供電協商、冷啟動、溫升、系統更新與回復、兩端 PLC 對通，以及真實線束與導引波形。整機安全、電磁相容與第三方互通也需要獨立驗證。</p>'+
+ '<div class="banner caution"><b>暫緩打樣</b>　目前可進行電路及可製造性審查。兩路低壓訊號保持未接負載。請勿將這份設計用於真車、實際充電樁或高壓設備。</div>'+
+ '<div class="links">參考資料 <a href="https://chargebyte.com/assets/downloads/datasheet_plcstampmini2_rev13-2.pdf">PLC 模組資料表 §12.2</a><a href="https://webstore.iec.ch/en/publication/32973">IEC 61851-23</a><a href="https://webstore.iec.ch/en/publication/32582">IEC 61851-24</a><a href="https://www.ia.omron.com/product/cautions/36/safety_precautions.html">繼電器額定限制</a></div>'+foot(3);
+ put('paper',sheet1+sheet2+sheet3)
+}
+paper();
+</script>
+</body>
+</html>

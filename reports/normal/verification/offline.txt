@@ -1,0 +1,10 @@
+Isolated simulator: only loopback exists in the new network namespace
+Pilot B1  |  Offline EVCC + SECC  |  No connected devices
+Calculating both DC profiles and five virtual processing schedules ...
+DIN 70121 completed all processing schedules.
+ISO 15118-2 completed all processing schedules.
+Checking equipment, new pairs and low-voltage model inputs ...
+Export check passed: 10 CSV tables and 61036 individual meter readings.
+SUMMARY {"all_exi":588474,"all_readings":283066,"budget_within":36,"completed":28,"controlled_ends":26,"different_stages":2,"equipment":486,"exi":126678,"fresh_after":52,"peer_decodes":63389,"rail_held":64,"same_stages":18,"source_held":525,"source_turns":930}
+PASS. Report in new-report. Offline pairs only. Prototype release remains on hold.
+Compared all 13 files against the Windows, Linux and ARM64 summaries. Identical.

@@ -1,0 +1,3 @@
+AUTH  account_approved / scope_current / billing_agrees / audit_record
+PHYSICAL  independent_measurement / valid_record / physical_agreement / direction_authorized
+STOP  event_record / stop_acknowledged / independent_end_evidence / final_record_agrees

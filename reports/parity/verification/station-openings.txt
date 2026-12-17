@@ -1,0 +1,16 @@
+Fixed normal inputs. Reference fsmEvse.py at b94eac949cf80cbb359a5b02eb33b30b16479c9e, blob 2a6cfb3eea533d2f961819f6b6004493fe54b044.
+Reviewed normal lines 16-20, 41-50, 64-65, 74-109, 111-121, 123-142, 146-167, 171-191, 195-201.
+Normalized reviewed fragment SHA256 2c6da8e09ca5b829570335a5b0b5242d366e3513a1c6a21c9f30f02ffcc6b747.
+Four opening handlers only, enterState and isTooLong. Symbolic inputs, no full messages, no Python application.
+Static successful inputs. No hardware, transport, credentials, physical I/O or external communication.
+A response marker and the expected next state are both required. Arrival adds the fixed model delay.
+Virtual time 30 ms/tick. 4 offered orders x 12 x 12 = 576 station projections.
+Rust source package, one append-only observer to a scratch copy, all other inputs identical.
+Original compat.rs SHA256 6a0d8386bbf027f5e8f5bbca7cf991734674ff56cf35cf314daad8380b5b60d3
+Instrumented copy SHA256 3c00bb3b177cb5a3756735a0cb3fe5d7891451d633313652b1411b67374e7742
+Additional release test passed in isolated Linux x86-64. Separate from the 84 workspace tests.
+Timed prefix equality: 2 profiles x 144 timings x 11 scenarios x 4 turns = 12,672 confirmations.
+Rust prefix log SHA256 cc5227353f0faf5fdcd54009f07c3b47655cb04d00584243790ea5c49592a685
+All 88 nominal turns checked against reports/parity/turns.csv.
+Two combined orders compared for choice only against reports/normal/protocols.csv (station supports both).
+No repeated full mixed-offer session claim. Shared initial prefixes do not increase the trial count.

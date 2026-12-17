@@ -1,0 +1,113 @@
+QEMU 8.2.2, TCG, ARM64 virt (2x Cortex-A72, 768 MiB), no emulated NIC or attached host device.
+Selected STUDY lines from six consecutive starts with the same ext4 file image for each role.
+Each -9 stop is a host-initiated termination of this isolated simulation after its designated sync marker.
+Clean exits include an unmount. Separate read-only ext4 checks were performed on closed files.
+The same paired test applications run inside each guest. No peer-to-peer physical communication or hardware updater.
+[EVCC 1]
+STUDY BOOT EVCC cut-copy aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC cut-copy
+STUDY HALF 799980 of 1599960
+STUDY CUT copy
+
+[EVCC 2]
+STUDY BOOT EVCC recover aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC recover
+STUDY SELECT A incomplete-copy
+STUDY RUN ./A report-1
+STUDY CHECKED 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+STUDY CLEAN pending
+STUDY POWEROFF
+
+[EVCC 3]
+STUDY BOOT EVCC cut-trial aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC cut-trial
+STUDY CUT before-health
+
+[EVCC 4]
+STUDY BOOT EVCC fallback aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC fallback
+STUDY SELECT A no-confirmation
+STUDY RUN ./A report-2
+STUDY CHECKED 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+STUDY CLEAN previous
+STUDY POWEROFF
+
+[EVCC 5]
+STUDY BOOT EVCC test-again aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC test-again
+STUDY SELECT B new-request
+STUDY RUN ./B report-3
+STUDY CHECKED 19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6
+STUDY CUT after-confirmation
+
+[EVCC 6]
+STUDY BOOT EVCC cold aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN EVCC cold
+STUDY SELECT B confirmed
+STUDY READBACK 19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6
+STUDY CLEAN confirmed
+STUDY POWEROFF
+
+[EVCC offline read-only filesystem check, exit 0]
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+PILOTLAB: 41/16384 files (2.4% non-contiguous), 4360/16384 blocks
+
+[SECC 1]
+STUDY BOOT SECC cut-copy aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC cut-copy
+STUDY HALF 799980 of 1599960
+STUDY CUT copy
+
+[SECC 2]
+STUDY BOOT SECC recover aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC recover
+STUDY SELECT A incomplete-copy
+STUDY RUN ./A report-1
+STUDY CHECKED 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+STUDY CLEAN pending
+STUDY POWEROFF
+
+[SECC 3]
+STUDY BOOT SECC cut-trial aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC cut-trial
+STUDY CUT before-health
+
+[SECC 4]
+STUDY BOOT SECC fallback aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC fallback
+STUDY SELECT A no-confirmation
+STUDY RUN ./A report-2
+STUDY CHECKED 34b1d9e44d246a56f9d0be11ea5de051f59e6bee3c4a5a2b721b98c7641b902e
+STUDY CLEAN previous
+STUDY POWEROFF
+
+[SECC 5]
+STUDY BOOT SECC test-again aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC test-again
+STUDY SELECT B new-request
+STUDY RUN ./B report-3
+STUDY CHECKED 19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6
+STUDY CUT after-confirmation
+
+[SECC 6]
+STUDY BOOT SECC cold aarch64 6.12.117+deb13-arm64 lo
+STUDY BEGIN SECC cold
+STUDY SELECT B confirmed
+STUDY READBACK 19abe7c08aebcd803c166f3a4749a4dda89b6da437d4959b7e278cdcc64f4ec6
+STUDY CLEAN confirmed
+STUDY POWEROFF
+
+[SECC offline read-only filesystem check, exit 0]
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+PILOTLAB: 41/16384 files (2.4% non-contiguous), 4360/16384 blocks
+

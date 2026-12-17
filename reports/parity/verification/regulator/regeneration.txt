@@ -1,0 +1,8 @@
+
+running 2 tests
+test tests::nested_param_groups_keep_their_outer_delimiters ... ok
+test tests::prebiased_and_startup_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Regenerated and compared 33 circuit files and 33 .spiceinit files, plus normalized library by SHA-256 and byte equality. Fresh ngspice 42 calculation for a3 matched the original Rust CSV summary byte for byte.

@@ -1,0 +1,27 @@
+{
+  "connection_levels": [
+    5,
+    10,
+    15,
+    20,
+    50,
+    80,
+    100,
+    5,
+    10,
+    15,
+    20,
+    50,
+    80,
+    100,
+    5
+  ],
+  "first_timeout": {
+    "ChargeParameterDiscovery": 166,
+    "CableCheck": 991,
+    "PreCharge": 991,
+    "PowerDelivery": 199,
+    "CurrentDemand": 166,
+    "Other": 67
+  }
+}

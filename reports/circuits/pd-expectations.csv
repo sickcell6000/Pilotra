@@ -1,0 +1,6 @@
+source,profile_result
+5V-only,NO_MATCH
+weak-9V,NO_MATCH
+9V-3A,MATCH
+missing-9V,NO_MATCH
+9V-and-higher,MATCH

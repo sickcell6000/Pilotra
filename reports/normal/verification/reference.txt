@@ -1,0 +1,15 @@
+libcbv2g e837e14d24683f47dca77ac292cdb98d9436de36: all four size and alignment checks passed.
+Verified Fast: 131518 documents
+Verified Regular: 126678 documents
+Verified Moderate: 118006 documents
+Verified Busy: 99398 documents
+Verified Variable: 112874 documents
+Total 588474 EXI documents across 270 runs of the two profiles, including repeats
+test bench::reference::verify_all_exi_documents ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 46.73s
+test bench::tests::equipment_matrix_both_profiles ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 1.65s
+test bench::normal_tests::presence_and_pilot_cross_product ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 1.19s
+test bench::tests::half_mwh_rounds_up_once_at_readout ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.01s

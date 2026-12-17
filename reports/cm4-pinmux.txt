@@ -1,0 +1,23 @@
+CM4002016 | raspberrypi/firmware 65b6a5a78b5b8e9e9f1832ade0bb8749bca72c98 | static overlay test
+bcm2711-rpi-cm4.dtb: OK
+dwc2.dtbo: OK
+qca7000.dtbo: OK
+uart0.dtbo: OK
+/soc/spi@7e204000  status = okay
+/soc/spi@7e204000/spidev@0  status = disabled
+/soc/spi@7e204000/qca7000@0  compatible = qca,qca7000
+/soc/spi@7e204000/qca7000@0  status = okay
+/soc/spi@7e204000/qca7000@0  reg = 0
+/soc/spi@7e204000/qca7000@0  spi-max-frequency = 8000000
+/soc/spi@7e204000/qca7000@0  interrupts = 25 1
+/soc/spi@7e204000/qca7000@0  interrupt-parent = 7
+/soc/gpio@7e200000/spi0_pins  brcm,pins = 9 10 11
+/soc/gpio@7e200000/spi0_cs_pins  brcm,pins = 8 7
+/soc/gpio@7e200000/eth1_pins  brcm,pins = 25
+/soc/serial@7e201000  status = okay
+/soc/gpio@7e200000/uart0_ovl_pins  brcm,pins = 14 15
+/soc/gpio@7e200000/uart0_ovl_pins  brcm,function = 4
+/soc/usb@7e980000  dr_mode = peripheral
+/soc/usb@7e980000  status = okay
+No overlap in the enumerated assignments. GPIO23 is free for SECC reference readback and GPIO24 is reserved for modem reset.
+No conclusion on firmware execution, SPI timing, driver probe, modem interoperability, or physical USB enumeration.

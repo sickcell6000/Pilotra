@@ -1,0 +1,47 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+Archive integrity: 148 files in manifest. 32 power input files.
+sharing
+
+running 3 tests
+test tests::even_split_and_parallel_total ... ok
+test tests::equal_series_and_one_lower_contact_differ ... ok
+test tests::combinations_are_unique ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+study
+
+running 2 tests
+test tests::nested_param_groups_keep_their_outer_delimiters ... ok
+test tests::prebiased_and_startup_are_distinct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+buck-trace
+
+running 5 tests
+test settle::tests::crossing_after_window_ignored ... ok
+test settle::tests::recovered_duration_and_boundary ... ok
+test tests::an_interrupted_interval_is_never_accepted - should panic ... ok
+test tests::time_weighting_is_not_an_arithmetic_mean ... ok
+test tests::crossing_and_boundaries_use_interpolation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+budget
+
+running 3 tests
+test tests::margins_have_opposite_polarity ... ok
+test tests::repeated_key_rejected - should panic ... ok
+test tests::joins_require_exactly_one_match ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+running 1 test
+test power::study::endpoint_study::post_load_contacts ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.09s
+PASS 12 vendor choices / 8 unique inquiry drafts / 12 user-initiated copy, selection fallback and UTF-8 text export checks each.
+DOM test double only. No browser rendering, real clipboard, navigation or transmission.
+PASS 8 startup cases x 2 chart scales, 18 load waveforms, 432 budget rows, 4 contact choices, 14640 displayed bands and both comparison buttons.
+Static data and JS using DOM test doubles. No visual browser, device or external service test.
+All four recomputed CSVs (host, peripheral, endpoints and cross) are identical after extraction. Formatting and lint passed for the four standalone tools.

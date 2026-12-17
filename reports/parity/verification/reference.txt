@@ -1,0 +1,25 @@
+x86_64 Linux offline. Rust + independently built C library. Counts include repeated documents. Sets overlap.
+libcbv2g e837e14d24683f47dca77ac292cdb98d9436de36: all four size and alignment checks passed.
+Total 3720 compatibility EXI documents across 22 runs
+test bench::reference::verify_source_compatibility ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.62s
+Total 430076 EXI documents across 3168 survey sessions, including repeats
+test bench::session::compat::regressions::varied_delivery_times_match_the_independent_projection ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 56.29s
+Total 14880 EXI documents across 88 survey sessions, including repeats
+test bench::session::compat::readings::variation_preserves_decisions_and_virtual_energy ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 2.12s
+Verified Fast: 131518 documents
+Verified Regular: 126678 documents
+Verified Moderate: 118006 documents
+Verified Busy: 99398 documents
+Verified Variable: 112874 documents
+Total 588474 EXI documents across 270 runs of the two profiles, including repeats
+test bench::reference::verify_all_exi_documents ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 85.06s
+test bench::tests::equipment_matrix_both_profiles ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 3.21s
+test bench::normal_tests::presence_and_pilot_cross_product ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 3.26s
+test bench::tests::half_mwh_rounds_up_once_at_readout ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.02s

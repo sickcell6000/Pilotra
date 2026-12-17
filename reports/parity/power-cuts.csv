@@ -1,0 +1,17 @@
+role,bank,transaction,cut_points,previous,pending_first_trial,confirmed,rejected
+EVCC,A-B,payload,97,97,0,0,0
+EVCC,A-B,pending,97,96,1,0,0
+EVCC,A-B,trying,97,92,5,0,0
+EVCC,A-B,confirmed,97,96,0,1,0
+EVCC,B-A,payload,97,97,0,0,0
+EVCC,B-A,pending,97,96,1,0,0
+EVCC,B-A,trying,97,92,5,0,0
+EVCC,B-A,confirmed,97,96,0,1,0
+SECC,A-B,payload,97,97,0,0,0
+SECC,A-B,pending,97,96,1,0,0
+SECC,A-B,trying,97,92,5,0,0
+SECC,A-B,confirmed,97,96,0,1,0
+SECC,B-A,payload,97,97,0,0,0
+SECC,B-A,pending,97,96,1,0,0
+SECC,B-A,trying,97,92,5,0,0
+SECC,B-A,confirmed,97,96,0,1,0

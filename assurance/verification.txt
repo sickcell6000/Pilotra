@@ -1,0 +1,19 @@
+Pilot B1 / independent evidence review / 2026-12-15
+Status: ENGINEERING HOLD
+
+Document reviewer only. No devices, charging protocol, payments, identities or operational input.
+Compiler: rustc 1.100.1 / Cargo 1.100.1
+Dependencies: standard library
+Linux x86_64 musl, debug: 8 unit tests passed / 0 failed
+Linux x86_64 musl, optimized: 8 unit tests passed / 0 failed
+Offline Rust format check: passed
+Clippy, all targets of standalone package, warnings denied: passed
+Linux debug, Linux optimized, Windows x86_64 GNU optimized: matching CSV and item headings
+SHA-256 examples.csv: 2752b898fe333382a50812be24bf45d8c898d1e6e857e4fa109b56637e4c91a7
+Independent comparison against ternary Cartesian product: 243 / 243
+One topic: 81 distinct combinations, 15 insufficient / 65 conflict / 1 consistent
+HTML to CSV match: 243 / 243 records, including all four evidence items and disposition
+Chromium 145: standalone offline page, keyboard, navigation, no layout overflow at 320 to 1366 px
+PDF: 3 A4 pages, selectable Chinese text, three USENIX links
+
+These counts apply only to the standalone document review. No safety function, vehicle or charging station was evaluated.

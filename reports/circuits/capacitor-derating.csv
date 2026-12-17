@@ -1,0 +1,9 @@
+fraction_retained,input_uF,output_uF,input_at_least_20u,output_at_least_35u
+0.2,13.200,28.200,false,false
+0.25,16.500,35.250,false,true
+0.3,19.800,42.300,false,true
+0.35,23.100,49.350,true,true
+0.4,26.400,56.400,true,true
+0.5,33.000,70.500,true,true
+0.7,46.200,98.700,true,true
+1,66.000,141.000,true,true

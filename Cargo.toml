@@ -1,0 +1,17 @@
+[workspace]
+resolver="2"
+members=["bench","sense","model","pico"]
+default-members=["bench","sense","model"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[profile.release]
+opt-level="s"
+debug=0
+panic="abort"
+
+[profile.release.package.pilot-b1-bench]
+opt-level=3

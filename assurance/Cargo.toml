@@ -1,0 +1,8 @@
+[package]
+name="pilot-evidence-review"
+description="Illustrative offline document review, no device integration"
+version="0.1.0"
+edition="2021"
+publish=false
+
+[workspace]

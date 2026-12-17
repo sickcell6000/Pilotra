@@ -1,0 +1,5 @@
+setting,nominal_mV,min_1pct_mV,max_1pct_mV,band_low_mV,band_high_mV
+MIN_9V,540.98,532.00,550.09,249,786
+MAX_9V,540.98,532.00,550.09,249,786
+COARSE_3A,1650.00,1633.50,1666.50,1348,1920
+FINE_0A,0.00,0.00,0.00,0,248

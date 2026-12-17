@@ -1,0 +1,21 @@
+[package]
+name = "pilot-b1-pico"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+pilot-b1-sense = { path = "../sense" }
+rp-pico = "0.9.0"
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+embedded-hal = "1.0"
+embedded-hal-02 = { package="embedded-hal",version="0.2.7",features=["unproven"] }
+fugit = "0.3"
+nb = "1"
+
+[[bin]]
+name = "pilot-b1-pico"
+path = "src/main.rs"
+test = false
+bench = false

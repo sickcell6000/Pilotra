@@ -1,0 +1,6 @@
+﻿a,b,box_gap_mm,common_volume_mm3,intersection_evaluated,result
+J1,PCB,0.0,0.0,1,OK
+J3,PCB,0.0,0.00060579,1,PTH_SQUARE_CHECK_FIT
+J4,PCB,0.0,0.06295925,1,PTH_BENT_CHECK_FIT
+JP1,PCB,0.0,0.0,1,OK
+PCB,PS2,0.0,0.0,1,OK

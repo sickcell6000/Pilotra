@@ -1,0 +1,18 @@
+Offline host arrival matrix. No physical outputs. All times are virtual unless noted.
+Full matrix hash: lines beginning with HOST, in emitted order, UTF-8, one LF per line.
+Full 518400 rows SHA-256 04d68efd76828be3ed197724121e00cda800bb654327599bb762436589107e60.
+Controls and boundary subset 18960 rows SHA-256 4c19c2157adc46fed7988be236faebb28e9f929f6b6dea34941427dd5fd16dc1.
+All boundary rows also match the full sweep, including their reported turn and document counts.
+4608 groups independently reconstructed in Rust and from the raw logs using baseline per-case CSV timings. All arrival tuples present once per group.
+Summary files from the earlier test harness and the current observer-summary tool were byte-equal. The table uses the current tool.
+This is a fixed set of timing assumptions. It gives no frequency estimate, live protocol or connector acceptance.
+Condition examples for the offline model (role groups are virtual, times in ms):
+HOST,din,Demo,C_fixed,1,1,2,5,1,3,60,30,90,14640,93,186,true,AccuFull,1,NOT_VERIFIED
+HOST,din,Demo,C_new_lock,1,1,7,8,1,2,0,0,210,14760,93,186,true,AccuFull,0,NOT_VERIFIED
+HOST,din,Demo,C_new_lock,1,1,7,9,1,3,30,30,240,14790,93,186,true,AccuFull,1,NOT_VERIFIED
+HOST,din,Demo,C_new_lock,1,1,8,7,1,2,0,0,240,14790,93,186,true,AccuFull,0,NOT_VERIFIED
+Prototype test harness:
+test bench::session::compat::sampled::delivery::delivery_full ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 3285.58s
+test bench::session::compat::sampled::delivery::delivery_edges ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 67 filtered out; finished in 135.50s

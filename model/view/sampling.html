@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pilot B1　車樁回報時間對照</title>
+<style>
+:root{--ink:#123345;--mute:#495f69;--teal:#006452;--line:#c8d6d8;--mint:#e0f2ec;--amber:#943908;--paper:#fff;--bg:#f2f6f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1160px,94%);margin:auto}
+h1,h2,h3,p{margin:0}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast{display:flex;gap:.8em;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-weight:650;font-size:14px}
+.brand{font:700 16px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.09em;display:flex;align-items:center;gap:.65em}
+.mark{color:var(--teal);flex-shrink:0}
+.status{font-size:14px;color:var(--amber);font-weight:750}
+h1{font-size:clamp(27px,3.2vw,44px);line-height:1.35;letter-spacing:-.02em}
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:26px 0 25px;align-items:center}
+.lead p,.note,footer{color:var(--mute);font-size:15px}
+main{padding:24px 0 8px}
+input,button,select{font:inherit;touch-action:manipulation}
+button,select{min-height:43px;padding:7px 12px;border-radius:6px;border:1px solid #819c9f;background:#fff;color:var(--ink);cursor:pointer;line-height:1.5}
+button{font-weight:650;font-size:15px}
+button:hover,button:focus-visible{color:var(--teal);background:var(--mint);border-color:var(--teal)}
+:focus-visible{outline:3px solid #1473d5;outline-offset:4px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:22px}
+.controls label{display:grid;gap:5px;font-size:14px;font-weight:700;color:var(--mute)}
+select{color:var(--ink);font-size:16px;font-weight:500;max-width:100%}
+.controls label:nth-child(2){flex:1;min-width:min(205px,100%)}
+.buttons{display:flex;flex-wrap:wrap;gap:9px}
+.result{background:var(--ink);color:white;border-radius:12px;overflow:hidden}
+.columns{display:grid;grid-template-columns:.86fr .85fr 1.45fr;align-items:start}
+.cell{padding:21px 25px}
+.cell+.cell{border-left:1px solid #436070}
+.cell h2,.cell .sub{font-weight:600;color:#c9dce3;font-size:14px}
+.cell strong{display:block;margin:7px 0 6px;font-size:clamp(23px,2.35vw,32px);line-height:1.35}
+.cell .num{color:#98f4ce;white-space:nowrap}
+.minor{background:#20475a;padding:14px 25px;font-size:15px}
+#old.bad{color:#ffcc87}
+.fighead{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap;margin:24px 0 12px}
+h2{font-size:21px;line-height:1.5}
+.key{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.dot,.stroke{width:11px;height:11px;background:var(--teal);border-radius:6px;display:inline-block;margin-right:5px}
+.stroke{width:3px;height:14px;border-radius:0;background:var(--ink);vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.plot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:white;padding:20px clamp(16px,1.75vw,26px)}
+.plot h3{font-size:19px;display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+.phase{color:var(--teal);font-family:ui-monospace,Consolas,monospace}
+.plot .note{margin-top:.3em;min-height:3.35em}
+.plot .note.resultnote{margin-top:.7em;background:var(--bg);color:var(--ink);padding:10px 14px;min-height:5em}
+.rail{margin-top:13px;padding:12px 0 2px;border-top:1px solid #dce5e6}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.row b{font-size:16px}
+.row span{font-weight:650;color:var(--teal)}
+.chart,.ticks{position:relative;margin:0 12px}
+.chart{height:24px;background:linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid var(--line);margin-top:10px}
+.chart:before,.fill{content:"";position:absolute;left:0;right:0;height:4px;top:10px;background:#dbe5e3}
+.fill{background:#238976;right:auto;width:var(--actual)}
+.fill:after{content:"";position:absolute;right:-6px;top:-4px;background:var(--teal);width:12px;height:12px;border-radius:50%}
+.line{position:absolute;left:var(--tick);height:22px;top:1px;border-left:3px solid var(--ink)}
+.ticks{font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--mute);display:flex;justify-content:space-between}
+.ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.slide{display:grid;grid-template-columns:72px minmax(45px,1fr) 45px;align-items:center;gap:9px;margin-top:5px;color:var(--mute);font-size:14px}
+.slide b{text-align:right;font-weight:600;white-space:nowrap}
+input[type=range]{accent-color:var(--teal);width:100%;margin:0;min-height:32px;cursor:pointer;touch-action:pan-y}
+.context{margin-top:12px}
+.evidence{padding:18px 0;border-top:1px solid var(--line);margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.evidence h3{margin-bottom:.35em;font-size:16px}
+.evidence p{font-size:15px;color:var(--mute)}
+footer{padding:0 0 26px}
+footer p{border-left:3px solid var(--amber);padding-left:13px}
+@media(max-width:1040px){
+.lead{grid-template-columns:1fr;gap:8px}.controls{gap:12px}.controls .buttons{width:100%}
+.cell{padding:16px}.row{align-items:start;flex-direction:column;gap:0}.row span{font-size:15px}
+}
+@media(max-width:805px){
+.two,.evidence{grid-template-columns:1fr}.columns{grid-template-columns:1fr 1fr}
+.cell:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid #436070}
+.cell strong{font-size:22px}.mast{flex-wrap:wrap}.lead{padding:15px 0}.row{flex-direction:row;align-items:center}
+.cell{padding:14px}.minor{padding:13px 14px}.plot .note,.plot .note.resultnote{min-height:0}
+.wrap{width:92%}.controls label,.controls label:nth-child(2){flex:1 1 132px;min-width:0}
+.controls label:nth-child(2){order:1;flex-basis:100%}.buttons{order:2}
+.evidence{gap:15px}.brand{font-size:14px}.fighead{gap:.45em}.status{font-size:13px}
+}
+@media(max-width:415px){.row{flex-direction:column;align-items:start}.cell strong{font-size:20px}.cell{padding:12px}.cell .sub{font-size:13px}.buttons button{font-size:14px;padding:7px 9px}}
+@media print{body{background:#fff;color:#111}.wrap{width:100%}.buttons,input[type=range]{display:none}.result,.minor,.cell .num,.cell .sub,.cell h2,#old.bad{color:#111;background:#fff}.result,.cell,.plot{border:1px solid #999}.two{grid-template-columns:1fr 1fr}.plot,.result,.evidence{break-inside:avoid}.chart,.fill,.line{print-color-adjust:exact}.slide b{grid-column:3}main{padding-top:10px}.plot{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="mast"><div class="brand"><svg class="mark" width="49" height="24" viewBox="0 0 49 24" fill="none" aria-hidden="true"><path d="M1 20H8V4H19V20H30V4H41V20H48" stroke="currentColor" stroke-width="3"/></svg>PILOT B1　/　回報時序</div><span class="status">HOLD　僅離線驗證</span></div>
+<div class="lead"><h1>等到感測回報，<br>充電流程多花多久？</h1><p>車端與樁端各有自己的取樣時鐘。拖動取樣偏移，比較第一筆 CP 回報和 30 ms 處理節拍。下方讀取已完成的 Rust 配對測試，不會接觸實體設備。</p></div>
+</div>
+</header>
+<main class="wrap">
+<noscript>請啟用本機 JavaScript 查看資料。完整對照請見 TIMING.md 與 pairs-nominal.csv。</noscript>
+<div class="controls">
+<label for="profile">通訊流程<select id="profile"><option value="din">DIN 70121</option><option value="iso2">ISO 15118-2</option></select></label>
+<label for="example">充電情境<select id="example"><option value="Demo">達到範例電量</option><option value="DriverStop">車端主動停充</option><option value="StationStop">樁端要求停機</option><option value="WaitForReady">較晚就緒</option><option value="LastReady">最後一次就緒</option><option value="WaitForUserExpired">等待授權逾期</option><option value="WaitForParamsExpired">等待參數逾期</option><option value="WaitForCableExpired">線纜檢查逾期</option><option value="WaitForLockExpired">等待鎖定逾期</option><option value="WaitForInletExpired">預充逾期</option><option value="WaitForClosureExpired">等待閉合逾期</option></select></label>
+<label for="locked">鎖定回報<select id="locked"><option value="fresh">C 後才收到</option><option value="fixed">原本已鎖定</option></select></label>
+<label for="plug">虛擬線束<select id="plug"><option value="Ccs1">CCS1</option><option value="Ccs2">CCS2</option></select></label>
+<div class="buttons"><button type="button" id="reproduce">重現過早檢查</button><button type="button" id="early">較早收到回報</button></div>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div class="columns">
+<div class="cell"><h2>原流程應用時間</h2><strong id="baseline">—</strong><p class="sub">假設立即取得導引狀態</p></div>
+<div class="cell"><h2>等候回報後</h2><strong id="waited" class="num">—</strong><p id="increase" class="sub"></p></div>
+<div class="cell"><h2>只在進入 C 時等待的對照組</h2><strong id="old">—</strong><p id="contrast" class="sub"></p></div>
+</div>
+<p id="verdict" class="minor"></p>
+</div>
+<div class="fighead"><h2>從 CP 狀態改變開始計時</h2><div class="key"><span><i class="dot"></i>模擬器交出第一份新回報</span><span><i class="stroke"></i>控制程式可讀到的節拍</span></div></div>
+<div class="two">
+<section class="plot"><h3><span class="phase">B → C</span>線纜檢查</h3><p class="note">模型在第 30 ms 處理鎖定。車端等到 C 通過判讀，樁端也要收到自己的 C 才能回覆。</p>
+<div class="rail">
+<div class="row"><b>車端 EVCC</b><span id="ec-time"></span></div>
+<div class="chart" id="ec-bar" aria-hidden="true"><i class="fill"></i><i class="line"></i></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span id="ec-x1">30</span><span id="ec-x2">60</span><span id="ec-x3">90</span><span id="ec-x4">120</span></div>
+<label class="slide" for="ec">取樣偏移<input type="range" id="ec" aria-label="車端 EVCC B → C 取樣偏移，單位為毫秒" min="0" max="49" step="1" value="31" aria-describedby="ec-time"><b id="ec-offset"></b></label>
+</div>
+<div class="rail">
+<div class="row"><b>樁端 SECC</b><span id="sc-time"></span></div>
+<div class="chart" id="sc-bar" aria-hidden="true"><i class="fill"></i><i class="line"></i></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span id="sc-x1">30</span><span id="sc-x2">60</span><span id="sc-x3">90</span><span id="sc-x4">120</span></div>
+<label class="slide" for="sc">取樣偏移<input type="range" id="sc" aria-label="樁端 SECC B → C 取樣偏移，單位為毫秒" min="0" max="49" step="1" value="11" aria-describedby="sc-time"><b id="sc-offset"></b></label>
+</div><p class="note resultnote" id="result-c"></p></section>
+<section class="plot"><h3><span class="phase">C → B</span>停充與焊死偵測</h3><p class="note">正常停充先在模型內標記斷開，接著等到車端收到 B，再送出 WeldingDetection。</p>
+<div class="rail">
+<div class="row"><b>車端 EVCC</b><span id="eb-time"></span></div>
+<div class="chart" id="eb-bar" aria-hidden="true"><i class="fill"></i><i class="line"></i></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span id="eb-x1">30</span><span id="eb-x2">60</span><span id="eb-x3">90</span><span id="eb-x4">120</span></div>
+<label class="slide" for="eb">取樣偏移<input type="range" id="eb" aria-label="車端 EVCC C → B 取樣偏移，單位為毫秒" min="0" max="49" step="1" value="31" aria-describedby="eb-time"><b id="eb-offset"></b></label>
+</div>
+<div class="rail">
+<div class="row"><b>樁端 SECC</b><span id="sb-time"></span></div>
+<div class="chart" id="sb-bar" aria-hidden="true"><i class="fill"></i><i class="line"></i></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span id="sb-x1">30</span><span id="sb-x2">60</span><span id="sb-x3">90</span><span id="sb-x4">120</span></div>
+<label class="slide" for="sb">取樣偏移<input type="range" id="sb" aria-label="樁端 SECC C → B 取樣偏移，單位為毫秒" min="0" max="49" step="1" value="0" aria-describedby="sb-time"><b id="sb-offset"></b></label>
+</div><p class="note resultnote" id="result-b"></p></section>
+
+</div>
+<p class="context note" id="source-note"></p>
+<p class="context note">進入 C 與回到 B 分開計時。圖中刻度單位為毫秒。偏移指輸入在 50 ms 取樣週期中的相對位置。四個偏移可以獨立組合，用來檢查等待時間的不同搭配。圖上的兩次轉換是獨立片段，無法據此推算真車的充電時間。</p>
+<section class="evidence" aria-label="從哪裡取得數字">
+<div><h3>兩批各 200 組虛擬量測</h3><p>兩種線束、兩端各掃 50 個整毫秒位置。Rust 判讀合計 4,000 筆回報。原已鎖定時，C 回報需 49.24–98.28 ms。若鎖定訊號在 C 之後 30 ms 才改變，三筆穩定回報通過判讀時已過 180.32–229.36 ms。</p></div>
+<div><h3>兩組配對試驗</h3><p>每個傳輸方向耗時 30 ms。原本已鎖定的試驗跑 792 組。另對會取得鎖定的 8 種情境測 256 組。兩批只有進入正常停充的流程才另跑過早檢查對照。</p></div>
+<div><h3>什麼還沒驗證</h3><p>虛擬輸出關閉與實體斷開是兩件事。正常收尾最後讀到的模擬值仍是 230 V。未驗證實體電壓消退、接點、串列傳輸、Linux 排程或 PLC。</p></div>
+</section>
+</main>
+<footer class="wrap"><p>2026-12-15　所有讀值來自固定的離線模型。尚未通過打樣審查。請勿用本頁作為送電或解鎖依據。</p></footer>
+<script id="measurements" type="application/json">{"points":{"Ccs1":{"ec":[[90243264,4],[89243264,3],[88243264,3],[87243264,3],[86243264,3],[85243264,3],[84243264,3],[83243264,3],[82243264,3],[81243264,3],[80243264,3],[79243264,3],[78243264,3],[77243264,3],[76243264,3],[75243264,3],[74243264,3],[73243264,3],[72243264,3],[71243264,3],[70243264,3],[69243264,3],[68243264,3],[67243264,3],[66243264,3],[65243264,3],[64243264,3],[63243264,3],[62243264,3],[61243264,3],[60243264,3],[59243264,2],[58243264,2],[57243264,2],[56243264,2],[55243264,2],[54243264,2],[53243264,2],[52243264,2],[51243264,2],[50243264,2],[49243264,2],[98283568,4],[97283568,4],[96283568,4],[95283568,4],[94283568,4],[93283568,4],[92283568,4],[91283568,4]],"sc":[[90243184,4],[89243184,3],[88243184,3],[87243184,3],[86243184,3],[85243184,3],[84243184,3],[83243184,3],[82243184,3],[81243184,3],[80243184,3],[79243184,3],[78243184,3],[77243184,3],[76243184,3],[75243184,3],[74243184,3],[73243184,3],[72243184,3],[71243184,3],[70243184,3],[69243184,3],[68243184,3],[67243184,3],[66243184,3],[65243184,3],[64243184,3],[63243184,3],[62243184,3],[61243184,3],[60243184,3],[59243184,2],[58243184,2],[57243184,2],[56243184,2],[55243184,2],[54243184,2],[53243184,2],[52243184,2],[51243184,2],[50243184,2],[49243184,2],[98283472,4],[97283472,4],[96283472,4],[95283472,4],[94283472,4],[93283472,4],[92283472,4],[91283472,4]],"eb":[[40323872,2],[39323872,2],[38323872,2],[37323872,2],[36323872,2],[35323872,2],[34323872,2],[33323872,2],[32323872,2],[31323872,2],[30323872,2],[29323872,1],[28323872,1],[27323872,1],[26323872,1],[25323872,1],[24323872,1],[23323872,1],[22323872,1],[21323872,1],[20323872,1],[19323872,1],[18323872,1],[17323872,1],[16323872,1],[15323872,1],[14323872,1],[13323872,1],[12323872,1],[11323872,1],[10323872,1],[9323872,1],[8323872,1],[7323872,1],[6323872,1],[5323872,1],[4323872,1],[3323872,1],[2323872,1],[1323872,1],[323872,1],[49364176,2],[48364176,2],[47364176,2],[46364176,2],[45364176,2],[44364176,2],[43364176,2],[42364176,2],[41364176,2]],"sb":[[40323760,2],[39323760,2],[38323760,2],[37323760,2],[36323760,2],[35323760,2],[34323760,2],[33323760,2],[32323760,2],[31323760,2],[30323760,2],[29323760,1],[28323760,1],[27323760,1],[26323760,1],[25323760,1],[24323760,1],[23323760,1],[22323760,1],[21323760,1],[20323760,1],[19323760,1],[18323760,1],[17323760,1],[16323760,1],[15323760,1],[14323760,1],[13323760,1],[12323760,1],[11323760,1],[10323760,1],[9323760,1],[8323760,1],[7323760,1],[6323760,1],[5323760,1],[4323760,1],[3323760,1],[2323760,1],[1323760,1],[323760,1],[49364048,2],[48364048,2],[47364048,2],[46364048,2],[45364048,2],[44364048,2],[43364048,2],[42364048,2],[41364048,2]]},"Ccs2":{"ec":[[90243264,4],[89243264,3],[88243264,3],[87243264,3],[86243264,3],[85243264,3],[84243264,3],[83243264,3],[82243264,3],[81243264,3],[80243264,3],[79243264,3],[78243264,3],[77243264,3],[76243264,3],[75243264,3],[74243264,3],[73243264,3],[72243264,3],[71243264,3],[70243264,3],[69243264,3],[68243264,3],[67243264,3],[66243264,3],[65243264,3],[64243264,3],[63243264,3],[62243264,3],[61243264,3],[60243264,3],[59243264,2],[58243264,2],[57243264,2],[56243264,2],[55243264,2],[54243264,2],[53243264,2],[52243264,2],[51243264,2],[50243264,2],[49243264,2],[98283568,4],[97283568,4],[96283568,4],[95283568,4],[94283568,4],[93283568,4],[92283568,4],[91283568,4]],"sc":[[90243184,4],[89243184,3],[88243184,3],[87243184,3],[86243184,3],[85243184,3],[84243184,3],[83243184,3],[82243184,3],[81243184,3],[80243184,3],[79243184,3],[78243184,3],[77243184,3],[76243184,3],[75243184,3],[74243184,3],[73243184,3],[72243184,3],[71243184,3],[70243184,3],[69243184,3],[68243184,3],[67243184,3],[66243184,3],[65243184,3],[64243184,3],[63243184,3],[62243184,3],[61243184,3],[60243184,3],[59243184,2],[58243184,2],[57243184,2],[56243184,2],[55243184,2],[54243184,2],[53243184,2],[52243184,2],[51243184,2],[50243184,2],[49243184,2],[98283472,4],[97283472,4],[96283472,4],[95283472,4],[94283472,4],[93283472,4],[92283472,4],[91283472,4]],"eb":[[40323872,2],[39323872,2],[38323872,2],[37323872,2],[36323872,2],[35323872,2],[34323872,2],[33323872,2],[32323872,2],[31323872,2],[30323872,2],[29323872,1],[28323872,1],[27323872,1],[26323872,1],[25323872,1],[24323872,1],[23323872,1],[22323872,1],[21323872,1],[20323872,1],[19323872,1],[18323872,1],[17323872,1],[16323872,1],[15323872,1],[14323872,1],[13323872,1],[12323872,1],[11323872,1],[10323872,1],[9323872,1],[8323872,1],[7323872,1],[6323872,1],[5323872,1],[4323872,1],[3323872,1],[2323872,1],[1323872,1],[323872,1],[49364176,2],[48364176,2],[47364176,2],[46364176,2],[45364176,2],[44364176,2],[43364176,2],[42364176,2],[41364176,2]],"sb":[[40323760,2],[39323760,2],[38323760,2],[37323760,2],[36323760,2],[35323760,2],[34323760,2],[33323760,2],[32323760,2],[31323760,2],[30323760,2],[29323760,1],[28323760,1],[27323760,1],[26323760,1],[25323760,1],[24323760,1],[23323760,1],[22323760,1],[21323760,1],[20323760,1],[19323760,1],[18323760,1],[17323760,1],[16323760,1],[15323760,1],[14323760,1],[13323760,1],[12323760,1],[11323760,1],[10323760,1],[9323760,1],[8323760,1],[7323760,1],[6323760,1],[5323760,1],[4323760,1],[3323760,1],[2323760,1],[1323760,1],[323760,1],[49364048,2],[48364048,2],[47364048,2],[46364048,2],[45364048,2],[44364048,2],[43364048,2],[42364048,2],[41364048,2]]}},"pairs":@@OBSERVED@@,"fresh":{"Ccs1":{"ec":[[190323904,7],[189323904,7],[188323904,7],[187323904,7],[186323904,7],[185323904,7],[184323904,7],[183323904,7],[182323904,7],[181323904,7],[180323904,7],[229364208,8],[228364208,8],[227364208,8],[226364208,8],[225364208,8],[224364208,8],[223364208,8],[222364208,8],[221364208,8],[220364208,8],[219364208,8],[218364208,8],[217364208,8],[216364208,8],[215364208,8],[214364208,8],[213364208,8],[212364208,8],[211364208,8],[210364208,8],[209364208,7],[208364208,7],[207364208,7],[206364208,7],[205364208,7],[204364208,7],[203364208,7],[202364208,7],[201364208,7],[200364208,7],[199364208,7],[198364208,7],[197364208,7],[196364208,7],[195364208,7],[194364208,7],[193364208,7],[192364208,7],[191364208,7]],"sc":[[190323792,7],[189323792,7],[188323792,7],[187323792,7],[186323792,7],[185323792,7],[184323792,7],[183323792,7],[182323792,7],[181323792,7],[180323792,7],[229364080,8],[228364080,8],[227364080,8],[226364080,8],[225364080,8],[224364080,8],[223364080,8],[222364080,8],[221364080,8],[220364080,8],[219364080,8],[218364080,8],[217364080,8],[216364080,8],[215364080,8],[214364080,8],[213364080,8],[212364080,8],[211364080,8],[210364080,8],[209364080,7],[208364080,7],[207364080,7],[206364080,7],[205364080,7],[204364080,7],[203364080,7],[202364080,7],[201364080,7],[200364080,7],[199364080,7],[198364080,7],[197364080,7],[196364080,7],[195364080,7],[194364080,7],[193364080,7],[192364080,7],[191364080,7]]},"Ccs2":{"ec":[[190323904,7],[189323904,7],[188323904,7],[187323904,7],[186323904,7],[185323904,7],[184323904,7],[183323904,7],[182323904,7],[181323904,7],[180323904,7],[229364208,8],[228364208,8],[227364208,8],[226364208,8],[225364208,8],[224364208,8],[223364208,8],[222364208,8],[221364208,8],[220364208,8],[219364208,8],[218364208,8],[217364208,8],[216364208,8],[215364208,8],[214364208,8],[213364208,8],[212364208,8],[211364208,8],[210364208,8],[209364208,7],[208364208,7],[207364208,7],[206364208,7],[205364208,7],[204364208,7],[203364208,7],[202364208,7],[201364208,7],[200364208,7],[199364208,7],[198364208,7],[197364208,7],[196364208,7],[195364208,7],[194364208,7],[193364208,7],[192364208,7],[191364208,7]],"sc":[[190323792,7],[189323792,7],[188323792,7],[187323792,7],[186323792,7],[185323792,7],[184323792,7],[183323792,7],[182323792,7],[181323792,7],[180323792,7],[229364080,8],[228364080,8],[227364080,8],[226364080,8],[225364080,8],[224364080,8],[223364080,8],[222364080,8],[221364080,8],[220364080,8],[219364080,8],[218364080,8],[217364080,8],[216364080,8],[215364080,8],[214364080,8],[213364080,8],[212364080,8],[211364080,8],[210364080,8],[209364080,7],[208364080,7],[207364080,7],[206364080,7],[205364080,7],[204364080,7],[203364080,7],[202364080,7],[201364080,7],[200364080,7],[199364080,7],[198364080,7],[197364080,7],[196364080,7],[195364080,7],[194364080,7],[193364080,7],[192364080,7],[191364080,7]]}},"lockCases":["Demo","DriverStop","LastReady","StationStop","WaitForCableExpired","WaitForClosureExpired","WaitForInletExpired","WaitForReady"]}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {points,pairs,fresh,lockCases}=JSON.parse(el('measurements').textContent);
+const seconds=v=>(v/1000).toFixed(2)+' 秒';
+const ids=['ec','sc','eb','sb'];
+const text=(id,v)=>{el(id).textContent=v;};
+const reasons={AccuFull:'達到範例電量',UserRequested:'車端要求停止',StationRequested:'樁端回報停機',PollBudget:'超出輪詢次數',Lock:'未取得鎖定回報',Precharge:'預充等待逾期',Closure:'閉合等待逾期'};
+function paint(){
+ const possible=lockCases.includes(el('example').value);
+ el('locked').disabled=!possible;
+ const changed=possible&&el('locked').value==='fresh';
+ text('source-note',!possible?'此案例未取得鎖定。鎖定選單不適用，圖上改用固定輸入示例，流程結果取自原保護案例。':changed?'進入 C 後第 30 ms 更動鎖定訊號。跨過變化的那一筆不採用，再等待三筆穩定回報。回到 B 時，維持已鎖定的輸入。':'原本已鎖定的測試只改變 CP 波形。模型中的機械鎖定事件仍在第 30 ms 發生。');
+ const [ec,sc,eb,sb]=ids.map(id=>{
+    const k=Number(el(id).value);
+    const long=changed&&id[1]==='c';
+    const [ns,tick]=(long?fresh:points)[el('plug').value][id][k];
+    if(id[1]==='c')for(let x=1;x<=4;x++)text(id+'-x'+x,x*(long?60:30));
+    text(id+'-offset',k+' ms');
+    text(id+'-time',(ns/1000000).toFixed(3)+' ms　→　'+tick*30+' ms');
+    const chart=el(id+'-bar');
+    chart.style.setProperty('--actual',(ns/(long?2400000:1200000))+'%');
+    chart.style.setProperty('--tick',(tick*(long?12.5:25))+'%');
+    return tick;
+ });
+ const row=pairs[[el('profile').value,el('example').value,ec,sc,eb,sb].join('/')];
+ if(!row)throw new Error('No paired simulation');
+ const [before,after,more,held,rejected,turns,reason,energy,ordinary,locked]=row;
+ text('baseline',seconds(before));text('waited',seconds(after));text('increase',more===0?'應用時間相同':'多等 '+more+' ms');
+ text('old',!ordinary?'未進入正常停充':rejected?'檢查被拒絕':'檢查獲接受');
+ el('old').classList.toggle('bad',Boolean(rejected));
+ text('contrast',!ordinary?'保護情境只驗證原本的收尾決策。':rejected?'第 30 ms 收到檢查，樁端的 B 回報第 60 ms 才可讀。':'第 30 ms 處理檢查時，樁端已可讀到 B。');
+ text('verdict',(ordinary?'等候後正常完成':'按預期保護收尾')+'　·　'+reasons[reason]+'　·　'+turns+' 輪問答　·　虛擬電量 '+(energy/1000).toFixed(3)+' Wh');
+ text('result-c',locked?'第 '+ec*30+' ms 車端發問，第 '+(ec+1)*30+' ms 抵達樁端。'+(held?'樁端多等 30 ms 才回覆。':'樁端已讀到 C，當下即可回覆。'):'本例沒有進入線纜檢查。以上只展示固定片段。');
+ text('result-b',ordinary?'模型於第 0 ms 標記斷開。等車端收到 B 後，第 '+eb*30+' ms 才送出焊死偵測，第 '+(eb+1)*30+' ms 樁端處理。':'本例走保護收尾，沒有正常停充的焊死偵測對照。上圖只展示量測延遲。');
+}
+function preset(reject){
+ el('example').value='Demo';
+ ids.forEach(id=>{el(id).value=reject&&id[0]==='s'?(id==='sc'&&el('locked').value==='fresh'?'11':'0'):'31';});
+ paint();
+}
+for(const id of ids)el(id).addEventListener('input',paint);
+for(const id of ['profile','example','plug','locked'])el(id).addEventListener('change',paint);
+el('reproduce').addEventListener('click',()=>preset(true));
+el('early').addEventListener('click',()=>preset(false));
+paint();
+</script>
+</body>
+</html>

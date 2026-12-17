@@ -1,0 +1,16 @@
+group,trial,exit_code,observation,disposition
+1,hot,1,step_too_small,excluded
+1,quick,124,timeout,excluded
+1,full,124,timeout,excluded
+2,t1,1,step_too_small,excluded
+2,t3,1,step_too_small,excluded
+2,t0,1,step_too_small,excluded
+2,t4,1,step_too_small,excluded
+2,t2,0,exploratory-completed,excluded
+2,t5,124,timeout,excluded
+3,p0,1,step_too_small,excluded
+3,p1,1,step_too_small,excluded
+3,p2,1,step_too_small,excluded
+3,p5,1,step_too_small,excluded
+3,p4,0,exploratory-completed,excluded
+3,p3,0,exploratory-completed,excluded

@@ -1,0 +1,94 @@
+Original assertion failure, before correcting the host check.
+AssertionError [ERR_ASSERTION]: a control pin rose
+
+true !== false
+
+Diagnostic run, transient states in the simulator, prior to strict verification.
+SAMPLED EVCC 15086130 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Ccs1 EVCC calls 61720 instructions 15086130 trace Ccs1,EVCC,3,170,202,423,3151,1119,3102,1002,49,50,0,0,115207
+SAMPLED SECC 15086178 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Ccs1 SECC calls 61720 instructions 15086178 trace Ccs1,SECC,3,170,201,423,3151,19,3102,1002,49,50,0,0,115207
+SAMPLED EVCC 15086208 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Ccs2 EVCC calls 61720 instructions 15086208 trace Ccs2,EVCC,3,170,198,423,2763,2504,3102,1002,45,50,0,0,115207
+SAMPLED SECC 15086356 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Ccs2 SECC calls 61720 instructions 15086356 trace Ccs2,SECC,3,170,197,423,2763,19,3102,1002,45,50,0,0,115207
+SAMPLED EVCC 15147586 120 61746 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Open EVCC calls 61746 instructions 15147586 trace Open,EVCC,3,170,254,2134,2134,3350,3102,0,0,0,0,0,115207
+SAMPLED SECC 15147592 120 61746 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Open SECC calls 61746 instructions 15147592 trace Open,SECC,3,170,253,2134,2134,19,3102,0,0,0,0,0,115207
+SAMPLED EVCC 15086006 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Straps EVCC calls 61720 instructions 15086006 trace Straps,EVCC,3,170,200,423,3151,1119,3102,1002,49,50,0,0,115207
+SAMPLED SECC 15086050 120 61720 [
+  [ '0:InputPullDown', 0 ],
+  [ '1:InputPullDown', 0 ],
+  [ '16:InputPullDown', 0 ],
+  [ '17:InputPullDown', 0 ],
+  [ '0:Low', 2333 ],
+  [ '1:Low', 2351 ],
+  [ '16:Low', 2363 ],
+  [ '17:Low', 2378 ]
+] [ 'Low', 'Low', 'Low', 'Low' ]
+Straps SECC calls 61720 instructions 15086050 trace Straps,SECC,3,170,200,423,3151,19,3102,1002,49,50,0,0,115207

@@ -1,0 +1,13 @@
+Measured timing bins, offline paired simulation, WSL x64. Reacting to synthetic readback is independent of any real charge transfer.
+All numeric tables independently checked against the per-case 144-way application timing table. Protected stops are expected outcomes, not successful charging.
+For a normal end, only the wait after virtual opening is new on the B edge. Pre-closure waiting does not imply delayed virtual disconnection.
+The nominal rows (one tick each way) are included in the grids, not additive. Counts below include both profiles.
+pairs nominal rows 792, normal 288, expected protection 504, added normal ms 60..150.
+pairs nominal station C holds 64, control rejections 144, processed turns 66960.
+pairs 9504 groups x 12 time bins, 9504 unique input groups. sessions=114048, normal_end=42984, locked=82944, held_for_c=768, control_weld_rejected=1728, turns=7738776, documents=15482736, total_added_ms=6910920.
+qualified nominal rows 256, normal 128, expected protection 128, added normal ms 210..270.
+qualified nominal station C holds 0, control rejections 64, processed turns 23456.
+qualified 3072 groups x 12 time bins, 3072 unique input groups. sessions=36864, normal_end=19104, locked=36864, held_for_c=0, control_weld_rejected=768, turns=2531680, documents=5065664, total_added_ms=8048160.
+600 observations x 31 host time assumptions = 18600 estimates, 372 grouped rows and 7 numeric fields each checked.
+The ideal 30-byte wire duration replaces the callback interval. Maximum added host time before a new tick appears in the combined B and C domains was 8 ms at 1 ms increments.
+No compliance limit can be inferred from this sensitivity study.

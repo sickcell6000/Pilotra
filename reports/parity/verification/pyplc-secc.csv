@@ -1,0 +1,12 @@
+application,start_line,end_line,scope
+PowerDelivery,210,224,normal progress observation
+PowerDelivery,235,242,simulated delay without wall sleep
+ChargeParameterDiscovery,245,248,normal request observation
+ChargeParameterDiscovery,268,268,reset only
+CableCheck,270,293,ongoing vs finished with positive readiness from fixed fixture
+PreCharge,304,320,read then update synthetic target
+ContractAuthentication,334,341,simulated normal user authentication
+Authorization,351,358,ISO external authentication marker checked separately
+CurrentDemand,365,401,"target, present values, stop decision"
+WeldingDetection,418,421,mode and reading before next tick
+SessionStop,428,428,recognition only

@@ -1,0 +1,16 @@
+Eight uninterrupted observations. Four synthetic case/harness combinations, two role offsets per pair.
+Replay of the actual observer image in rp2040js 1.4.3. No equipment or external network. Only the known UART0 register warning was seen.
+Each new process starts at reset, continues without reset through the full virtual example and holds the synthetic lock indication through B.
+Fixed B edge predicted from the declared EVCC C bin; verifier checks that the actual C time agrees. Lock is an independent synthetic indication.
+Original short-run source plus the duration.patch in a disposable copy. Patched script SHA-256 59aaa0283a778333a0e6092fa669b2e5c7b858619fc9b5320980e2b8bbbaeeca.
+Additional Rust analysis used the original sense crate. Restart-free timestamp windows and passive checks match 2152 reports; 16 edge times.
+First/last callback difference [3944] ns.
+The derived window file and duration-replay.rs were used in a temporary copy of the final release. No changes to published Rust inputs.
+The test source was appended verbatim to model/src/bench/session/compat/sampled.rs, with duration-window.csv in the same folder.
+Command in the isolated copy: cargo test --release --locked --offline -p pilot-b1-model --lib continuous_demo_feedback -- --nocapture
+Each condition uses the same fixed sequence. Serial modes replace the simulator callback interval. The last confirmed record was checked again at each protocol event.
+The C bin for the EVCC remained compatible with the declared B time in all twelve conditions. No mismatched condition was reused.
+24 paired checks agree with the sealed nominal matrix for the observed bins. Timing was independently recalculated using only the window table.
+No output command, device input, ADC accuracy, physical transfer or safe release established.
+test bench::session::compat::sampled::duration_replay::continuous_demo_feedback ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.63s

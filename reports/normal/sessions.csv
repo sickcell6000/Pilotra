@@ -1,0 +1,55 @@
+profile,case,application_outcome,elapsed_ms,application_messages,second_rust_decodes,receive_chunks,current_responses,mWh,evcc_end,secc_end,power_off,last_pilot,run_sha256
+din,pyplc-demo,Completed,8014,138,2,796,46,3049,Completed,Stopped(Terminate),true,A,90ee34fe3cc78605437e0f46001a61c10570584c77b8c6b94e2b19ec4f553e41
+din,ready-now,Completed,1792,44,2,231,8,3089,Completed,Stopped(Terminate),true,A,3fa43215986df1daf493e604074bb3f993ce22ac22e291ae377413e727ab119c
+din,wait-ready,Completed,5500,80,2,394,8,3089,Completed,Stopped(Terminate),true,A,e9077f6758489a5378cb2c44d8d7f670fe632e74f5afc703e4b3a3d94b8a20a4
+din,auth-timeout,TimedOut,60564,592,2,2075,0,0,Timeout,AwaitContractAuthenticationReq / virtual transport closed,true,A,e12b40e174f76044ab13c4610469a637f13b143a4501613db63b2acf99443caa
+din,offer-timeout,TimedOut,60776,596,2,4717,0,0,Timeout,AwaitChargeParameterDiscoveryReq / virtual transport closed,true,A,04a5793c157c9dbc1ed533d9b88202d8aabf0713277f6effea0e33fb39c2a54e
+din,cable-timeout,TimedOut,40802,404,2,1623,0,0,Timeout,AwaitCableCheckReq / virtual transport closed,true,A,2fa18d72d14a2afd649442e73dd59de0838cb5bbc29db808bfe10dce61cdd80d
+din,feedback,Completed,3376,52,2,264,8,3089,Completed,Stopped(Terminate),true,A,985a8ba3dab9164e8b80250f4f787c6ac7f8bf998fe6a8fe4acfd46f9d06aab3
+din,taper,Completed,20224,388,2,2456,178,40017,Completed,Stopped(Terminate),true,A,b08ee178e080227981277d61d926156286a8ad4aa5d027e2ab5e030c1bf9ed9a
+din,derating,Completed,2204,48,2,246,8,1285,Completed,Stopped(Terminate),true,A,26ccb2719fc9d1b6cdf721efbdf4238ca6aecc04b0e237de623d3ca84fe015a5
+din,slow-precharge,Completed,3028,56,2,286,8,3089,Completed,Stopped(Terminate),true,A,d53ea3441436470ad26ce424a5287d5eb605ad6f08f0e5b0882c83c9043c0779
+din,normal,Completed,2204,48,2,246,8,3089,Completed,Stopped(Terminate),true,A,18bc7adcdc9d2218e64683e2b1a3fad33948af9d6e0d12736521a1dbc109a7a0
+din,custom,Completed,2204,48,2,246,8,1903,Completed,Stopped(Terminate),true,A,6b30abe83d55ad4d6bb099d8dd361c5d3b93315b14a540300ac5e7f838d135fb
+din,station-stop,Completed,2204,48,2,246,8,3089,Completed,Stopped(Terminate),true,A,f2d96a274d3cef79b63e3c1dadb5fb690957202087af410039e48d1893b11e08
+din,limited,Completed,2204,48,2,246,8,1693,Completed,Stopped(Terminate),true,A,6b0fad24f1d7228d96b5d6de9f9c5c4f973ef47186b0c4cf16d491a05d026d0d
+din,target-soc,Completed,3688,76,2,428,22,10509,Completed,Stopped(Terminate),true,A,22e757a61dc6a63203359f9bc4d8d481fa1d4013162feecb174be3ebbed76ca6
+din,sdp-retry,Completed,2454,48,2,246,8,3089,Completed,Stopped(Terminate),true,A,af7a9b1941285a60bf5b4147309d64c03e5f69bf9a1c91feb54d330edb873900
+din,no-common,NoProtocol,546,2,2,8,0,0,NoCommonProtocol,NoNegotiation,true,A,a35fd904e82633532093ce97f669b93613f1c3c89cef4efcde6f22579e5dcc96
+din,denied,AuthorizationDenied,776,12,2,45,0,0,RejectedDin(Failed),AwaitContractAuthenticationReq / virtual transport closed,true,A,4763529adf308d31ce6837d13a6d31c180a53a3b3d35e1b5702851eb0b5f30a4
+din,lock-timeout,TimedOut,59782,14,2,63,0,0,Timeout,AwaitCableCheckReq / virtual transport closed,true,A,1109b516833877083093d7b503e6d1be4111217a1ec6416100ac4f805b5b30ad
+din,cable-rejected,CableCheckFailed,1014,18,2,79,0,0,RejectedDin(Failed),AwaitCableCheckReq / virtual transport closed,true,A,9a9b289a796011ea5d228a63b362d1b07ef6c0fb04444b9587ee94231f23e9c9
+din,precharge-timeout,TimedOut,8014,86,2,419,0,0,Timeout,AwaitPreChargeReq / virtual transport closed,true,A,e65e06b4aba9895c884f39693fb1bffa60964543aef7ee62b6420fb4e37ebfc7
+din,contactor-timeout,TimedOut,60432,24,2,109,0,0,Timeout,AwaitPreChargeReq / virtual transport closed,true,A,f3cc054b797441799ce48a24362505ea644950f6e3e172922518014092408b68
+din,timeout,TimedOut,1688,27,2,125,0,371,Timeout,ChargeLoop / virtual transport closed,true,A,bb06af2f1dada7e00e78b213c905c66d67110fa4545de3f8f58964af2a814a41
+din,unplug,PilotLost,1444,28,2,131,1,5,"PilotFault(Reading { state: A, pwm: Off })","Emergency(Reading { state: A, pwm: Off })",true,A,5d72c8cc7f70f152e7ebe1f9ead0bed4c4a22bb2a60e12cea9697d25ee81e5e0
+din,cp-load,PilotOutOfRange,40,0,0,0,0,0,NotStarted,NotStarted,true,A,4ca7667b2c2f1dc1e421c0fe47f9f6e73b4052b03ad14f9d25fd565f4676f001
+din,no-link,NoLink,10040,0,0,0,0,0,NotStarted,NotStarted,true,A,ca40c4de76b4d8f9f44252944d4ba945d556391a94cd6f5d5c6d32c405f2486d
+din,full,Completed,3201602,60414,2,392625,30191,16000079,Completed,Stopped(Terminate),true,A,4cba5a01dfbb2568744eb4a4f5b603b41989e2da897d97d7a3b9029d571b6b87
+iso2,pyplc-demo,Completed,8014,138,138,845,46,3049,Completed,Stopped(Terminate),true,A,3eedc97aa5ad3c974e23b68955d1e827c861b3997c85562cff07f2d65e9b3e84
+iso2,ready-now,Completed,1792,44,44,242,8,3089,Completed,Stopped(Terminate),true,A,e5634ac477e60e1424ca8300e75a2de999512520e10dbce40e67707ad1fef230
+iso2,wait-ready,Completed,5500,80,80,396,8,3089,Completed,Stopped(Terminate),true,A,7522b7e04f01990bd7744c7858aa891cd504aff8864e92319e6b1d5ab3d876d3
+iso2,auth-timeout,TimedOut,60564,592,592,2077,0,0,Timeout,AwaitAuthorizationReq / virtual transport closed,true,A,d1b2f8164f00e6b854979537b0618a003ef83f1564ead2d419142db8476e4d19
+iso2,offer-timeout,TimedOut,60776,596,596,3843,0,0,Timeout,AwaitChargeParameterDiscoveryReq / virtual transport closed,true,A,b854d9e28b58728f79679956892484429a306a8cfda0a4aa609d94b4624c214c
+iso2,cable-timeout,TimedOut,40802,404,404,1625,0,0,Timeout,AwaitCableCheckReq / virtual transport closed,true,A,606330aacf64eb1b499f9399dc6178282fd1c90d7c888eaefd48c1421abe8621
+iso2,feedback,Completed,3376,52,52,275,8,3089,Completed,Stopped(Terminate),true,A,86c07d372eb9829732562a7bc5587ed240b1aebba82ab3e7c7780ec770442248
+iso2,taper,Completed,20224,388,388,2637,178,40017,Completed,Stopped(Terminate),true,A,6fbaabfd0cd3f54a7074983b96f813a6c71e3396b31724c72141aeedb1c548ad
+iso2,derating,Completed,2204,48,48,257,8,1285,Completed,Stopped(Terminate),true,A,b3b8b0bd034c37a55e4c6349acf1ff39ab1ad524d061cd16833378040934bc1d
+iso2,slow-precharge,Completed,3028,56,56,297,8,3089,Completed,Stopped(Terminate),true,A,4f33dfb4b258a5852b165c8b44ebf7ccafbcdb35265ce99c18770b31b54932fe
+iso2,normal,Completed,2204,48,48,257,8,3089,Completed,Stopped(Terminate),true,A,b6ba940784925072572a7ca1756c1b9bce005381887b72721685bb42daef779f
+iso2,custom,Completed,2204,48,48,257,8,1903,Completed,Stopped(Terminate),true,A,72fe569a7a8d98ba74f67690f04faf0ce2661d1885f6426374c2ff5eabc941fa
+iso2,station-stop,Completed,2204,48,48,257,8,3089,Completed,Stopped(Terminate),true,A,7fc83e1e50b9f532833963ee721250e0f772e7ac06ccc101256bab89df585496
+iso2,limited,Completed,2204,48,48,257,8,1693,Completed,Stopped(Terminate),true,A,fe7630b95c08a8499e22d879224c673cef3abb7018cf6a4499516b2743163bf0
+iso2,target-soc,Completed,3688,76,76,453,22,10509,Completed,Stopped(Terminate),true,A,7be351f43302923fdd10fc31fb1a6dce54afddf4e28ad90bf00a381c7d9918d9
+iso2,sdp-retry,Completed,2454,48,48,257,8,3089,Completed,Stopped(Terminate),true,A,4f2cc53156c6a397fd9149b15e558e6621b30a55e1304d0a146991fb8cdefded
+iso2,no-common,NoProtocol,546,2,2,9,0,0,NoCommonProtocol,NoNegotiation,true,A,ff219f9d02e3bc46f3acd7fda618e6b2198ae032e4976bdd2acfa7528983a54f
+iso2,denied,AuthorizationDenied,776,12,12,47,0,0,RejectedIso2(Failed),AwaitAuthorizationReq / virtual transport closed,true,A,c7b6c8685ea48772bfaf014a27d0cd2db3293b73e8b0e7174ff2cff2fb72fab8
+iso2,lock-timeout,TimedOut,59782,14,14,65,0,0,Timeout,AwaitCableCheckReq / virtual transport closed,true,A,f35eba9e27ac54a9009e295dc34559c2b1d02f205ac8bca129197246aef7edc5
+iso2,cable-rejected,CableCheckFailed,1014,18,18,81,0,0,RejectedIso2(Failed),AwaitCableCheckReq / virtual transport closed,true,A,afd88cdca050e1d7849fc08ab2104b4d1a6de936686b893098d0deb7f34db192
+iso2,precharge-timeout,TimedOut,8014,86,86,421,0,0,Timeout,AwaitPreChargeReq / virtual transport closed,true,A,88c9ecc83973b46d504411c704881fae012d7b228093ae41bd6e277087373db4
+iso2,contactor-timeout,TimedOut,60432,24,24,111,0,0,Timeout,AwaitPreChargeReq / virtual transport closed,true,A,faa46f5636311149f7a87f8453bbb9ba37ca68fb107ae3a2c1d6efeb488ced70
+iso2,timeout,TimedOut,1688,27,27,127,0,371,Timeout,ChargeLoop / virtual transport closed,true,A,c44543c85541d26099ad6c307b09d7f959e96e51a39a15a67978eb215fb0bdab
+iso2,unplug,PilotLost,1444,28,28,134,1,5,"PilotFault(Reading { state: A, pwm: Off })","Emergency(Reading { state: A, pwm: Off })",true,A,6afee53e85ac987b2e98cc440c6d758e412ba586262bd53cbf91f64c46fc1cb3
+iso2,cp-load,PilotOutOfRange,40,0,0,0,0,0,NotStarted,NotStarted,true,A,886de3ef422fc88369c8be20394b92131e4b3888230a29705d6f5224a25154d2
+iso2,no-link,NoLink,10040,0,0,0,0,0,NotStarted,NotStarted,true,A,9af039597b4c769fb9b3042569cd076ec972568009d57dbc609490ef6961dad3
+iso2,full,Completed,3201602,60414,60414,422819,30191,16000079,Completed,Stopped(Terminate),true,A,bace3bd932e0bc36d3c39a0bf00ca28ab16d653a3cff4c005d4626dc8bcf1188

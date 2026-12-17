@@ -1,0 +1,3 @@
+role,assembled_footprints,schematic_symbols,matched_netlist_nodes,BOM_lines,assembly_items,placement_without_CM4,pad_landmarks_found,post_assembly_CM4,PLC_candidate
+EVCC,137,161,645,59,139,138,138,1,I2PLCBMN-ISP-004-T
+SECC,171,198,740,65,173,172,172,1,I2PLCBMN-ISE-004-T

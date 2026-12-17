@@ -1,0 +1,2 @@
+domain_1,domain_2,projected_gap_mm,net_1,net_2,first_type_layer,second_type_layer,upper_left_coordinates
+H,F,3.35,PD_9V,V3_PILOT,"('z', 2)","('z', 2)","[[80.35, 16.144], [83.7, 16.144]]"

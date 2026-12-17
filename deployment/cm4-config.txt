@@ -1,0 +1,6 @@
+# Pilot B1 CM4002016 • append to factory test image only.
+# Keep the serial console off the pilot UART. Ensure the approved kernel has qcaspi.
+enable_uart=1
+dtoverlay=uart0
+dtoverlay=qca7000,int_pin=25,speed=8000000
+dtoverlay=dwc2,dr_mode=peripheral

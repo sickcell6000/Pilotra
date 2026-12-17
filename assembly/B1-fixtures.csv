@@ -1,0 +1,12 @@
+﻿item,EVCC,SECC,x_mm,y_mm,note
+FID1,1,1,9.5,109.8,"Circular 1 mm / 3 mm mask opening, no paste"
+FID2,1,1,159.6,104.7,"Circular 1 mm / 3 mm mask opening, no paste"
+FID3,1,1,5.2,10.4,"Circular 1 mm / 3 mm mask opening, no paste"
+H1,1,1,4,110,3.2 mm NPTH. Support the carrier on an insulating fixture.
+H2,1,1,160,110,3.2 mm NPTH. Support the carrier on an insulating fixture.
+H3,1,1,160,4,3.2 mm NPTH. Support the carrier on an insulating fixture.
+H4,1,1,4,4,3.2 mm NPTH. Support the carrier on an insulating fixture.
+U2-NPTH1,1,1,46,77,2.7 mm NPTH. Verify CM4 support spacing including mounted connector pair.
+U2-NPTH2,1,1,46,29,2.7 mm NPTH. Verify CM4 support spacing including mounted connector pair.
+U2-NPTH3,1,1,13,77,2.7 mm NPTH. Verify CM4 support spacing including mounted connector pair.
+U2-NPTH4,1,1,13,29,2.7 mm NPTH. Verify CM4 support spacing including mounted connector pair.

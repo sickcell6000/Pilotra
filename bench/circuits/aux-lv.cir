@@ -1,0 +1,61 @@
+Pilot B1 / AUX and SECC two uncommitted low voltage signal contacts
+* Behavioral, offline fixtures only. No actuator model. Reference isolated by B sources.
+.param VF=5 F3=3.3 H1SH=2700 LOAD1=150 SCAN=250k
+.param RA=0.08 RON=16 ROFF=24Meg
+Vsupply s 0 {F3}
+V5 v 0 {VF}
+* J4 PP and local EVCC sensor. Optional remote SECC monitor represented by SCAN.
+R57 v pp_src 330
+Rharness pp_src pp 0.1
+R58 pp 0 {H1SH}
+Rtest pp 0 {LOAD1}
+Rse pp 0 {SCAN}
+R51 pp pp_raw 100k
+R52 pp_raw 0 150k
+C32 pp_raw 0 1n
+Bpp pp_buf 0 V=min(max(V(pp_raw),0.015),V(s)-0.015)
+R54 pp_buf pp_adc 100
+C35 pp_adc 0 1n
+R40 v p5_adc 33k
+R41 p5_adc 0 33k
+C27 p5_adc 0 10n
+* Two isolated independent SENSE contacts driven only by bench waveforms.
+* 24 V / 6k and 5 V / 1.5k test instruments. No power appears at the contacts from the board.
+.subckt output gate s a b
+Rseries gate j 1k
+Rpull j 0 10k
+Cg j 0 700p
+Rlim s aled 390
+Dled aled kled led
+Vmeter kled d0 0
+Sq d0 0 j 0 FET
+Bctl ctrl 0 V=I(Vmeter)>0.001?3.3:0
+* Fixed 3 ms delay proxy. Transition time is fixture dependent.
+Rlag ctrl z 4.32k
+Clag z 0 1u
+Sout a b z 0 RELAY
+Cout a b 5p
+.ends output
+.model FET SW(Ron={RA} Roff=1e10 Vt=1.3 Vh=0.05)
+.model RELAY SW(Ron={RON} Roff={ROFF} Vt=1.65 Vh=0.01)
+.model led D(Is=3p N=2.2 Rs=3)
+* Floating instruments have a numerical reference via 1 Tohm only.
+RX1 r1 0 1T
+RX2 r2 0 1T
+Vin1 ai1 r1 24
+Rinstr1 ai1 a1 6000
+Vin2 ai2 r2 5
+Rinstr2 ai2 a2 1500
+Vctl1 gp0 0 PWL(0 0 9.999m 0 10m 3.3 34.999m 3.3 35m 0)
+Vctl2 gp1 0 PWL(0 0 24.999m 0 25m 3.3 49.999m 3.3 50m 0)
+X1 gp0 s a1 r1 output
+X2 gp1 s a2 r2 output
+.tran 10u 75m 0 10u
+.control
+set wr_singlescale
+set numdgt=15
+run
+wrdata traces.dat v(pp) v(pp_adc) v(p5_adc) v(gp0) v(gp1) i(vin1) i(vin2) v(a1,r1) v(a2,r2) i(v.x1.vmeter) i(v.x2.vmeter)
+quit
+.endc
+.end

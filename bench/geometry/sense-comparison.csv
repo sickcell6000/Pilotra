@@ -1,0 +1,5 @@
+role,variant,return_pickup_mohm,positive_pickup_mohm,indicated_shunt_mohm,pickup_error_percent
+EVCC,kelvin,0.0575,0.056,5.1135,2.271
+EVCC,plane,1.2434,0.3821,6.6255,32.5092
+SECC,kelvin,0.0575,0.0563,5.1139,2.2776
+SECC,plane,1.2434,0.3795,6.6229,32.4579
