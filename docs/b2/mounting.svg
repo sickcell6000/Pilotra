@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img" aria-labelledby="title desc">
+  <title id="title">Pilotra EV and Station mounting pattern at 1:1 on A4</title>
+  <desc id="desc">Top view. Four 3.20 mm non-plated holes, 4 mm from each adjacent edge of a 164 by 114 mm board. Centre spacing 156 by 106 mm. Print without scaling and verify the 100 mm bar before use.</desc>
+  <rect fill="#fff" width="210" height="297"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#152e3b" font-size="3.5">
+    <text x="23" y="21" font-size="4" font-weight="bold" letter-spacing=".7">PILOTRA  /  EV + STATION</text>
+    <text x="23" y="35" font-size="8" font-weight="bold">Four-corner mounting pattern</text>
+    <text x="23" y="45">Pilot B1, B2-Z and B2-D   /   Component side up   /   All dimensions in mm</text>
+    <text x="23" y="51">A4 portrait   /   Print at actual size (100%)   /   Disable fit to page</text>
+    <g fill="none" stroke="#456169" stroke-width=".18">
+      <path d="M27 69V59 M183 69V59 M27 62H183 M25 64l4 -4 M181 64l4 -4"/>
+      <path d="M20 76H11 M20 182H11 M14 76V182 M12 78l4 -4 M12 184l4 -4"/>
+    </g>
+    <rect x="97" y="59" width="16" height="6" fill="white"/>
+    <text x="105" y="63.3" text-anchor="middle" font-weight="bold">156</text>
+    <g transform="translate(14 129) rotate(-90)">
+      <rect x="-8" y="-3" width="16" height="6" fill="white"/>
+      <text y="1.3" text-anchor="middle" font-weight="bold">106</text>
+    </g>
+    <g id="board" transform="translate(23 72)">
+      <path id="outline" d="M1.6 0 L162.4 0 L164 1.6 L164 112.4 L162.4 114 L1.6 114 L0 112.4 L0 1.6 Z" fill="none" stroke="#152e3b" stroke-width=".22"/>
+      <g id="H1" transform="translate(4 4)">
+        <circle cx="0" cy="0" r="1.6" fill="none" stroke="#152e3b" stroke-width=".16"/>
+        <path d="M-3 0H3 M0 -3V3" stroke="#152e3b" stroke-width=".11"/>
+        <text x="5" y="6" text-anchor="start" font-size="3.2">H1  (4, 4)</text>
+      </g>
+      <g id="H2" transform="translate(160 4)">
+        <circle cx="0" cy="0" r="1.6" fill="none" stroke="#152e3b" stroke-width=".16"/>
+        <path d="M-3 0H3 M0 -3V3" stroke="#152e3b" stroke-width=".11"/>
+        <text x="-5" y="6" text-anchor="end" font-size="3.2">H2  (160, 4)</text>
+      </g>
+      <g id="H3" transform="translate(4 110)">
+        <circle cx="0" cy="0" r="1.6" fill="none" stroke="#152e3b" stroke-width=".16"/>
+        <path d="M-3 0H3 M0 -3V3" stroke="#152e3b" stroke-width=".11"/>
+        <text x="5" y="-4" text-anchor="start" font-size="3.2">H3  (4, 110)</text>
+      </g>
+      <g id="H4" transform="translate(160 110)">
+        <circle cx="0" cy="0" r="1.6" fill="none" stroke="#152e3b" stroke-width=".16"/>
+        <path d="M-3 0H3 M0 -3V3" stroke="#152e3b" stroke-width=".11"/>
+        <text x="-5" y="-4" text-anchor="end" font-size="3.2">H4  (160, 110)</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="82" y="45" font-size="6" font-weight="bold">164 × 114 mm</text>
+        <text x="82" y="55" font-size="4.3">4 × Ø3.20 NPTH   /   M3</text>
+        <text x="82" y="64">Origin at top left. +X right and +Y down.</text>
+        <text x="82" y="71">Each centre is 4 mm from both adjacent edges.</text>
+      </g>
+    </g>
+    <text x="23" y="204" font-size="4" font-weight="bold">Verify print scale before comparing the board and enclosure</text>
+    <path d="M23 217H123 M23 213v8 M73 214v6 M123 213v8" fill="none" stroke="#152e3b" stroke-width=".25"/>
+    <g text-anchor="middle">
+      <text x="23" y="226">0</text><text x="73" y="226">50</text><text x="123" y="226">100 mm</text>
+    </g>
+    <text x="23" y="243">Nominal centre locations only. The outline includes the four 1.6 mm corner chamfers.</text>
+    <text x="23" y="250">Check screw heads, posts, washers and enclosure tolerances separately.</text>
+    <path d="M23 263H187" stroke="#456169" stroke-width=".2"/>
+    <text x="23" y="273" fill="#943f17" font-weight="bold">HOLD   /   Mechanical reference only. Do not use as a drill file.</text>
+  </g>
+</svg>
