@@ -2,6 +2,7 @@
 
 Read-only. Run python docs/b2/check_mounts.py from the checkout. Use
 --b2 DIR for a separate local B2-Z / B2-D review tree, if available.
+--series DIR includes the later local review folders with their drill exports.
 Only the KiCad formatting and metric Excellon dialect used in this review
 are supported. An unknown board or drill export must be reviewed again.
 """
@@ -87,34 +88,63 @@ def verify_board(data):
 
 
 def verify_drill(data):
-    require("METRIC" in data and "G90" in data and "M30" in data,
-            "expected absolute metric Excellon")
+    lines = [s.strip() for s in data.splitlines() if s and not s.startswith(";")]
+    require(lines and lines[0] == "M48" and lines[-1] == "M30" and
+            lines.count("G90") == lines.count("METRIC") == lines.count("M30") == 1 and
+            "G91" not in lines and "INCH" not in lines, "expected absolute metric Excellon")
     tool, = re.findall(r"(?m)^(T\d+)C3\.200\s*$", data)
     section, = re.findall("(?ms)^" + tool + r"\n(.*?)(?=^T\d+$|^M30)", data)
+    require(len(section.splitlines()) == 4 and lines.index("G90") < lines.index(tool),
+            "unexpected NPTH tool section or coordinate mode")
     xy = re.findall("(?m)^X" + N + "Y" + N + "$", section)
     # KiCad drill origin is at the lower left, with Y increasing upwards.
     require(sorted((float(x), 114 - float(y)) for x, y in xy) ==
             sorted(HOLES.values()), "NPTH tool locations")
 
 
+SERIES = {
+    "B2-P": ("Pilotra-Pair", "B2-P"),
+    "B2-R": ("Pilotra-R", "B2-R"),
+    "B2-S": ("Pilotra-S", "B2-S"),
+    "B2-T": ("Pilotra-T", "B2-T"),
+    "B2-U": ("Pilotra-U", "B2-U"),
+    "B2-U-A02": ("Pilotra-U/A02", "B2-U"),
+}
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--b2", type=Path, help="local B2 review directory")
     parser.add_argument("--drills", type=Path,
-                        help="flat directory of <board>-NPTH.drl exports")
+                        help="flat B1, B2-Z and B2-D <board>-NPTH.drl directory")
+    parser.add_argument("--series", type=Path,
+                        help="parent directory of local B2-P through B2-U/A02 folders")
     args = parser.parse_args()
     verify_svg(HERE / "mounting.svg")
     with (HERE / "boards.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(DictReader(stream))
     require([(r["revision"], r["role"]) for r in rows] ==
-            [(v, s) for v in ("B1", "B2-Z", "B2-D") for s in ("EVCC", "SECC")],
+            [(v, s) for v in ("B1", "B2-Z", "B2-D", *SERIES) for s in ("EVCC", "SECC")],
             "review inventory")
     for row in rows:
         rev, side = row["revision"], row["role"]
-        if rev != "B1" and args.b2 is None:
+        require(re.fullmatch(r"[0-9a-f]{64}", row["pcb_sha256"]) and
+                tuple(row[x] for x in ("corner_npth", "diameter_mm", "pitch_x_mm",
+                                       "pitch_y_mm", "release")) ==
+                ("4", "3.20", "156", "106", "HOLD"), rev + " dimensions or status")
+        if rev in SERIES and args.series is None:
+            continue
+        if rev in ("B2-Z", "B2-D") and args.b2 is None:
             continue
         label = ("B2" if rev == "B2-Z" else rev) + "-" + side
-        if rev == "B1":
+        drill = args.drills
+        if rev in SERIES:
+            relative, version = SERIES[rev]
+            hardware = args.series / relative / "hardware"
+            label = version + "-" + side
+            folder = hardware / "source" / version / "boards"
+            drill = hardware / "results" / "export" / version / side / "drill"
+        elif rev == "B1":
             folder = HERE.parents[1] / "cad"
         elif rev == "B2-Z":
             folder = args.b2 / "boards"
@@ -123,13 +153,15 @@ def main():
         pcb = (folder / side / (label + ".kicad_pcb")).read_bytes()
         verify_board(pcb.decode("utf-8-sig").replace("\r\n", "\n"))
         require(sha256(pcb).hexdigest() == row["pcb_sha256"], label + " revision changed")
-        if args.drills:
-            data = (args.drills / (label + "-NPTH.drl")).read_text(encoding="ascii")
+        if drill:
+            data = (drill / (label + "-NPTH.drl")).read_text(encoding="ascii")
             verify_drill(data)
         print(rev, side, "four NPTH locations and diameters verified",
-              "(including drill export)" if args.drills else "(PCB only)")
+              "(including drill export)" if drill else "(PCB only)")
     if args.b2 is None:
-        print("Local B2 candidates skipped. Provide --b2 to include them.")
+        print("B2-Z and B2-D skipped. Provide --b2 to include them.")
+    if args.series is None:
+        print("Later snapshots skipped. Provide --series to include their PCBs and drills.")
     print("Mechanical reference only. Fabrication remains on HOLD.")
 
 

@@ -1,6 +1,8 @@
-# Pilotra EV and Station · B2 review
+# Pilotra EV and Station · B2-U A02 review
 
 **HOLD for fabrication.** This branch records engineering progress on the low-voltage communication boards. The design files in [cad](../../cad) remain Pilot B1 at [4444d6c](https://github.com/sickcell6000/Pilotra/tree/4444d6cb56cc6eeb798dbae73b9cfbb43e8488fb). The separate B2 review builds are identified by [PCB digests](boards.csv). This note does not release B2 production files, update the B1 checksum manifests or change Pilotra Core.
+
+The newest local review is **B2-U A02**. Use the A02 rows when identifying these two boards. Earlier snapshots have different artwork, even where the CAD filename stayed the same. See [what the A02 checks cover](a02.md).
 
 ## Mounting
 
@@ -15,11 +17,18 @@
 | From each centre to the two adjacent straight edges | 4 |
 | From the drill perimeter to each straight edge | 2.40 |
 
-All six PCB files and their KiCad non-plated drill exports matched these 24 positions. A nominal Ø3.00 shaft leaves only 0.10 mm per side. Offsetting one of four shafts by 0.25 mm produced interference on both B2-D board models. With a centred Ø6 washer the nearest solder mask opening is about 0.815 mm away at H2. An Ø8 washer would reach the board edge. Confirm tolerances, head and post dimensions, clearance to internal copper and access with the selected enclosure. The drawing is for comparison only.
+All 18 local PCB files and their KiCad drill exports matched the four corner hole positions on each board. This covers nine revisions and two roles per revision, for 72 corner locations. The following clearance observations are from B2-D. A nominal Ø3.00 shaft leaves only 0.10 mm per side. Offsetting one of four shafts by 0.25 mm produced interference on both B2-D board models. With a centred Ø6 washer the nearest solder mask opening is about 0.815 mm away at H2. An Ø8 washer would reach the board edge. Confirm tolerances, head and post dimensions, clearance to internal copper and access with the selected enclosure. The drawing is for comparison only.
 
-From this checkout, run `python docs/b2/check_mounts.py` with Python 3.10 or newer to verify the B1 artwork datums, holes and drawing. The check uses the standard library and reads files only. With the corresponding local candidates, pass `--b2 <review-root>` for B2-Z and B2-D. Optionally pass `--drills <folder>` with flat KiCad 9 metric `<board>-NPTH.drl` files for every selected board. The check only supports this KiCad file layout and rejects changed PCB digests. Extra local B2 CAD files are not needed for the B1 check.
+Run these read-only checks with Python 3.10 or newer and the standard library.
 
-## What changed in B2-D
+~~~sh
+python docs/b2/check_mounts.py
+python docs/b2/test_mounts.py
+~~~
+
+The default run checks the drawing and B1 artwork. Local reviewers can pass `--b2 <review-root>` for B2-Z and B2-D, plus `--drills <flat-folder>` with the corresponding KiCad 9 metric `<board>-NPTH.drl` files for B1 and these two revisions. The separate option `--series <parent-folder>` reads the later candidates and their own drill exports as listed in `SERIES` in [the checker](check_mounts.py). B2-U and A02 use different subdirectories. The checker rejects changed PCB file digests and only understands the format used for these snapshots. A skip is printed for every group left out.
+
+## Earlier B2-D changes
 
 | Position | EV and Station |
 | --- | --- |
@@ -31,7 +40,7 @@ From this checkout, run `python docs/b2/check_mounts.py` with Python 3.10 or new
 
 Reviewing the exported back legend caught a stale B2-Z revision on both B2-D boards. The local candidates now read **PILOTRA** and the correct role and **B2-D**. Of 30 outputs compared after stripping generation times, only the two back legends changed. No electrical or drill changes were made in this correction.
 
-## Evidence and remaining work
+## Earlier B2-D findings
 
 - KiCad 9.0.9 and [Physical Engineering 0.5.0-preview.3](https://github.com/openai/community-plugins/tree/a90599f63c069bc34bc3898c8c6ac907962a6961/plugins/physical-engineering) reported zero ERC, DRC, unconnected and schematic parity findings for the checked snapshots. The first localised run had a log parsing failure. Repeats used a temporary English KiCad profile. No rule exclusions were added.
 - Independent B2-D copper reconstruction checked 840 EV and 939 Station connection nodes. No opens or shorts were observed in the exported geometry. This does not predict signal quality, USB impedance or powered behaviour.
