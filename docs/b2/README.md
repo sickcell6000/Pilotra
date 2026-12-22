@@ -1,8 +1,8 @@
-# Pilotra EV and Station · B2-U A03 review
+# Pilotra EV and Station · B2-U A04 review
 
 **HOLD for fabrication.** This branch records engineering progress on the low-voltage communication boards. The design files in [cad](../../cad) remain Pilot B1 at [4444d6c](https://github.com/sickcell6000/Pilotra/tree/4444d6cb56cc6eeb798dbae73b9cfbb43e8488fb). The separate B2 review builds are identified by [PCB digests](boards.csv). This note does not release B2 production files, update the B1 checksum manifests or change Pilotra Core.
 
-Use the **B2-U-A03** rows to identify the latest two local boards. The CAD filenames still start with B2-U. Check the digest before comparing measurements. See [A03 results and open items](a03.md), [the terminal and contact data](a03-signal-check.csv) or the [earlier A02 review](a02.md).
+Use the **B2-U-A04** rows to identify the latest local boards. Their CAD filenames still start with B2-U. Compare file digests before using measurements. Read the [A04 design and hold points](a04.md), [A03 signal review](a03.md), [terminal data](a03-signal-check.csv) or [A02 notes](a02.md). Run `python docs/b2/check_results.py` to cross-check the public extracts.
 
 ## Mounting
 
@@ -17,7 +17,7 @@ Use the **B2-U-A03** rows to identify the latest two local boards. The CAD filen
 | From each centre to the two adjacent straight edges | 4 |
 | From the drill perimeter to each straight edge | 2.40 |
 
-All 20 local PCB files and their KiCad drill exports matched the four corner hole positions on each board. This covers ten revisions and two roles per revision, for 80 corner locations. The following clearance observations are from B2-D. A nominal Ø3.00 shaft leaves only 0.10 mm per side. Offsetting one of four shafts by 0.25 mm produced interference on both B2-D board models. With a centred Ø6 washer the nearest solder mask opening is about 0.815 mm away at H2. An Ø8 washer would reach the board edge. Confirm tolerances, head and post dimensions, clearance to internal copper and access with the selected enclosure. The drawing is for comparison only.
+All 22 local PCB files and their KiCad drill exports matched the four corner hole positions on each board. This covers eleven revisions and two roles per revision, for 88 corner locations. The following clearance observations are from B2-D. A nominal Ø3.00 shaft leaves only 0.10 mm per side. Offsetting one of four shafts by 0.25 mm produced interference on both B2-D board models. With a centred Ø6 washer the nearest solder mask opening is about 0.815 mm away at H2. An Ø8 washer would reach the board edge. Confirm tolerances, head and post dimensions, clearance to internal copper and access with the selected enclosure. The drawing is for comparison only.
 
 Run these read-only checks with Python 3.10 or newer and the standard library.
 
@@ -26,7 +26,7 @@ python docs/b2/check_mounts.py
 python docs/b2/test_mounts.py
 ~~~
 
-The default run checks the drawing and B1 artwork. Local reviewers can pass `--b2 <review-root>` for B2-Z and B2-D, plus `--drills <flat-folder>` with the corresponding KiCad 9 metric `<board>-NPTH.drl` files for B1 and these two revisions. The separate option `--series <parent-folder>` reads the later candidates and their own drill exports as listed in `SERIES` in [the checker](check_mounts.py). B2-U, A02 and A03 use different subdirectories. The checker rejects changed PCB file digests and only understands the format used for these snapshots. A skip is printed for every group left out.
+The default run checks the drawing and B1 artwork. Local reviewers can pass `--b2 <review-root>` for B2-Z and B2-D, plus `--drills <flat-folder>` with the corresponding KiCad 9 metric `<board>-NPTH.drl` files for B1 and these two revisions. The separate option `--series <parent-folder>` reads the later candidates and their own drill exports as listed in `SERIES` in [the checker](check_mounts.py). B2-U, A02, A03 and A04 use different subdirectories. The checker rejects changed PCB file digests and only understands the format used for these snapshots. A skip is printed for every group left out.
 
 ## Earlier B2-D changes
 

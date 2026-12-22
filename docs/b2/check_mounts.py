@@ -110,6 +110,7 @@ SERIES = {
     "B2-U": ("Pilotra-U", "B2-U"),
     "B2-U-A02": ("Pilotra-U/A02", "B2-U"),
     "B2-U-A03": ("Pilotra-U/A03", "B2-U"),
+    "B2-U-A04": ("Pilotra-U/A04", "B2-U"),
 }
 
 
@@ -119,7 +120,7 @@ def main():
     parser.add_argument("--drills", type=Path,
                         help="flat B1, B2-Z and B2-D <board>-NPTH.drl directory")
     parser.add_argument("--series", type=Path,
-                        help="parent directory of local B2-P through B2-U/A03 folders")
+                        help="parent directory of local B2-P through B2-U/A04 folders")
     args = parser.parse_args()
     verify_svg(HERE / "mounting.svg")
     with (HERE / "boards.csv").open(encoding="utf-8", newline="") as stream:

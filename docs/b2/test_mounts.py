@@ -48,8 +48,8 @@ class MountTests(unittest.TestCase):
     def test_history(self):
         with (HERE / "boards.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 20)
-        self.assertEqual(len({row["pcb_sha256"] for row in rows}), 20)
+        self.assertEqual(len(rows), 22)
+        self.assertEqual(len({row["pcb_sha256"] for row in rows}), 22)
         self.assertEqual({row["release"] for row in rows}, {"HOLD"})
 
 

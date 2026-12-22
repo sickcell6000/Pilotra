@@ -1,0 +1,3 @@
+role,pcb_sha256,components,plc,test_points,nets,tracks,vias,zones,fill_capped,erc,drc,unrouted,schematic_mismatch,refill_drc,service_skew_mm,min_area_ratio_at_100um,min_domain_mm,domain_target_mm,domain_spare_mm,decision
+EVCC,1fd5a2c431a5bfaf3cb3938229931803e3a9a28b81ea0ce7e237fb7efbe3ee72,205,I2PLCBMN-ISP-004-T,30,287,1223,407,40,16,0,0,0,0,0,0.6564071,0.7626721,3.35,3.25,0.1,HOLD
+SECC,d9a21b81f455bd4e00f1d78ac6ee7ac56b8a2162aa5d8cd648a5963343a5d563,241,I2PLCBMN-ISE-004-T,33,310,1376,447,42,16,0,0,0,0,0,0.6564071,0.7626721,3.0,3.0,0.0,HOLD
